@@ -1,0 +1,43 @@
+سجل موجز للتشغيل والتحقق — 21 ديسمبر 2026
+المشروع: LastOneFalls_Mobile
+
+Godot 4.7 — فحص المحرر واستيراد الموارد
+النتيجة: exit 0. استورد generated_day_panorama.png وgenerated_night_panorama.png. لم تظهر أخطاء تحليل.
+
+tools/static_check.py
+النتيجة: 0 أخطاء، تحذير واحد: الملف الاختياري assets/ui/menu/menu_bg.ogv مفقود.
+
+فحوص Python
+النتيجة: شُغّلت دوال الفحص بوحدة اختبار؛ 29/29 وحدة و291 مجموعة فحص ناجحة. pytest غير مثبت في البيئة.
+
+مشاهد Godot headless
+- shader_compile_test.tscn: جميع الشيدرات جُمّعت.
+- arena_night_lift_test.tscn: 0 فشل.
+- command_rules_test.tscn: 0 فشل، بما في ذلك رفض أهداف القتال عند 3 أمتار.
+- grab_carry_test.tscn: 0 فشل.
+- animation_visual_test.tscn مع ANIM_NO_CAPTURE=1: 0 فشل.
+- smoke_test.tscn: 0 فشل؛ ظهرت تحذيرات موارد عند الإغلاق.
+- map_coverage_test.tscn: الخرائط النشطة 0–23 و25 و26، 0 فشل.
+- map_coverage_test.tscn بعد تحديث الخامات: اكتشاف خامات الجزيرة والجليد والمعدن وخامات البيت، ووجود سطحي الماء الجديدين، 0 فشل.
+- arena_tile_mechanics_test.tscn: سقوط البلاطات واللون الآمن والتشقق ونقاط التثبيت المغناطيسية قبل السقوط، 0 فشل.
+- performance_quality_test.tscn: تبديل Low/High والجولة منخفضة الجودة، 0 فشل. جرى تعديل الاختبار ليفحص وجود الأزرار دون افتراض ترتيب التخزين الداخلي.
+- potato_quality_test.tscn: الجودة المنخفضة جدًا وتبديلها، 0 فشل.
+- touch_controls_compact_test.tscn: 0 فشل؛ تحذير تنظيف 6 موارد عند الإغلاق.
+- arabic_ui_test.tscn: 0 فشل؛ تحذيرات تنظيف موارد عند الإغلاق.
+- settings_quality_test.tscn: 0 فشل.
+
+ENet بمضيف وعميل محليين
+- بعد تحديث الخامات على map 26 / Red Tile Rumble: المضيف exit 0 والعميل exit 0؛ تزامن البلاط الأحمر والضربة والإقصاء.
+- Cloud Arena الافتراضية: فشل لدى العميل فحصا تفاعل الكتف ووصول لكمة واحدة في تشغيل آلي. لم تتغير شيفرة الشبكة؛ التشغيل المقابل على Red Tile Rumble نجح.
+
+Android
+- Godot export-release Android: اكتمل بنجاح إلى build/LastOneFalls_Arena_Tile_Integration.apk.
+- zipalign -c 4: exit 0.
+- apksigner verify: صالح بتوقيعي v2 وv3.
+- aapt badging: com.lastonefalls.game، 9.8.0 (17)، min SDK 24، target SDK 36، ARM64 وARMv7.
+- حجم APK: 81,627,485 بايت؛ SHA-256: 58c3c83542c1ad845a8d51651e7faf957ec63a21fb4151cc2c5e7ea6aff26cd3.
+- استُبعدت من APK فقط صور Cloud Arena الست وأطلسها غير المرتبطين بمراجع تشغيلية؛ بقيت الصور في مصدر المشروع.
+- adb devices -l: لا يوجد جهاز متصل؛ لم يُثبّت APK على هاتف.
+- تعذر رفع APK وحزمة المصدر إلى Drive لأن موصل Drive رفض إرسال الملفين بسبب الحجم؛ التسليم المحلي مرفق.
+
+ملاحظة: اختبار animation_visual_test اشتغل دون التقاط صور لأن بيئة الاختبار headless. لا يتضمن هذا السجل صور مقارنة قبل/بعد.

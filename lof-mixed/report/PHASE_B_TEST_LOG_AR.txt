@@ -1,0 +1,50 @@
+سجل تنفيذ Phase B — 22 ديسمبر 2026
+المشروع: LastOneFalls_Mobile
+Godot 4.7 stable — GL Compatibility
+
+فحوصات المصدر
+- Python invariants: 295 passed، 0 skipped، 0 failed.
+- tools/static_check.py: 0 errors، تحذير واحد: assets/ui/menu/menu_bg.ogv مفقود (خلفية اختيارية).
+- فحوص بصمات الحماية: 12/12 ملفًا للفيزياء/Collision/الأنظمة المحمية مطابقة لنسخة ما قبل Phase B.
+
+اختبارات Godot headless
+- visual_theme_test.tscn: نجح اختبار الألوان وPBR.
+- shader_compile_test.tscn: جميع الشيدرات جُمّعت.
+- arena_night_lift_test.tscn: 0 failures.
+- map_coverage_test.tscn: الخرائط النشطة 0–23 و25–26، 0 failures.
+- arena_tile_mechanics_test.tscn: سقوط وتحذير وتشقق ومغناطيسات البلاطات، 0 failures.
+- performance_quality_test.tscn وpotato_quality_test.tscn: إعدادات الجودة وبناء الجولة على Low/POTATO/High، 0 failures؛ لم يُقَس FPS أو الذاكرة على هاتف.
+- arabic_ui_test.tscn: العربية RTL والإنجليزية LTR والخط والقوائم، 0 failures.
+- modes_test.tscn: FFA وTeam Battle وHide & Seek تصل إلى PLAYING وتُنشئ اللاعبين، 0 assertion failures. ظهر خطأ console غير قاتل لإشارة size_changed مكررة في ui_kit.gd:372.
+- smoke_test.tscn: حركة وقفز وإمساك ولكم وسقوط وإكمال FFA حتى النتائج والعودة إلى اللوبي، 0 failures.
+- animation_visual_test.tscn مع ANIM_NO_CAPTURE=1: مشي وقفز ولكم وإمساك وحمل ورمي وسباحة، 0 failures. لم يُستخدم هذا الاختبار لالتقاط صور.
+- ظهرت تحذيرات تنظيف موارد عند إغلاق بعض اختبارات headless.
+
+اختبارات ENet بمضيف وعميل محليين
+- Red Tile Rumble، map 26: host 0 failures، client 0 failures؛ اتصال، استعداد، دخول الجولة، مزامنة البلاطات والحركة، contact، punch، إقصاء، عودة للوبي وإغلاق الجلسة.
+- Cloud Arena، map 0: بعد ضبط اتجاه لاعب الاختبار نحو الهدف ورصد رد الفعل عبر نافذة زمنية، host 0 failures وclient 0 failures. التعديل في tests/net_test.gd فقط؛ لم تتغير شيفرة الشبكة.
+- هذه اختبارات loopback على الجهاز نفسه، وليست اختبار Wi-Fi بين هاتفين.
+
+لقطات Godot
+- tools/ui_capture.gd التقطت مشاهد Arena الفعلية مع HUD بدقة 1280x720 على GL Compatibility / Mesa llvmpipe:
+  validation_evidence/phase_b/cloud_arena_ffa.png
+  validation_evidence/phase_b/islands_ffa.png
+  validation_evidence/phase_b/factory_ffa.png
+  validation_evidence/phase_b/villa_hide_seek.png
+- لا تمثل اللقطات أداء جهاز Android ولا تشمل مقارنة قبل/بعد لكل الخرائط.
+
+Android Release
+- التصدير إلى build/LastOneFalls_PhaseB_Final.apk: نجح.
+- zipalign -c 4: نجح.
+- apksigner verify: توقيعا v2 وv3 صالحان.
+- aapt: com.lastonefalls.game، version 9.8.0 (17)، min SDK 24، target SDK 36، ABI arm64-v8a وarmeabi-v7a.
+- unzip -t: لا أخطاء في الأرشيف.
+- الحجم: 81,631,581 bytes.
+- SHA-256: 84ff1519fb48a8e19c588b78c26428fc64e1519b2fac84b3e9ae214db60993c7
+- adb devices -l: لا يوجد جهاز متصل؛ لم يُثبت APK أو يُشغّل على هاتف.
+
+المشكلات
+- تحذير static_check للخلفية الاختيارية menu_bg.ogv.
+- خطأ console غير قاتل لإشارة UI مكررة في modes_test.
+- لا قياس FPS/ذاكرة/حرارة على Android لعدم توفر جهاز.
+- أرشيف الصور على Drive تعذر تنزيله سابقًا؛ لم يُفحص محتواه.

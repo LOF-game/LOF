@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "godot-mcp-toolkit": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@npgamedev/godot-mcp-server@1.1.2"
+      ],
+      "enabled": true,
+      "timeout": 30000
+    }
+  }
+}

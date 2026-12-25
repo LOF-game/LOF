@@ -1,0 +1,37 @@
+LAST ONE FALLS V9.2 — ORIGINAL AUDIO MANIFEST
+
+All MP3 files in this directory were synthesized from scratch for this project
+by tools/generate_original_audio.py. No recording, sample pack, speech model,
+stock music, or pre-existing game audio was used.
+
+Format: original effects 44.1 kHz mono; music/ambience 22.05 kHz stereo;
+MP3 encoded with ffmpeg libmp3lame at LAME VBR quality -q:a 9 (effects/music)
+and -q:a 5 (ambience) from 16-bit PCM.
+License: project-owned original assets; distributed as part of Last One Falls.
+
+SHA-256:
+a036ef737594ab82dc8644b9a363e962a518feb0b1096c0a51ee15f54116319b  ambience/bubbles_loop.mp3
+e71e06fe10ce1974f6b9cefc6ae59dfd507c6164c8872ce471bcf6488b78353f  ambience/wind_loop.mp3
+7696ade1ddee56bfd4d1053fcde64aa43b7ece464f51bfd38ed5abb42300bd44  music.mp3
+659ddc4f224c292a1222744457038ab259ec2c1b40eb12a1fed0810cd7dc94da  music_chaos.mp3
+8fc8b16611f248bb802bc2d21e3e836b6fb40bb559a3dde9104966a70795e013  music_pulse.mp3
+f943678ede7e877e28c13a17743bdd7cc145bb787785767683d8a7e9a1480047  original_sfx/alarm_1.mp3
+661b76fc3f9c46227ef1398ba5b11b8ab6cde20397a8e2a27c19d54c2406f170  original_sfx/click_1.mp3
+7aff63a8a90d50a632468cfc1c7064798c1418925d6b20e368fc6b10437515d8  original_sfx/click_2.mp3
+472dc55d9f69a384f68377cc3bc8a326c8193ff05b7ef09b6f8d22dfc16b1f68  original_sfx/countdown_1.mp3
+e2330723b40200d6d61385ca2979026fa560d16d009ab69f396af5622ca0ddae  original_sfx/countdown_2.mp3
+ee4f32fc30e4077d89dfa245ca4a890ebc75063b78e6cc213d19240d97be3a44  original_sfx/countdown_3.mp3
+1d41a767246080fd0d6625d5f90c7e2e854957d682c1a9777e462b5606c1ca0d  original_sfx/crack_1.mp3
+fe430a13d6a4a845f09609604164307e6bff3e63677752358ddd317b623fcfc7  original_sfx/crack_2.mp3
+66a64f7a25fcd25386d12305462054209ee7a207f5d741725d30b5dfe3bd03c6  original_sfx/fall_1.mp3
+47f071fdb816ac64a80e9fd2bcc4382ca55166c184484cfbe52f2eddff4099bc  original_sfx/footstep_a_1.mp3
+a1ec303dcb91c4877d8263136bfdc56926287d1aed97a154cb95f09a3b17c335  original_sfx/footstep_b_1.mp3
+9a5bc27e189ccc8dbcd1b9913a1659a737b179fcc571d2def7c1ddc95ac2a177  original_sfx/go_1.mp3
+3effde01b50406f09150bb22e0531167cf05ab27d97e1e96f1c5da9f37f30413  original_sfx/hit_1.mp3
+a8a56c80ef1a52c585ed21a989a393bab694db302311dc0f2f5c9707182eaf80  original_sfx/hit_2.mp3
+8304636cf66cd96b6b7aafee879c05227580942fc268e25daf6406bcd86604a0  original_sfx/jump_1.mp3
+acb4a47258a4acd661a2ca71f41e22b04fcc21c709e93f5a057a2cddc0773cce  original_sfx/land_1.mp3
+4fb286a9e32656c2614f39e373298836d833e26aa301111bf9fd849988d9a2b9  original_sfx/pickup_1.mp3
+2fab3d955683a6227b0fd274c8823f52086276b52b4de05331698f2ced61a634  original_sfx/push_1.mp3
+d9157668aba18b74f13ff1435d96f621805ab596212e280b46e4b9227750478d  original_sfx/victory_1.mp3
+dc2de0ccefefc58cc9dfc9b6ec561a9e3db03991b8c8b99e7ed16e4d6e47a291  original_sfx/whoosh_1.mp3
