@@ -831,6 +831,9 @@ func _create_texture_button(def: Dictionary) -> Button:
 			b.add_theme_constant_override("icon_max_width", 26)
 			b.add_theme_constant_override("icon_max_height", 26)
 	b.set_meta("icon_texture", b.icon)
+	# flat_button() was created with empty text for localization. Mirror the
+	# actual label now instead of waiting for an incidental resize signal.
+	Cartoon._sync_centered_content(b)
 	return b
 
 
@@ -1238,6 +1241,10 @@ func _refresh_texts() -> void:
 			button.text = chrome_text
 		button.tooltip_text = chrome_text
 		button.accessibility_name = chrome_text
+	for button in _menu_buttons:
+		Cartoon._sync_centered_content(button)
+	for button in _chrome_buttons:
+		Cartoon._sync_centered_content(button)
 	_refresh_profile()
 	call_deferred("_on_viewport_resized")
 
@@ -1367,10 +1374,11 @@ func _start_ambient() -> void:
 		return
 	_stop_ambient()
 	if _bg != null:
-		var drift := create_tween().set_loops()
-		drift.tween_property(_bg, "scale", Vector2(1.02, 1.02), 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		drift.tween_property(_bg, "scale", Vector2.ONE, 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		_ambient_tweens.append(drift)
+		# Keep the full-rect artwork perfectly anchored. Scaling a TextureRect
+		# around a stale pivot can expose the solid sky at the left/bottom edges
+		# on tall RTL phone viewports; ambient motion is not worth that artifact.
+		_bg.scale = Vector2.ONE
+		_bg.pivot_offset = Vector2.ZERO
 	if _logo != null:
 		var float_tw := create_tween().set_loops()
 		float_tw.tween_property(_logo, "rotation", -0.010, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -1398,6 +1406,9 @@ func _stop_ambient() -> void:
 		if tw is Tween and tw.is_valid():
 			tw.kill()
 	_ambient_tweens.clear()
+	if _bg != null:
+		_bg.scale = Vector2.ONE
+		_bg.pivot_offset = Vector2.ZERO
 
 
 # ---------------------------------------------------------------------------

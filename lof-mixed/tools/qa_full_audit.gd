@@ -17,8 +17,8 @@ const QUALITY := preload("res://scenes/ui/quality_setup.tscn")
 const LOADING := preload("res://scenes/ui/loading_screen.tscn")
 
 const SECTION_KEYS := ["graphics", "audio", "voice", "controls", "gameplay", "accessibility"]
-const CUSTOM_TABS := ["profile", "colors", "accessories", "progress", "abilities"]
-const ABILITIES_TAB := 4
+const CUSTOM_TABS := ["profile", "colors", "accessories", "abilities", "progress"]
+const ABILITIES_TAB := 3
 
 var _stage: SubViewport
 var _out := ""
@@ -435,10 +435,10 @@ func audit_customization(prefix: String) -> void:
 	_audit("%s_abilities_unlocked" % prefix, c)
 	_log("ABILITIES_AFTER_UNLOCK owned=%s equipped=%s" % [str(SaveManager.owned_abilities), str(SaveManager.equipped_actions)])
 	_dump_ability_cards(page, "unlocked")
-	# 2) Free a slot through the UI if possible. Base actions are not listed on
-	# this tab, so a loadout full of them leaves no Unequip button at all.
+	# 2) Free two slots through the UI. The tab now lists the core actions too,
+	# so this exercises the real Unequip path instead of a SaveManager workaround.
 	var freed := false
-	for step in 6:
+	for step in 2:
 		var b := _find_ability_button(page, t_unequip)
 		if b == null:
 			break
@@ -523,11 +523,13 @@ func _ability_action_buttons(root: Node) -> Array:
 func _walk_ability_cards(node: Node, out: Array) -> void:
 	if node == null or not node.is_visible_in_tree():
 		return
-	if node is GridContainer:
-		for card in node.get_children():
-			var b := _first_button(card)
-			if b != null:
-				out.append({"card": card, "button": b})
+	# Cards are named explicitly in both the powers and core-action grids.
+	# Walking by name also covers nested grids without mistaking a grid itself
+	# for a card or omitting the base actions.
+	if str(node.name).begins_with("AbilityCard_"):
+		var card_button := _first_button(node)
+		if card_button != null:
+			out.append({"card": node, "button": card_button})
 		return
 	for ch in node.get_children():
 		_walk_ability_cards(ch, out)

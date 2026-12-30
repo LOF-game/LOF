@@ -2,6 +2,7 @@ extends Node
 ## Functional UI checks with an explicitly sized SubViewport; no phone device required.
 const Picker := preload("res://scripts/map_picker.gd")
 const Constants := preload("res://scripts/game_constants.gd")
+const AbilitiesLib := preload("res://scripts/abilities.gd")
 var failures := 0
 var selected := -1
 func _ready() -> void:
@@ -36,6 +37,33 @@ func run_test() -> void:
 	await get_tree().process_frame
 	var custom_panel: Control = custom.get_child(custom.get_child_count() - 1).get_child(0)
 	check(custom_panel.size.x <= 480.5, "customization panel fits narrow viewport")
+	# Regression: tab index 3 is Abilities (not Progress), and the default full
+	# loadout still exposes a real Unequip action for a core button.
+	var original_equipped: Array = SaveManager.equipped_actions.duplicate()
+	SaveManager.equipped_actions.assign(AbilitiesLib.default_equipped())
+	custom._custom_show_tab.call(3)
+	await get_tree().process_frame
+	var abilities_page := custom.find_child("CustomizePage3", true, false) as Control
+	var progress_page := custom.find_child("CustomizePage4", true, false) as Control
+	check(abilities_page != null and abilities_page.visible and progress_page != null and not progress_page.visible, "Abilities and Progress tabs open their own pages")
+	var dash_card := custom.find_child("AbilityCard_dash", true, false)
+	check(dash_card != null, "core actions have ability cards")
+	if dash_card != null:
+		var dash_button := dash_card.find_child("ActionButton", true, false) as Button
+		check(dash_button != null and dash_button.text == GameManager.t("unequip"), "equipped core action offers Unequip")
+		if dash_button != null:
+			dash_button.pressed.emit()
+			await get_tree().process_frame
+			await get_tree().process_frame
+			check(not SaveManager.equipped_actions.has("dash"), "Unequip removes a core action through the UI")
+			var refreshed_card := custom.find_child("AbilityCard_dash", true, false)
+			var refreshed_button: Button = null
+			if refreshed_card != null:
+				refreshed_button = refreshed_card.find_child("ActionButton", true, false) as Button
+			check(refreshed_button != null and refreshed_button.text == GameManager.t("equip"), "ability card refreshes after Unequip")
+	SaveManager.equipped_actions.assign(original_equipped)
+	SaveManager.save_profile()
+	custom._refresh_abilities_tab()
 	var scrolls: Array[Node] = custom.find_children("*", "ScrollContainer", true, false)
 	check(not scrolls.is_empty() and scrolls[0].get_v_scroll_bar().max_value > scrolls[0].get_v_scroll_bar().page, "customization content scrolls on short viewport")
 	custom._on_name_changed("")

@@ -6,6 +6,8 @@ on:
       - '.github/workflows/qa_capture.yml'
       - 'lof-mixed/tools/qa_full_audit.gd'
       - 'lof-mixed/tools/qa_full_audit.tscn'
+      - 'lof-mixed/scripts/**'
+      - 'lof-mixed/tests/arabic_ui_test.gd'
 permissions:
   contents: write
 jobs:
@@ -40,14 +42,31 @@ jobs:
             echo "QA scene has script errors; see qa_output/smoke_log.txt" >&2
             exit 1
           fi
+      - name: Run Arabic UI regression
+        continue-on-error: true
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/arabic-ui-data
+        run: |
+          cd lof-mixed
+          rm -rf "$GITHUB_WORKSPACE/qa_output/fix_validation"
+          mkdir -p "$GITHUB_WORKSPACE/qa_output/fix_validation"
+          set +e
+          timeout 120 xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . res://tests/arabic_ui_test.tscn > "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt" 2>&1
+          status=$?
+          echo "ARABIC_UI_EXIT=$status" >> "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt"
+          cat "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt"
+          if grep -E "Parse Error|Failed to load script|SCRIPT ERROR" "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt"; then
+            exit 1
+          fi
+          exit "$status"
       - name: Run QA capture
         continue-on-error: true
         run: |
           cd lof-mixed
           mkdir -p "$GITHUB_WORKSPACE/qa_output"
           set +e
-          QA_OUT="$GITHUB_WORKSPACE/qa_output" timeout 420 stdbuf -oL -eL xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . --quit-after 60000 res://tools/qa_full_audit.tscn > "$GITHUB_WORKSPACE/qa_output/godot_log.txt" 2>&1
-          echo "CAPTURE_EXIT=$?" >> "$GITHUB_WORKSPACE/qa_output/godot_log.txt"
+          QA_OUT="$GITHUB_WORKSPACE/qa_output/fix_validation" timeout 420 stdbuf -oL -eL xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . --quit-after 60000 res://tools/qa_full_audit.tscn > "$GITHUB_WORKSPACE/qa_output/fix_validation/godot_log.txt" 2>&1
+          echo "CAPTURE_EXIT=$?" >> "$GITHUB_WORKSPACE/qa_output/fix_validation/godot_log.txt"
       - name: Commit QA output
         if: always()
         run: |
@@ -60,6 +79,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-output
-          path: qa_output
+          name: qa-fix-validation
+          path: qa_output/fix_validation
           if-no-files-found: ignore

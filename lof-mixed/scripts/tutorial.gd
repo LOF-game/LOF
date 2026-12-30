@@ -179,11 +179,16 @@ func _build_banner() -> void:
 	col.add_child(_progress_text)
 	var restart := Button.new()
 	restart.theme = Cartoon.theme()
-	Cartoon.set_icon(restart, "reset")
+	# Set the label before attaching the icon so set_icon() uses the same
+	# single-visible-copy path as the other cartoon buttons.
 	restart.text = "إعادة التدريب" if GameManager.is_rtl() else "Restart training"
+	restart.custom_minimum_size = Vector2(160, 64)
+	restart.clip_text = true
+	restart.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	Cartoon.set_icon(restart, "reset")
+	Cartoon._cap_button_font(restart)
 	restart.pressed.connect(_restart_practice)
 	_restart_button = restart
-	restart.custom_minimum_size = Vector2(160, 64)
 	restart.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_exit_button.get_parent().add_child(restart)
 	touch_controls.input_exclusion_controls.append(restart)
@@ -425,6 +430,7 @@ func _practice_lesson(index: int) -> void:
 	_parkour_stage_only = is_stage
 	var arabic := GameManager.is_rtl()
 	_restart_button.text = ("أعد المستوى" if arabic else "Retry stage") if is_stage else (("أعد الباركور" if arabic else "Retry parkour") if _parkour_active else ("إعادة التدريب" if arabic else "Restart training"))
+	Cartoon._sync_centered_content(_restart_button)
 	_parkour_finished = false
 	_parkour_checkpoint = stage_pick * 3 if is_stage else 0
 	_parkour_goal = (stage_pick + 1) * 3 if is_stage else 9

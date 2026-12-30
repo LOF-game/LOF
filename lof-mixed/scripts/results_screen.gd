@@ -15,7 +15,7 @@ const GameConstants := preload("res://scripts/game_constants.gd")
 const RewardsScene := preload("res://scenes/ui/rewards_menu.tscn")
 const Tokens := preload("res://scripts/ui_tokens.gd")
 
-const PANEL_MAX_WIDTH := 560.0
+const PANEL_MAX_WIDTH := 760.0
 const PANEL_MAX_HEIGHT := 520.0
 const PAGE_MIN_HEIGHT := 150.0
 
@@ -58,7 +58,9 @@ func show_results(results: Array, headline: String, practice: bool) -> void:
 
 	var view_size := get_viewport().get_visible_rect().size
 	var compact := _is_compact(get_viewport(), 760.0)
-	var narrow := view_size.x < 620.0
+	# The card, not just the physical screen, determines whether three actions
+	# fit. Below 700 px use a vertical stack; wider cards share one flexible row.
+	var narrow := view_size.x < 700.0
 
 	_panel = Cartoon.panel()
 	_panel.name = "ResultsWidget"
@@ -139,6 +141,16 @@ func show_results(results: Array, headline: String, practice: bool) -> void:
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(buttons)
 	_build_actions(buttons, narrow, is_classic)
+	# Fixed per-button widths (190/170 px) made the three actions wider than the
+	# 560 px card. Let them share the actual content width and ellipsize only
+	# when a translation is genuinely too long.
+	for child in buttons.get_children():
+		if child is Button:
+			var action := child as Button
+			action.custom_minimum_size.x = 0.0
+			action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			action.clip_text = true
+			action.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
 	var center := CenterContainer.new()
 	center.name = "ResultsCenter"
@@ -233,7 +245,9 @@ func _build_leaderboard_page(compact: bool, narrow: bool) -> void:
 	for r0 in results:
 		var rk := int(r0.get("rank", 1))
 		rank_counts[rk] = int(rank_counts.get(rk, 0)) + 1
-	var show_acc := not narrow
+	# KO/accuracy are optional columns. Keep them off smaller cards instead of
+	# letting their fixed widths push the player names and rows out of view.
+	var show_acc := get_viewport().get_visible_rect().size.x >= 1600.0
 	var is_ko := false
 	for r0 in results:
 		if bool(r0.get("ko_mode", false)):
