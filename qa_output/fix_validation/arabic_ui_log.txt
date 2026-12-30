@@ -47,7 +47,9 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
 [AR-UI] PASS English menu stays LTR
 [AR-UI] PASS English color names preserved
 [AR-UI] finished with 0 failure(s)
-WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 45 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 100 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2535)
 ERROR: 2 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
