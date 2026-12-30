@@ -177,24 +177,17 @@ func _build_banner() -> void:
 	_progress_text.add_theme_font_size_override("font_size", 17)
 	_progress_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(_progress_text)
-	var restart := Button.new()
-	restart.theme = Cartoon.theme()
-	# Set the label before attaching the icon so set_icon() uses the same
-	# single-visible-copy path as the other cartoon buttons.
-	restart.text = "إعادة التدريب" if GameManager.is_rtl() else "Restart training"
+	var restart_text := "إعادة التدريب" if GameManager.is_rtl() else "Restart training"
 	var wide_tutorial := get_viewport().get_visible_rect().size.x >= 900.0
-	restart.custom_minimum_size = Vector2(200 if wide_tutorial else 160, 64)
-	restart.clip_text = true
-	restart.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	Cartoon.set_icon(restart, "reset")
-	Cartoon._cap_button_font(restart)
+	# Use the shared factory so the button style and font colours are explicitly
+	# initialized before the centered icon/label content is installed.
+	var restart := Cartoon.button(restart_text, _restart_practice, Cartoon.STYLE_NORMAL, Vector2(200 if wide_tutorial else 160, 64), "reset")
 	# Keep the complete training label inside the top row without forcing a
 	# wider three-button row onto a phone.
 	restart.add_theme_font_size_override("font_size", 16 if wide_tutorial else (14 if get_viewport().get_visible_rect().size.x >= 700.0 else 13))
 	restart.add_theme_constant_override("icon_max_width", 20 if wide_tutorial else 18)
 	restart.add_theme_constant_override("icon_max_height", 20 if wide_tutorial else 18)
 	Cartoon._sync_centered_content(restart)
-	restart.pressed.connect(_restart_practice)
 	_restart_button = restart
 	restart.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_exit_button.get_parent().add_child(restart)

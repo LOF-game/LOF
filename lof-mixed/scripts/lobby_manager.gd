@@ -173,8 +173,12 @@ func _build() -> void:
 	_room_edit.focus_entered.connect(_on_field_focused.bind(_room_edit))
 	host_col.add_child(_room_edit)
 	var max_row := UIKit.hbox(8)
-	max_row.add_child(Cartoon.icon_label(GameManager.t("max_players"), "group", 18, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
-	max_row.add_child(UIKit.spacer())
+	# The label row must share the available width with the steppers. Without
+	# EXPAND_FILL the spacer/stepper minimums leave its autowrapping Label 1 px
+	# wide, which wraps every letter vertically and pushes Create Room offscreen.
+	var max_label := Cartoon.icon_label(GameManager.t("max_players"), "group", 18, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	max_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	max_row.add_child(max_label)
 	max_row.add_child(Cartoon.button("-", func() -> void: _set_max(_max_value - 1), Cartoon.STYLE_NORMAL, Vector2(56, 54)))
 	_max_label = Cartoon.label(str(_max_value), 24, Color(1.0, 0.85, 0.12))
 	_max_label.custom_minimum_size = Vector2(56, 0)
@@ -188,7 +192,9 @@ func _build() -> void:
 	_ip_list_label = Cartoon.wrapped_label("", 17, Color(1.0, 0.85, 0.12))
 	_ip_list_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ip_port_row.add_child(_ip_list_label)
-	ip_port_row.add_child(Cartoon.icon_label(GameManager.t("port"), "info", 16, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_LEFT))
+	var port_label := Cartoon.icon_label(GameManager.t("port"), "info", 16, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_LEFT)
+	port_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ip_port_row.add_child(port_label)
 	_port_edit = LineEdit.new()
 	_port_edit.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_port_edit.text_direction = Control.TEXT_DIRECTION_LTR

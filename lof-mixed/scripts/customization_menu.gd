@@ -277,7 +277,7 @@ func _build() -> void:
 	colors_page.add_child(_detail_name)
 	_refresh_detail_swatches()
 	colors_page.add_child(Cartoon.icon_label(GameManager.t("custom_color"), "opacity", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
-	_custom_color_btn = Cartoon.button("", _on_custom_color_unlock, Cartoon.STYLE_PRIMARY, Vector2(0, 48), "coin")
+	_custom_color_btn = Cartoon.button(GameManager.t("custom_color_unlock") % SaveManager.CUSTOM_COLOR_COST, _on_custom_color_unlock, Cartoon.STYLE_PRIMARY, Vector2(0, 48), "coin")
 	colors_page.add_child(_custom_color_btn)
 	_color_picker_btn = ColorPickerButton.new()
 	_color_picker_btn.name = "CustomColorPicker"
