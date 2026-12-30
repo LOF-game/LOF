@@ -189,7 +189,8 @@ func _build() -> void:
 	host_col.add_child(Cartoon.button(GameManager.t("create_room"), _on_host_pressed, Cartoon.STYLE_PRIMARY, Vector2(0, 62), "plus"))
 	# Shareable IP and port share one compact line. Splitting them cost a whole
 	# row that pushed the port field under the painted bottom pins.
-	var ip_port_row := UIKit.hbox(8)
+	var ip_port_row := BoxContainer.new()
+	ip_port_row.add_theme_constant_override("separation", 8)
 	_ip_port_row = ip_port_row
 	_ip_list_label = Cartoon.wrapped_label("", 17, Color(1.0, 0.85, 0.12))
 	_ip_list_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
