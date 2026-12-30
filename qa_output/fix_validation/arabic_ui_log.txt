@@ -36,6 +36,21 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
 [AR-UI] PASS empty name hint translated
 [AR-UI] PASS original colors translated
 [AR-UI] PASS customization adapts after resize
+ERROR: Can't change orientation of HBoxContainer.
+   at: set_vertical (scene/gui/box_container.cpp:373)
+   GDScript backtrace (most recent call first):
+       [0] _on_viewport_resized (res://scripts/lobby_manager.gd:395)
+       [1] _ready (res://scripts/lobby_manager.gd:73)
+       [2] run_test (res://tests/arabic_ui_test.gd:86)
+ERROR: Can't change orientation of HBoxContainer.
+   at: set_vertical (scene/gui/box_container.cpp:373)
+   GDScript backtrace (most recent call first):
+       [0] _on_viewport_resized (res://scripts/lobby_manager.gd:395)
+ERROR: Can't change orientation of HBoxContainer.
+   at: set_vertical (scene/gui/box_container.cpp:373)
+   GDScript backtrace (most recent call first):
+       [0] _on_viewport_resized (res://scripts/lobby_manager.gd:395)
+       [1] _relayout_after_show (res://scripts/lobby_manager.gd:375)
 [AR-UI] PASS lobby uses RTL layout
 [AR-UI] PASS IP address and port stay LTR
 [AR-UI] PASS invalid IP shows Arabic error
@@ -49,6 +64,8 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
 [AR-UI] finished with 0 failure(s)
 WARNING: 45 RIDs of type "CanvasItem" were leaked.
    at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
-WARNING: 90 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 100 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2535)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
 ARABIC_UI_EXIT=0
