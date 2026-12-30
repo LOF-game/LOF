@@ -51,10 +51,10 @@ void fragment() {
 	float maxc = max(source.r, max(source.g, source.b));
 	float minc = min(source.r, min(source.g, source.b));
 	float saturation = (maxc - minc) / max(maxc, 0.0001);
-	float neutral = smoothstep(0.84, 0.98, maxc)
+	float neutral = smoothstep(0.72, 0.86, maxc)
 		* (1.0 - smoothstep(0.06, 0.18, saturation));
 	float luminance = dot(source.rgb, vec3(0.2126, 0.7152, 0.0722));
-	float shade = clamp(luminance / 0.92, 0.15, 1.15);
+	float shade = clamp(luminance / 0.86, 0.15, 1.15);
 	// Keep the selected body tint consistent across UV paint values; the game
 	// lights and soft shadows provide most of the visible shape.
 	vec3 recolored = body_color.rgb * (0.92 + 0.08 * shade);

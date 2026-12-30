@@ -108,10 +108,10 @@ func _check_shader_source() -> void:
 		and "vec3 accent_base = mix(detail, accent_tint, clamp(accent_strength, 0.0, 1.0));" in code
 		and "albedo = mix(albedo, accent_base, clamp(accent * detail_strength, 0.0, 1.0));" in code,
 		"accent islands blend detail_color with accent_color via accent_strength")
-	check("float shade = clamp(luminance / 0.92, 0.15, 1.15);" in code
+	check("float shade = clamp(luminance / 0.86, 0.15, 1.15);" in code
 		and "vec3 recolored = body_color.rgb * (0.92 + 0.08 * shade);" in code,
 		"body tint uses the neutral atlas luminance as shading")
-	check("smoothstep(0.84, 0.98, maxc)" in code
+	check("smoothstep(0.72, 0.86, maxc)" in code
 		and "* (1.0 - smoothstep(0.06, 0.18, saturation));" in code,
 		"body mask matches the neutral atlas shell range")
 	check("uniform sampler2D paint_texture : source_color, filter_linear_mipmap;" in code
