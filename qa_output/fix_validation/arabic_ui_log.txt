@@ -17,13 +17,38 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio/audio_server.cpp:258)
 
-SCRIPT ERROR: Parse Error: Cannot infer the type of "dash_card" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://tests/arabic_ui_test.gd:49)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "refreshed_card" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://tests/arabic_ui_test.gd:59)
-ERROR: Failed to load script "res://tests/arabic_ui_test.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
 [MCPRuntimeServer] port: scanning 6570-6585 (default)
 [MCPRuntimeServer] listening on 127.0.0.1:6570
 [MCPRegistry] runtime port 6570 registered for /home/runner/work/LOF/LOF/lof-mixed
-ARABIC_UI_EXIT=124
+[AR-UI] PASS bundled font supports Arabic and Latin
+[MobileUX] haptics=false reduced_motion=false battery_saver=false tablet=true
+[AR-UI] PASS Arabic main menu uses RTL layout
+[AR-UI] PASS play and tutorial are prioritized
+[AR-UI] PASS customization opens with RTL layout
+[AR-UI] PASS customization stacks for narrow viewport
+[AR-UI] PASS customization panel fits narrow viewport
+[AR-UI] PASS Abilities and Progress tabs open their own pages
+[AR-UI] PASS core actions have ability cards
+[AR-UI] PASS equipped core action offers Unequip
+[AR-UI] PASS Unequip removes a core action through the UI
+[AR-UI] PASS ability card refreshes after Unequip
+[AR-UI] PASS customization content scrolls on short viewport
+[AR-UI] PASS empty name hint translated
+[AR-UI] PASS original colors translated
+[AR-UI] PASS customization adapts after resize
+[AR-UI] PASS lobby uses RTL layout
+[AR-UI] PASS IP address and port stay LTR
+[AR-UI] PASS invalid IP shows Arabic error
+[AR-UI] PASS map picker is RTL and builds a card for every map
+[AR-UI] PASS map picker keeps the selected map and select action after resize
+[AR-UI] PASS map card selects on one tap without closing
+[AR-UI] PASS select action confirms the chosen map
+[AR-UI] PASS results screen uses RTL
+[AR-UI] PASS English menu stays LTR
+[AR-UI] PASS English color names preserved
+[AR-UI] finished with 0 failure(s)
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2535)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ARABIC_UI_EXIT=0
