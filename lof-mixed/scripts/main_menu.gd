@@ -969,17 +969,16 @@ func _on_viewport_resized() -> void:
 	for button in _menu_buttons:
 		button.pivot_offset = button.size * 0.5
 
-	# Portrait phones crop the 16:9 artwork to a narrow column, which puts the
-	# mascot's face right behind the action card. Lift the artwork so the face
-	# and upper body stay visible above the sheet; the bottom gap is hidden
-	# behind the opaque card. Landscape and desktop keep the untouched framing.
+	# KEEP_ASPECT_COVERED already crops the artwork to the viewport. Moving the
+	# TextureRect itself exposes the solid sky on tall RTL phones (a cyan strip
+	# on the left and bottom). Keep its full-rect anchors and let the texture
+	# crop internally instead of moving the control.
 	if _bg != null:
-		var lift := view.y * 0.26 if portrait else 0.0
-		var recenter := view.x * 0.20 if portrait else 0.0
-		_bg.offset_top = -lift
-		_bg.offset_bottom = -lift
-		_bg.offset_left = recenter
-		_bg.offset_right = recenter
+		_bg.offset_left = 0.0
+		_bg.offset_top = 0.0
+		_bg.offset_right = 0.0
+		_bg.offset_bottom = 0.0
+		_bg.scale = Vector2.ONE
 
 	_layout_chrome(view, compact)
 	_fit_menu_actions_height.call_deferred()
@@ -1147,6 +1146,7 @@ func _fit_menu_button_text(b: Button) -> void:
 		size -= 1
 	if size != b.get_theme_font_size("font_size"):
 		b.add_theme_font_size_override("font_size", size)
+		Cartoon._sync_centered_content(b)
 
 
 ## The action card is centred when it fits and scrolls naturally when it does
@@ -1892,11 +1892,15 @@ func _make_section_head(compact: bool, short_view := false) -> Control:
 	ranked.name = "RankedTournamentButton"
 	ranked.tooltip_text = GameManager.t("classic_ranked")
 	ranked.accessibility_name = GameManager.t("classic_ranked")
-	ranked.clip_text = false
+	# The section title expands; give the ranked chip enough room for its own
+	# icon and translation instead of collapsing it to an icon-sized square.
+	ranked.custom_minimum_size.x = 160.0
+	ranked.clip_text = true
 	ranked.add_theme_font_size_override("font_size", Tokens.FS_BODY)
 	ranked.add_theme_constant_override("icon_max_width", 20)
 	ranked.add_theme_constant_override("icon_max_height", 20)
 	ranked.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	Cartoon._sync_centered_content(ranked)
 	row.add_child(ranked)
 	return row
 

@@ -1032,6 +1032,7 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 	label.text = b.text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	# clip_text collapses Label's minimum width to zero. Without EXPAND_FILL the
 	# containing HBox gives the label its 1 px minimum and the text disappears.
@@ -1044,7 +1045,11 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 	label.add_theme_font_size_override("font_size", b.get_theme_font_size("font_size"))
 
 	var icon_left := icon_trailing == rtl
-	if icon_left:
+	if icon_name == "":
+		# Text-only actions must not reserve a blank icon slot. This is especially
+		# important for compact Equip/Unequip buttons on a phone.
+		row.add_child(label)
+	elif icon_left:
 		row.add_child(icon_rect)
 		row.add_child(label)
 	else:

@@ -198,17 +198,29 @@ func _audit(tag: String, root: Node) -> void:
 				var icon_w := 0.0
 				if b.icon != null:
 					icon_w = float(mini(b.get_theme_constant("icon_max_width"), b.get_theme_constant("icon_max_height"))) + 10.0
-				if tw + icon_w > r.size.x - 8.0:
+				# Ellipsis is an intentional fallback, not proof that the native
+				# invisible text is overflowing. The separate collapsed-label check
+				# below still catches a CenteredLabel that lost all its width.
+				var intentionally_clipped := b.clip_text and b.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING
+				if not intentionally_clipped and tw + icon_w > r.size.x - 8.0:
 					issues.append({"type": "BUTTON_TEXT_OVERFLOW", "name": str(c.name), "text": _text_of(c), "text_w": snappedf(tw, 1.0), "rect": _r(r)})
 			if not in_scroll and (r.position.x < -2.0 or r.position.y < -2.0 or r.end.x > vw + 2.0 or r.end.y > vh + 2.0):
 				issues.append({"type": "OFFSCREEN_BUTTON", "name": str(c.name), "text": _text_of(c), "rect": _r(r), "viewport": [vw, vh]})
 		elif c is Label:
 			var l := c as Label
+			# A visible text label with a 1 px rect is a layout failure even when
+			# its Button also has ellipsis enabled. This regression previously
+			# made every centered button label disappear.
+			if l.size.x <= 1.0 and not l.text.is_empty():
+				issues.append({"type": "LABEL_COLLAPSED", "name": str(c.name), "text": _text_of(c), "rect": _r(r)})
 			var lf := l.get_theme_font("font")
 			var lfs := l.get_theme_font_size("font_size")
 			if lf != null and not l.text.is_empty():
 				var ltw := lf.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x
-				if ltw > r.size.x + 4.0 and l.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING and not in_scroll:
+				# Autowrap deliberately uses multiple lines; measuring the whole
+				# string as one line produces false positives for ResetExplanation
+				# and PlayTitle even when the rendered label fits its rect.
+				if l.autowrap_mode == TextServer.AUTOWRAP_OFF and ltw > r.size.x + 4.0 and l.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING and not in_scroll:
 					issues.append({"type": "LABEL_TEXT_SPILL", "name": str(c.name), "text": _text_of(c), "text_w": snappedf(ltw, 1.0), "rect": _r(r)})
 	if _audit_file != null:
 		_audit_file.flush()
@@ -406,6 +418,14 @@ func audit_customization(prefix: String) -> void:
 		await _wait(0.45)
 		await _capture("%s_03_custom_%s" % [prefix, CUSTOM_TABS[i]])
 		_audit("%s_custom_%s" % [prefix, CUSTOM_TABS[i]], c)
+		# Capture the bottom as well: phone layouts put the name field, colour
+		# grids and accessory actions below the preview in the outer scroll.
+		_scroll_containers(c, true)
+		await _wait(0.2)
+		await _capture("%s_03_custom_%s_scrolled" % [prefix, CUSTOM_TABS[i]])
+		_audit("%s_custom_%s_scrolled" % [prefix, CUSTOM_TABS[i]], c)
+		_scroll_containers(c, false)
+		await _wait(0.15)
 	# Deep test of the superpowers (abilities) tab.
 	if show_tab.is_valid():
 		show_tab.call(ABILITIES_TAB)

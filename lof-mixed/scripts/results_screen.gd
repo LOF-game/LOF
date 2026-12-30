@@ -151,6 +151,11 @@ func show_results(results: Array, headline: String, practice: bool) -> void:
 			action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			action.clip_text = true
 			action.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			# The painted icon and pill margins consume roughly half of a compact
+			# action. Keep the full Achievements/PLAY AGAIN/MAIN MENU labels at a
+			# readable size rather than letting the display font ellipsize them.
+			action.add_theme_font_size_override("font_size", 18 if narrow else 20)
+			Cartoon._sync_centered_content(action)
 
 	var center := CenterContainer.new()
 	center.name = "ResultsCenter"

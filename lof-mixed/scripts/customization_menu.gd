@@ -437,7 +437,7 @@ func _add_ability_card(grid: GridContainer, id: String, equipped: Array[String],
 	badge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text_col.add_child(badge)
-	var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(108 if wide else 96, 40))
+	var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(120 if wide else 116, 40))
 	action.name = "ActionButton"
 	action.size_flags_horizontal = Control.SIZE_SHRINK_END
 	action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -445,7 +445,7 @@ func _add_ability_card(grid: GridContainer, id: String, equipped: Array[String],
 	action.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	# These are compact card actions, not full-width menu buttons. A 26 px font
 	# makes Equip/Unequip ellipsized even when the slot itself is reachable.
-	action.add_theme_font_size_override("font_size", 16 if wide else 18)
+	action.add_theme_font_size_override("font_size", 16)
 	if is_equipped:
 		action.text = GameManager.t("unequip")
 	elif is_owned:
@@ -487,12 +487,18 @@ func _apply_actions_layout(width: float) -> void:
 		for action in [_save_action, _reset_action]:
 			action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			action.custom_minimum_size = Vector2(0, 50)
+		_save_action.add_theme_font_size_override("font_size", 20)
+		_reset_action.add_theme_font_size_override("font_size", 16)
 	else:
 		for action in [_save_action, _reset_action]:
 			action.size_flags_horizontal = Control.SIZE_SHRINK_END
 			action.custom_minimum_size = Vector2(0, 52)
 		_save_action.custom_minimum_size = Vector2(210, 52)
-		_reset_action.custom_minimum_size = Vector2(240, 52)
+		_reset_action.custom_minimum_size = Vector2(300, 52)
+		_save_action.add_theme_font_size_override("font_size", 22)
+		_reset_action.add_theme_font_size_override("font_size", 18)
+	Cartoon._sync_centered_content(_save_action)
+	Cartoon._sync_centered_content(_reset_action)
 
 
 func _on_viewport_resized() -> void:
@@ -519,6 +525,7 @@ func _on_viewport_resized() -> void:
 	_fit_body_height()
 	if is_instance_valid(_ability_loadout):
 		_refresh_abilities_tab()
+	_refresh_custom_color_ui()
 	_frame_preview_camera()
 
 
@@ -531,14 +538,30 @@ func _apply_preview_size() -> void:
 	if _preview_frame == null or _preview_container == null or _body_layout == null:
 		return
 	var compact := _body_layout.vertical
-	if _preview_small:
-		var small := Vector2(0, 200) if compact else Vector2(240, 0)
+	if compact:
+		# A tall preview consumed the whole 600 px-high body and hid the tab
+		# strip until the user scrolled. Keep the character visible, but leave
+		# room for tabs and the first controls at every supported height.
+		var view_h := get_viewport().get_visible_rect().size.y
+		var full_h := 240.0
+		if view_h < 520.0:
+			full_h = 110.0
+		elif view_h < 650.0:
+			full_h = 140.0
+		elif view_h < 760.0:
+			full_h = 180.0
+		var preview_h := maxf(90.0, full_h * 0.65) if _preview_small else full_h
+		var stacked := Vector2(0, preview_h)
+		_preview_frame.custom_minimum_size = stacked
+		_preview_container.custom_minimum_size = stacked
+	elif _preview_small:
+		var small := Vector2(240, 0)
 		_preview_frame.custom_minimum_size = small
 		_preview_container.custom_minimum_size = small
 	else:
 		# The character is the point of this screen: give the preview column
 		# more of the panel and shrink the options column beside it.
-		var full := Vector2(0, 380) if compact else Vector2(360, 0)
+		var full := Vector2(360, 0)
 		_preview_frame.custom_minimum_size = full
 		_preview_container.custom_minimum_size = full
 
@@ -722,6 +745,8 @@ func _refresh_custom_color_ui() -> void:
 	if _custom_color_btn != null:
 		_custom_color_btn.visible = not SaveManager.custom_color_unlocked
 		_custom_color_btn.text = GameManager.t("custom_color_unlock") % SaveManager.CUSTOM_COLOR_COST
+		var unlock_font := 16 if get_viewport().get_visible_rect().size.x < 700.0 else 18
+		_custom_color_btn.add_theme_font_size_override("font_size", unlock_font)
 		Cartoon._sync_centered_content(_custom_color_btn)
 	if _color_picker_btn != null:
 		_color_picker_btn.visible = SaveManager.custom_color_unlocked
