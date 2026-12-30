@@ -111,7 +111,7 @@ func _build() -> void:
 
 	var body := BoxContainer.new()
 	_body_layout = body
-	body.vertical = get_viewport().get_visible_rect().size.x < 1100.0
+	body.vertical = get_viewport().get_visible_rect().size.x < 900.0
 	body.add_theme_constant_override("separation", 10)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
