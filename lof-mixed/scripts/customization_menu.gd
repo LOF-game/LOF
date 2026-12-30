@@ -437,12 +437,15 @@ func _add_ability_card(grid: GridContainer, id: String, equipped: Array[String],
 	badge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text_col.add_child(badge)
-	var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(76 if wide else 88, 40))
+	var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(108 if wide else 96, 40))
 	action.name = "ActionButton"
 	action.size_flags_horizontal = Control.SIZE_SHRINK_END
 	action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	action.clip_text = true
 	action.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# These are compact card actions, not full-width menu buttons. A 26 px font
+	# makes Equip/Unequip ellipsized even when the slot itself is reachable.
+	action.add_theme_font_size_override("font_size", 16 if wide else 18)
 	if is_equipped:
 		action.text = GameManager.t("unequip")
 	elif is_owned:
@@ -452,6 +455,9 @@ func _add_ability_card(grid: GridContainer, id: String, equipped: Array[String],
 	else:
 		action.text = GameManager.t("unlock")
 		action.disabled = not can_buy
+	# The card action starts with empty text, so button() cannot install its
+	# single visible label yet. Install it now that Equip/Unequip/Unlock is set.
+	Cartoon._install_centered_content(action, "", false, GameManager.is_rtl())
 	action.pressed.connect(func():
 		var r: String = ""
 		if is_equipped:

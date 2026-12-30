@@ -1033,6 +1033,9 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# clip_text collapses Label's minimum width to zero. Without EXPAND_FILL the
+	# containing HBox gives the label its 1 px minimum and the text disappears.
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# The painted pill already separates the copy: the ghost button's heavy
 	# purple outline reads as a second, offset copy of the text.
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))

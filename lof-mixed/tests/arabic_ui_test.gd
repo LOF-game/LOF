@@ -46,7 +46,7 @@ func run_test() -> void:
 	var abilities_page := custom.find_child("CustomizePage3", true, false) as Control
 	var progress_page := custom.find_child("CustomizePage4", true, false) as Control
 	check(abilities_page != null and abilities_page.visible and progress_page != null and not progress_page.visible, "Abilities and Progress tabs open their own pages")
-	var dash_card := custom.find_child("AbilityCard_dash", true, false)
+	var dash_card: Node = custom.find_child("AbilityCard_dash", true, false)
 	check(dash_card != null, "core actions have ability cards")
 	if dash_card != null:
 		var dash_button := dash_card.find_child("ActionButton", true, false) as Button
@@ -56,7 +56,7 @@ func run_test() -> void:
 			await get_tree().process_frame
 			await get_tree().process_frame
 			check(not SaveManager.equipped_actions.has("dash"), "Unequip removes a core action through the UI")
-			var refreshed_card := custom.find_child("AbilityCard_dash", true, false)
+			var refreshed_card: Node = custom.find_child("AbilityCard_dash", true, false)
 			var refreshed_button: Button = null
 			if refreshed_card != null:
 				refreshed_button = refreshed_card.find_child("ActionButton", true, false) as Button

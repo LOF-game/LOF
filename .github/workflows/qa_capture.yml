@@ -67,6 +67,18 @@ jobs:
           set +e
           QA_OUT="$GITHUB_WORKSPACE/qa_output/fix_validation" timeout 420 stdbuf -oL -eL xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . --quit-after 60000 res://tools/qa_full_audit.tscn > "$GITHUB_WORKSPACE/qa_output/fix_validation/godot_log.txt" 2>&1
           echo "CAPTURE_EXIT=$?" >> "$GITHUB_WORKSPACE/qa_output/fix_validation/godot_log.txt"
+      - name: Validate fresh QA evidence
+        if: always()
+        run: |
+          set -e
+          test -f qa_output/fix_validation/arabic_ui_log.txt
+          test -f qa_output/fix_validation/godot_log.txt
+          test -n "$(find qa_output/fix_validation -maxdepth 1 -name '*.png' -print -quit)"
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' qa_output/fix_validation/arabic_ui_log.txt
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' qa_output/fix_validation/godot_log.txt
+          grep -q 'ARABIC_UI_EXIT=0' qa_output/fix_validation/arabic_ui_log.txt
+          grep -q '\[AR-UI\] finished with 0 failure(s)' qa_output/fix_validation/arabic_ui_log.txt
+          grep -q 'CAPTURE_EXIT=0' qa_output/fix_validation/godot_log.txt
       - name: Commit QA output
         if: always()
         run: |
