@@ -613,6 +613,16 @@ func audit_misc_screens(prefix: String) -> void:
 			await _wait(0.4)
 		await _capture("%s_04_%s" % [prefix, nm])
 		_audit("%s_%s" % [prefix, nm], node)
+		if nm == "lobby":
+			# The IP/port row is intentionally below the first viewport on a
+			# short panel. Capture the real scrolled state rather than treating
+			# that partial row as either a defect or proof of reachability.
+			_scroll_containers(node, true)
+			await _wait(0.25)
+			await _capture("%s_04_%s_scrolled" % [prefix, nm])
+			_audit("%s_%s_scrolled" % [prefix, nm], node)
+			_scroll_containers(node, false)
+			await _wait(0.15)
 		if nm == "results":
 			var tab := _find_node_by_name(node, "ResultsTab1")
 			if tab is Button:
