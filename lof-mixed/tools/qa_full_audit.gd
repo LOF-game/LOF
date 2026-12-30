@@ -162,7 +162,9 @@ func _audit(tag: String, root: Node) -> void:
 		if not c.is_visible_in_tree():
 			continue
 		var r: Rect2 = c.get_global_rect()
-		var in_scroll := bool(e["in_scroll"])
+		var in_scroll: bool = e["in_scroll"]
+		var clip_v: Variant = c.get("clip_text")
+		var overrun_v: Variant = c.get("text_overrun_behavior")
 		var item := {
 			"tag": tag,
 			"name": str(c.name),
@@ -173,8 +175,8 @@ func _audit(tag: String, root: Node) -> void:
 			"w": snappedf(r.size.x, 0.1),
 			"h": snappedf(r.size.y, 0.1),
 			"in_scroll": in_scroll,
-			"clip_text": bool(c.get("clip_text")),
-			"overrun": int(c.get("text_overrun_behavior")),
+			"clip_text": clip_v == true,
+			"overrun": int(overrun_v) if overrun_v != null else 0,
 		}
 		if _audit_file != null:
 			_audit_file.store_line(JSON.stringify(item))
@@ -213,7 +215,7 @@ func _audit(tag: String, root: Node) -> void:
 	# Overlapping sibling buttons (outside scroll containers).
 	for e in entries:
 		var parent := e["parent"] as Control
-		if parent == null or bool(e["in_scroll"]):
+		if parent == null or e["in_scroll"] == true:
 			continue
 		var kids: Array = []
 		for k in parent.get_children():
@@ -416,18 +418,31 @@ func audit_customization(prefix: String) -> void:
 	_audit("%s_abilities_unlocked" % prefix, c)
 	_log("ABILITIES_AFTER_UNLOCK owned=%s equipped=%s" % [str(SaveManager.owned_abilities), str(SaveManager.equipped_actions)])
 	_dump_ability_cards(page, "unlocked")
-	# 2) Unequip everything through the card buttons.
+	# 2) Free a slot through the UI if possible. Base actions are not listed on
+	# this tab, so a loadout full of them leaves no Unequip button at all.
+	var freed := false
 	for step in 6:
 		var b := _find_ability_button(page, t_unequip)
 		if b == null:
 			break
+		freed = true
 		_log("ABILITY_CLICK unequip step=%d" % step)
 		b.pressed.emit()
+		await _wait(0.3)
+	if not freed:
+		_log("ABILITY_NO_UNEQUIP_BUTTON equipped=%s" % str(SaveManager.equipped_actions))
+		# Workaround used only to keep testing: free slots via SaveManager.
+		for base_id in ["dash", "grab"]:
+			var res: String = SaveManager.unequip_action(base_id)
+			_log("ABILITY_WORKAROUND_UNEQUIP_BASE %s -> %s" % [base_id, res])
+		var grid := _ability_grid(page)
+		if grid != null and c.has_method("_refresh_abilities_tab"):
+			c.call("_refresh_abilities_tab", grid)
 		await _wait(0.3)
 	await _capture("%s_03_abilities_unequipped" % prefix)
 	_log("ABILITIES_AFTER_UNEQUIP equipped=%s slots=%s" % [str(SaveManager.equipped_actions), str(SaveManager.action_slot_map())])
 	_dump_ability_cards(page, "unequipped")
-	# 3) Equip again up to MAX_EQUIPPED; the 5th must be disabled ("full").
+	# 3) Equip superpowers through the card buttons up to MAX_EQUIPPED.
 	for step in 6:
 		var b := _find_ability_button(page, t_equip)
 		if b == null:
@@ -442,9 +457,37 @@ func audit_customization(prefix: String) -> void:
 	await _wait(0.3)
 	await _capture("%s_03_abilities_equipped" % prefix)
 	_audit("%s_abilities_equipped" % prefix, c)
+	_log("ABILITIES_EQUIPPED equipped=%s slots=%s" % [str(SaveManager.equipped_actions), str(SaveManager.action_slot_map())])
+	_dump_ability_cards(page, "equipped")
+	# 4) Unequip one equipped superpower through the UI, then re-equip it.
+	var ub := _find_ability_button(page, t_unequip)
+	if ub != null:
+		_log("ABILITY_CLICK unequip_final text=%s" % ub.text)
+		ub.pressed.emit()
+		await _wait(0.3)
+		await _capture("%s_03_abilities_unequipped_one" % prefix)
+		_log("ABILITIES_AFTER_ONE_UNEQUIP equipped=%s" % str(SaveManager.equipped_actions))
+		var eb := _find_ability_button(page, t_equip)
+		if eb != null and not eb.disabled:
+			_log("ABILITY_CLICK re_equip")
+			eb.pressed.emit()
+			await _wait(0.3)
+	await _capture("%s_03_abilities_final" % prefix)
 	_log("ABILITIES_FINAL equipped=%s slots=%s" % [str(SaveManager.equipped_actions), str(SaveManager.action_slot_map())])
 	_dump_ability_cards(page, "final")
 	_log("CUSTOMIZATION_DONE %s" % prefix)
+
+
+func _ability_grid(root: Node) -> GridContainer:
+	if root == null or not root.is_visible_in_tree():
+		return null
+	if root is GridContainer:
+		return root as GridContainer
+	for ch in root.get_children():
+		var g := _ability_grid(ch)
+		if g != null:
+			return g
+	return null
 
 
 func _ability_action_buttons(root: Node) -> Array:
@@ -596,15 +639,16 @@ func audit_gameplay_abilities(prefix: String) -> void:
 			await _wait(0.2)
 	else:
 		_log("TOUCH_CONTROLS_MISSING")
-	# 2) Invoke every equipped superpower through the player ability function.
+	# 2) Invoke every superpower through the player ability function, whether or
+	# not it is currently equipped (four slots cannot hold all five).
 	if player != null and player.has_method("_try_ability"):
-		var equipped: Array = SaveManager.equipped_actions.duplicate()
-		for id in equipped:
-			var ability_id := str(id)
-			_log("ABILITY_TRY %s" % ability_id)
+		for it in AbilitiesLib.ITEMS:
+			var ability_id := str(it["id"])
+			_log("ABILITY_TRY %s equipped=%s" % [ability_id, str(SaveManager.is_action_equipped(ability_id))])
 			player.call("_try_ability", ability_id, ability_id != "fly")
-			await _wait(0.7)
+			await _wait(1.0)
 			await _capture("%s_05_ability_%s" % [prefix, ability_id])
+			_log("ABILITY_CD %s %s" % [ability_id, str(player.get("_ability_cd"))])
 		_audit("%s_arena_after_abilities" % prefix, arena)
 	else:
 		_log("PLAYER_ABILITY_METHOD_MISSING")
