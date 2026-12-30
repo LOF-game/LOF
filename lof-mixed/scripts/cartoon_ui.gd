@@ -181,6 +181,18 @@ static func theme() -> Theme:
 	th.set_color("font_color", "Label", WHITE)
 	th.set_font_size("font_size", "Label", 22)
 
+	# LineEdit does not inherit Button's colours. Without an explicit theme it
+	# can fall back to a dark/default font on the purple panels, making saved
+	# names look blank in RTL mode. Keep the same readable field treatment in
+	# every menu that uses Cartoon.theme().
+	th.set_stylebox("normal", "LineEdit", stylebox(Color(0, 0, 0, 0.35), 12, Color(1, 1, 1, 0.4), 2, 10))
+	th.set_stylebox("focus", "LineEdit", stylebox(Color(0, 0, 0, 0.45), 12, Color(1, 0.9, 0.3, 0.9), 2, 10))
+	th.set_color("font_color", "LineEdit", WHITE)
+	th.set_color("font_placeholder_color", "LineEdit", Color(1, 1, 1, 0.5))
+	th.set_color("font_selected_color", "LineEdit", Tokens.INK)
+	th.set_color("font_uneditable_color", "LineEdit", Color(1, 1, 1, 0.6))
+	th.set_font_size("font_size", "LineEdit", 22)
+
 	# CheckButton uses the Button styleboxes as a fallback, which would put a
 	# full pill behind its small switch. Keep toggles clean: the switch icon is
 	# the only visual, like before the texture pass.
@@ -350,6 +362,21 @@ static func _compact_button_box(style: int, hover: bool, pressed := false, disab
 	return _art_button_style(tex, region, state, ART_SQUARE_EDGE, ART_SQUARE_EDGE, 6, 4)
 
 
+static func _cap_button_font(b: Button) -> void:
+	# Native Button text still participates in layout even when it is painted
+	# transparent. Clipping makes its minimum width collapsible; capping the
+	# font to the touch target keeps tall fallback-font metrics from turning a
+	# 50 px action into a 90 px row.
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var target_height := maxf(56.0, b.custom_minimum_size.y)
+	var max_font := clampi(int(target_height * 0.48), 14, 64)
+	if b.get_theme_font_size("font_size") > max_font:
+		b.add_theme_font_size_override("font_size", max_font)
+	if b.has_meta("cc_label"):
+		_sync_centered_content(b)
+
+
 static func _style_button(b: Button, style: int, compact := false) -> void:
 	if compact:
 		b.add_theme_stylebox_override("normal", _compact_button_box(style, false))
@@ -421,6 +448,10 @@ static func _style_button(b: Button, style: int, compact := false) -> void:
 			b.add_theme_font_size_override("font_size", 25)
 			for key in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
 				b.add_theme_color_override(key, INK)
+
+	# Restyling an existing centred-content button must not bring back the
+	# native outline/shadow. The child label is the only visible text copy.
+	_cap_button_font(b)
 
 
 ## 9-patch wrapper for the original painted button art. The region is optional:
@@ -1001,7 +1032,11 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 	label.text = b.text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# clip_text collapses Label's minimum width to zero. Without EXPAND_FILL the
+	# containing HBox gives the label its 1 px minimum and the text disappears.
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# The painted pill already separates the copy: the ghost button's heavy
 	# purple outline reads as a second, offset copy of the text.
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
@@ -1010,7 +1045,11 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 	label.add_theme_font_size_override("font_size", b.get_theme_font_size("font_size"))
 
 	var icon_left := icon_trailing == rtl
-	if icon_left:
+	if icon_name == "":
+		# Text-only actions must not reserve a blank icon slot. This is especially
+		# important for compact Equip/Unequip buttons on a phone.
+		row.add_child(label)
+	elif icon_left:
 		row.add_child(icon_rect)
 		row.add_child(label)
 	else:
@@ -1018,7 +1057,10 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 		row.add_child(icon_rect)
 
 	# Hide the native pair without removing it: b.text keeps working for code
-	# and tests, and still contributes the Button's minimum size.
+	# and tests. Clipping lets its layout width collapse while the visible child
+	# label remains the only painted copy.
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.icon = null
 	for key in font_colors.keys():
 		b.add_theme_color_override(str(key), Color(0, 0, 0, 0))
@@ -1062,7 +1104,15 @@ static func _sync_centered_content(b: Button) -> void:
 		state_key = "font_disabled_color"
 	elif b.is_hovered() or b.has_focus():
 		state_key = "font_hover_color"
-	var colors: Dictionary = b.get_meta("cc_font_colors", {})
+	# Keep the most recently applied style colours. A style may be re-applied
+	# after creation (active tabs are a good example); opaque native colours are
+	# the new desired colour, while transparent ones are our own hiding pass.
+	var colors: Dictionary = b.get_meta("cc_font_colors", {}).duplicate()
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+		var live_color := b.get_theme_color(str(key))
+		if live_color.a > 0.0:
+			colors[str(key)] = live_color
+	b.set_meta("cc_font_colors", colors)
 	var color: Color = colors.get(state_key, colors.get("font_color", Tokens.INK))
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
@@ -1070,13 +1120,19 @@ static func _sync_centered_content(b: Button) -> void:
 	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	label.add_theme_constant_override("shadow_offset_x", 0)
 	label.add_theme_constant_override("shadow_offset_y", 0)
-	# A caller that re-applies a style after creation (a compact _style_button
-	# pass, for example) brings the native text colours back. Keep them
-	# transparent: the visible copy is this child label, and a half-restored
-	# native paint is what produced doubled, ghosted glyphs.
-	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+	# Mirror clipping as well as text: a long Arabic label must be clipped by
+	# the same rect as its Button instead of painting beyond the pill.
+	label.clip_text = b.clip_text
+	label.text_overrun_behavior = b.text_overrun_behavior
+	# A caller that re-applies a style after creation brings the native text
+	# paint back. Hide *all* native text paint, including outline and shadow;
+	# otherwise the old native copy remains visible beside the child label.
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color", "font_outline_color", "font_shadow_color"]:
 		if b.get_theme_color(str(key)).a > 0.0:
 			b.add_theme_color_override(str(key), Color(0, 0, 0, 0))
+	for key in ["outline_size", "shadow_offset_x", "shadow_offset_y"]:
+		if b.get_theme_constant(str(key)) != 0:
+			b.add_theme_constant_override(str(key), 0)
 	var icon_rect := b.get_meta("cc_icon_rect", null) as TextureRect
 	if icon_rect != null and is_instance_valid(icon_rect):
 		var px := mini(
@@ -1098,7 +1154,14 @@ static func _sync_centered_content(b: Button) -> void:
 		var icon_color: Color = b.get_theme_color(icon_state)
 		if icon_color.a <= 0.0:
 			icon_color = icon_colors.get(icon_state, icon_colors.get("icon_normal_color", Color.WHITE))
-		icon_rect.modulate = icon_color
+		if str(b.get_meta("cc_icon_name", "")) == "coin":
+			# The bundled coin is coloured artwork, not a white SVG glyph.
+			# Multiplying it by the button's dark icon tint turns it into a
+			# featureless black circle; preserve the artwork and only fade it
+			# when the button itself is disabled.
+			icon_rect.modulate = Color(1, 1, 1, icon_color.a)
+		else:
+			icon_rect.modulate = icon_color
 
 
 static func _button_icon_texture(icon_name: String, rtl: bool) -> Texture2D:
@@ -1154,19 +1217,8 @@ static func flat_button(
 		# Leading icons sit on the visual right in RTL; trailing icons sit on
 		# the visual left. Button icon_alignment is not auto-mirrored.
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT if icon_trailing != rtl else HORIZONTAL_ALIGNMENT_LEFT
-		if text != "":
-			# Button minimum width ignores expanded icons; measure both so a
-			# text+icon chip (e.g. RANKED) never collapses to an icon square.
-			var line_height := b.get_theme_font_size("font_size")
-			var text_width := font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, line_height).x
-			var box := b.get_theme_stylebox("normal")
-			var box_pad := 0.0
-			if box != null:
-				box_pad = box.get_margin(SIDE_LEFT) + box.get_margin(SIDE_RIGHT)
-			b.custom_minimum_size.x = maxf(
-				b.custom_minimum_size.x,
-				ceilf(text_width + float(icon_px) + float(Tokens.SPACE_S + 2) + box_pad)
-			)
+		# Do not add translated text width to custom_minimum_size. With clipping
+		# enabled it is collapsible and cannot widen an entire tab row.
 		_install_centered_content(b, icon_name, icon_trailing, rtl)
 	b.resized.connect(func() -> void: b.pivot_offset = b.size * 0.5)
 	b.mouse_entered.connect(func() -> void:
@@ -1191,6 +1243,7 @@ static func flat_button(
 	)
 	if on_pressed.is_valid():
 		b.pressed.connect(on_pressed)
+	_cap_button_font(b)
 	return b
 
 
@@ -1236,8 +1289,14 @@ static func apply_tab_style(b: Button, active: bool, font_size := 14) -> void:
 		b.add_theme_color_override(color_name, text)
 	b.add_theme_color_override("font_disabled_color", Color(text.r, text.g, text.b, 0.5))
 	b.add_theme_font_size_override("font_size", font_size)
-	b.clip_text = false
-	b.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	# Tabs share a fixed row; clipping with an ellipsis is safer than letting
+	# a long translated label widen the row and push other tabs off-screen.
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# Tabs share a row and must be allowed to shrink below their translated
+	# text width. The caller's EXPAND_FILL flag distributes the available space.
+	b.custom_minimum_size.x = minf(b.custom_minimum_size.x, 72.0)
+	_cap_button_font(b)
 
 
 ## Square icon tile for the colour/accessory shops. The icon is the item; a
@@ -1370,6 +1429,7 @@ static func button(
 		b.pressed.connect(on_pressed)
 	if icon_name != "":
 		set_icon(b, icon_name)
+	_cap_button_font(b)
 	return b
 
 
@@ -1591,8 +1651,11 @@ static func icon_label(text: String, icon_name: String, size := 22, color := WHI
 		row.add_child(icon_rect(icon_name, int(size * 1.25), color))
 	var l := label(text, size, color, align)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if wrap:
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 0.0
+	# Headings and notes must wrap inside their container rather than becoming
+	# the minimum width of a phone layout. The wrap flag remains useful to
+	# callers that want an explicit single-line heading, but never spills text.
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
 	return row
 
@@ -1786,5 +1849,6 @@ static func title(text: String, size := 42, color := YELLOW) -> Label:
 static func wrapped_label(text: String, size := 20, color := WHITE) -> Label:
 	var l := label(text, size, color, HORIZONTAL_ALIGNMENT_LEFT)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 0.0
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l

@@ -57,6 +57,8 @@ func _ready() -> void:
 func _build() -> void:
 	UIKit.dim_background(self, Tokens.OVERLAY_DIM)
 	var view := get_viewport().get_visible_rect().size
+	var view_width := view.x
+	var two_column := view_width >= 1400.0
 	var compact := view.x < 960.0 or view.y < 660.0
 	var short_view := view.y < 560.0
 	# Real padding inside the sheet: the panel stylebox content margin keeps
@@ -101,12 +103,11 @@ func _build() -> void:
 	panel.custom_minimum_size.x = clampf(
 		view.x - page_margin * 2.0,
 		300.0,
-		Tokens.PLAY_PANEL_MAX_WIDTH
+		1320.0 if two_column else Tokens.PLAY_PANEL_MAX_WIDTH
 	)
 	var box := UIKit.vbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S + 4)
 	panel.add_child(box)
 
-	var view_width := view.x
 	var compact_header := view_width < 560.0
 	var narrow_header := view_width < 900.0
 
@@ -129,6 +130,7 @@ func _build() -> void:
 		reset_button.add_theme_color_override(icon_key, Tokens.INK)
 	Cartoon._style_button(reset_button, Cartoon.STYLE_DANGER, true)
 	reset_button.text = ""
+	Cartoon._sync_centered_content(reset_button)
 	reset_button.tooltip_text = GameManager.t("reset_all")
 	reset_button.accessibility_name = GameManager.t("reset_all")
 	# Icon buttons stay circular: a square minimum on both axes, not a wide
@@ -258,9 +260,10 @@ func _collect_grids(node: Node, out: Array) -> void:
 ## when the window or phone is narrow.
 func _settings_grid(view_width: float) -> GridContainer:
 	var grid := GridContainer.new()
-	# A slider row needs ~600px (label + slider + value); two of them plus the
-	# separation only fit from 1244px up, so stay single-column below that.
-	grid.columns = 1 if view_width < 1244.0 else 2
+	# Two columns are used only when the panel itself has room for two ~590px
+	# slider rows. At 1280 the panel is intentionally 960px wide, so a viewport-
+	# based threshold here used to force the panel wider than the screen.
+	grid.columns = 2 if view_width >= 1400.0 else 1
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 24)
 	grid.add_theme_constant_override("v_separation", 8)
@@ -569,23 +572,30 @@ func _ask_reset() -> void:
 	add_child(_confirm)
 	UIKit.dim_background(_confirm, Color(0, 0, 0, 0.6))
 	var panel := Cartoon.panel()
-	var box := UIKit.vbox(14)
-	box.add_child(Cartoon.title(GameManager.t("reset_all"), 34))
-	box.add_child(Cartoon.icon_rect("warn", 56, Cartoon.YELLOW))
-	box.add_child(Cartoon.wrapped_label(GameManager.t("reset_explain"), 20))
+	var dialog_view := get_viewport().get_visible_rect().size
+	var compact_dialog := dialog_view.x < 560.0 or dialog_view.y < 600.0
+	var box := UIKit.vbox(10 if compact_dialog else 14)
+	box.add_child(Cartoon.title(GameManager.t("reset_all"), 28 if compact_dialog else 34))
+	box.add_child(Cartoon.icon_rect("warn", 40 if compact_dialog else 56, Cartoon.YELLOW))
+	var explain := Cartoon.wrapped_label(GameManager.t("reset_explain"), 17 if compact_dialog else 20)
+	explain.name = "ResetExplanation"
+	explain.custom_minimum_size = Vector2.ZERO
+	explain.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	explain.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(explain)
 	var row := BoxContainer.new()
-	row.vertical = get_viewport().get_visible_rect().size.x < 560.0
+	row.vertical = dialog_view.x < 560.0
 	row.add_theme_constant_override("separation", 10)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	var confirm_button := Cartoon.button(GameManager.t("reset_yes"), _do_reset, Cartoon.STYLE_DANGER, Vector2(0 if row.vertical else 240, 58), "check")
-	var cancel_button := Cartoon.button(GameManager.t("cancel"), _cancel_reset, Cartoon.STYLE_NORMAL, Vector2(0 if row.vertical else 200, 58), "close")
+	var confirm_button := Cartoon.button(GameManager.t("reset_yes"), _do_reset, Cartoon.STYLE_DANGER, Vector2(0 if row.vertical else 240, 50 if compact_dialog else 58), "check")
+	var cancel_button := Cartoon.button(GameManager.t("cancel"), _cancel_reset, Cartoon.STYLE_NORMAL, Vector2(0 if row.vertical else 200, 50 if compact_dialog else 58), "close")
 	confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cancel_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(confirm_button)
 	row.add_child(cancel_button)
 	box.add_child(row)
 	panel.add_child(box)
-	_confirm.add_child(UIKit.centered(panel, Vector2(860, 520)))
+	_confirm.add_child(UIKit.centered(panel, Vector2(720, 520)))
 
 
 func _cancel_reset() -> void:

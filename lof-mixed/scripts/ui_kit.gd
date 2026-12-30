@@ -173,6 +173,7 @@ static func title(text: String, size := 56, color := COLOR_PRIMARY) -> Label:
 static func wrapped_label(text: String, size := 20, color := Color.WHITE) -> Label:
 	var l := label(text, size, color, HORIZONTAL_ALIGNMENT_LEFT)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 0.0
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
@@ -229,11 +230,12 @@ static func slider(min_value: float, max_value: float, step: float, value: float
 static func slider_row(text: String, min_value: float, max_value: float, step: float, value: float, on_changed: Callable, suffix := "", icon_name := "") -> BoxContainer:
 	var row := BoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	var tree := Engine.get_main_loop() as SceneTree
-	var compact := tree != null and tree.root.get_viewport().get_visible_rect().size.x < 760.0
-	row.vertical = compact
-	var l := label(text, 20 if compact else 22, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
-	l.custom_minimum_size = Vector2(0 if compact else 260, 44)
+	row.set_meta("slider_compact", -1)
+	var l := label(text, 20, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	# Autowrap and a zero minimum are essential: a translated label must not
+	# become the minimum width of an entire settings grid.
+	l.custom_minimum_size = Vector2(0, 44)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Keep label text crisp: no outline/shadow ghosting that can read as doubled text.
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
@@ -248,8 +250,29 @@ static func slider_row(text: String, min_value: float, max_value: float, step: f
 		on_changed.call(v)
 	)
 	s.name = "Slider"
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(s)
 	row.add_child(value_label)
+	# The main window and a SubViewport can have different sizes (the QA harness
+	# uses both). Read the row's own viewport after it enters the tree, rather
+	# than using SceneTree.root and leaving phone rows 590 px wide.
+	var layout := func() -> void:
+		if not is_instance_valid(row) or not row.is_inside_tree():
+			return
+		var viewport := row.get_viewport()
+		if viewport == null:
+			return
+		var compact_now := viewport.get_visible_rect().size.x < 700.0
+		if int(row.get_meta("slider_compact", -1)) == (1 if compact_now else 0):
+			return
+		row.set_meta("slider_compact", 1 if compact_now else 0)
+		row.vertical = compact_now
+		l.add_theme_font_size_override("font_size", 20 if compact_now else 22)
+		s.custom_minimum_size = Vector2(180 if compact_now else 240, 56)
+		value_label.custom_minimum_size = Vector2(58 if compact_now else 70, 44)
+	row.tree_entered.connect(layout)
+	row.resized.connect(layout)
+	layout.call()
 	return row
 
 

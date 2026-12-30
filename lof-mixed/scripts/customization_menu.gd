@@ -45,6 +45,7 @@ var _preview_world: Node3D = null    # preview world root (for bounds)
 var _preview_dragging := false       # true while the player drags the preview
 var _spin_resume := 0.0              # countdown before auto-spin resumes after a drag
 var _right_scroll: ScrollContainer   # scroll container for the right panel (accessed from deferred callbacks)
+var _ability_loadout: VBoxContainer
 var _custom_show_tab: Callable
 var _preview_small := false
 var _custom_color_btn: Button
@@ -110,7 +111,7 @@ func _build() -> void:
 
 	var body := BoxContainer.new()
 	_body_layout = body
-	body.vertical = get_viewport().get_visible_rect().size.x < 900.0
+	body.vertical = get_viewport().get_visible_rect().size.x < 1100.0
 	body.add_theme_constant_override("separation", 10)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -140,7 +141,7 @@ func _build() -> void:
 	_preview_frame = preview_frame
 	# The preview column is deliberately large: the player must SEE the character.
 	# 40% of the width on a wide screen, full width and tall on a phone.
-	preview_frame.custom_minimum_size = Vector2(420, 0) if not body.vertical else Vector2(0, 360)
+	preview_frame.custom_minimum_size = Vector2(360, 0) if not body.vertical else Vector2(0, 360)
 	preview_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	preview_frame.size_flags_stretch_ratio = 1.0
@@ -148,7 +149,7 @@ func _build() -> void:
 	_preview_container = container
 	container.stretch = true
 	container.gui_input.connect(_on_preview_gui_input)
-	container.custom_minimum_size = Vector2(420, 0) if not body.vertical else Vector2(0, 360)
+	container.custom_minimum_size = Vector2(360, 0) if not body.vertical else Vector2(0, 360)
 	container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var viewport := SubViewport.new()
@@ -176,20 +177,15 @@ func _build() -> void:
 	UIKit.pad_scroll(_right_scroll, 14)
 
 	# The right side is now a tabbed panel: each tab owns the rows that used to
-	# be stacked in one long column. Name + Save/Reset live on "Profile", the
-	# two colour pickers on "Colors", the shop on "Accessories", and the
-	# challenge copy on "Progress". On a phone the tab strip scrolls
-	# horizontally; on wider windows all four tabs share one row.
-	var tab_scroll := preload("res://scripts/touch_scroll_container.gd").new()
-	tab_scroll.name = "CustomizeTabs"
-	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tab_scroll.custom_minimum_size = Vector2(0, 52)
-	tab_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_child(tab_scroll)
-	var tab_row := UIKit.hbox(6)
+	# be stacked in one long column. Use a responsive grid instead of a horizontal
+	# scroll strip: every tab remains visible and reachable on a narrow phone.
+	var tab_row := GridContainer.new()
+	tab_row.name = "CustomizeTabs"
+	tab_row.columns = 3 if view.x < 700.0 else 5
 	tab_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tab_scroll.add_child(tab_row)
+	tab_row.add_theme_constant_override("h_separation", 6)
+	tab_row.add_theme_constant_override("v_separation", 6)
+	right.add_child(tab_row)
 	var pages: Array[Control] = []
 	for i in 5:
 		var page := UIKit.vbox(6)
@@ -204,12 +200,14 @@ func _build() -> void:
 	var profile_page: VBoxContainer = pages[0]
 	var colors_page: VBoxContainer = pages[1]
 	var acc_page: VBoxContainer = pages[2]
-	var progress_page: VBoxContainer = pages[3]
-	var abilities_page: VBoxContainer = pages[4]
+	# Keep the page order identical to tab_keys. The old order had Progress and
+	# Abilities swapped, so the highlighted tab opened the other page.
+	var abilities_page: VBoxContainer = pages[3]
+	var progress_page: VBoxContainer = pages[4]
 
 	var tab_keys := ["custom_tab_profile", "custom_tab_colors", "custom_tab_accessories", "custom_tab_abilities", "custom_tab_progress"]
 	var show_tab := func(index: int) -> void:
-		_preview_small = index == 2 or index == 4
+		_preview_small = index == 2 or index == 3
 		_apply_preview_size()
 		for i in pages.size():
 			pages[i].visible = i == index
@@ -230,6 +228,11 @@ func _build() -> void:
 	profile_page.add_child(Cartoon.icon_label(GameManager.t("your_name"), "edit", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
 	_name_edit = LineEdit.new()
 	_name_edit.theme = Cartoon.theme()
+	# Player names are Latin identifiers, even when the surrounding menu is
+	# RTL. Forcing the field to LTR prevents the saved name being clipped or
+	# rendered outside its visible rect in Arabic mode.
+	_name_edit.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	_name_edit.text_direction = Control.TEXT_DIRECTION_LTR
 	_name_edit.text = SaveManager.player_name
 	_name_edit.max_length = SaveManager.MAX_NAME_LENGTH
 	_name_edit.placeholder_text = "Player"
@@ -274,7 +277,7 @@ func _build() -> void:
 	colors_page.add_child(_detail_name)
 	_refresh_detail_swatches()
 	colors_page.add_child(Cartoon.icon_label(GameManager.t("custom_color"), "opacity", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
-	_custom_color_btn = Cartoon.button("", _on_custom_color_unlock, Cartoon.STYLE_PRIMARY, Vector2(0, 48), "coin")
+	_custom_color_btn = Cartoon.button(GameManager.t("custom_color_unlock") % SaveManager.CUSTOM_COLOR_COST, _on_custom_color_unlock, Cartoon.STYLE_PRIMARY, Vector2(0, 48), "coin")
 	colors_page.add_child(_custom_color_btn)
 	_color_picker_btn = ColorPickerButton.new()
 	_color_picker_btn.name = "CustomColorPicker"
@@ -311,13 +314,14 @@ func _build() -> void:
 	progress_page.add_child(Cartoon.wrapped_label(GameManager.t("progress_excludes_practice"), 13, Color(1, 1, 1, 0.7)))
 
 	# ---- Abilities tab: equip up to 4 action buttons (joystick stays fixed).
+	# The loadout editor includes the four core actions as well as superpowers;
+	# otherwise a default full loadout leaves no UI way to free a slot.
 	abilities_page.add_child(Cartoon.icon_label(GameManager.t("abilities"), "target", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
-	var ability_grid = GridContainer.new()
-	ability_grid.columns = 2 if get_viewport().get_visible_rect().size.x >= 700.0 else 1
-	ability_grid.add_theme_constant_override("h_separation", 10)
-	ability_grid.add_theme_constant_override("v_separation", 10)
-	abilities_page.add_child(ability_grid)
-	_refresh_abilities_tab(ability_grid)
+	_ability_loadout = UIKit.vbox(8)
+	_ability_loadout.name = "AbilityLoadout"
+	_ability_loadout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	abilities_page.add_child(_ability_loadout)
+	_refresh_abilities_tab(_ability_loadout)
 
 
 
@@ -328,76 +332,147 @@ func _build() -> void:
 	UIKit.add_fade_in(panel)
 
 
-## Abilities tab: build/refresh the equip grid. Each card shows one ability
-## with its icon, name, owned/free badge and an action button (no description).
-func _refresh_abilities_tab(ability_grid: Control) -> void:
-	for child in ability_grid.get_children():
+## Abilities tab: rebuild the complete loadout editor. Base actions are shown
+## too, so a full default loadout never locks the player out of equipping a power.
+func _refresh_abilities_tab(_unused: Control = null) -> void:
+	# During _build() the panel is not attached yet, but this node itself is
+	# already in the tree. Build the cards now rather than waiting for a tab switch.
+	if not is_instance_valid(_ability_loadout):
+		return
+	# Remove now as well as queue_free. Queued children otherwise contribute
+	# their old minimum sizes to this layout pass and briefly duplicate cards.
+	for child in _ability_loadout.get_children():
+		_ability_loadout.remove_child(child)
 		child.queue_free()
 	var equipped: Array[String] = SaveManager.equipped_actions
 	var owned: Array[String] = SaveManager.owned_abilities
 	var slot_map: Dictionary = SaveManager.action_slot_map()
+	var wide := get_viewport().get_visible_rect().size.x >= 1000.0
+	var title := Cartoon.label(GameManager.t("equipped_actions"), 14, Tokens.YELLOW, HORIZONTAL_ALIGNMENT_LEFT)
+	title.name = "EquippedActionsTitle"
+	_ability_loadout.add_child(title)
+	var slots := GridContainer.new()
+	slots.name = "EquippedActionSlots"
+	slots.columns = 4 if wide else 2
+	slots.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slots.add_theme_constant_override("h_separation", 8)
+	slots.add_theme_constant_override("v_separation", 8)
+	_ability_loadout.add_child(slots)
+	for slot_index in range(AbilitiesLib.MAX_EQUIPPED):
+		var action_id: String = equipped[slot_index] if slot_index < equipped.size() else ""
+		var slot_text := str(slot_index + 1) + ": "
+		slot_text += GameManager.t(AbilitiesLib.key_of(action_id)) if action_id != "" else GameManager.t("empty_slot")
+		var slot_label := Cartoon.label(slot_text, 13, Tokens.CREAM if action_id != "" else Color(1, 1, 1, 0.55))
+		slot_label.name = "EquippedSlot%d" % slot_index
+		slot_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		slot_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slots.add_child(slot_label)
+	var powers_title := Cartoon.label(GameManager.t("superpowers"), 14, Tokens.YELLOW, HORIZONTAL_ALIGNMENT_LEFT)
+	powers_title.name = "SuperpowersTitle"
+	_ability_loadout.add_child(powers_title)
+	var grid := GridContainer.new()
+	grid.name = "AbilityGrid"
+	grid.columns = 2 if wide else 1
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	_ability_loadout.add_child(grid)
+	# Keep powers first to preserve the established shop order, then expose all
+	# four core actions in a separate, equally editable section.
 	for it in AbilitiesLib.ITEMS:
-		var id := str(it["id"])
-		var is_owned := owned.has(id)
-		var is_equipped := equipped.has(id)
-		var slot: String = str(slot_map.get(id, ""))
-		var can_buy: bool = AbilitiesLib.TEST_FREE or SaveManager.coins >= int(it.get("price", 0))
-		# Card: a cream-filled rounded tile with icon + name + badge + action.
-		var card := Cartoon.panel(Color(0.16, 0.14, 0.24, 0.9), Tokens.RADIUS_CARD, Tokens.SPACE_S, Tokens.PURPLE_DARK, 1, 0)
-		card.add_theme_color_override("font_color", Color(1, 1, 1, 1))
-		card.custom_minimum_size = Vector2(0, 100)
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var cbox := UIKit.hbox(10)
-		cbox.add_theme_constant_override("margin_left", Tokens.SPACE_S)
-		cbox.add_theme_constant_override("margin_right", Tokens.SPACE_S)
-		cbox.add_theme_constant_override("margin_top", Tokens.SPACE_XS)
-		cbox.add_theme_constant_override("margin_bottom", Tokens.SPACE_XS)
-		card.add_child(cbox)
-		# Icon glyph centered left.
-		var glyph := Cartoon.icon_rect(it.get("icon", "star"), 34, AbilitiesLib.color_of(id))
-		glyph.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		glyph.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		cbox.add_child(glyph)
-		# Name centered, expands.
-		var name_lbl := Cartoon.label(GameManager.t(str(it.get("key", id))), 16, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
-		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cbox.add_child(name_lbl)
-		# Badge: owned / equipped / free / price.
-		var badge_txt := ""
+		_add_ability_card(grid, str(it["id"]), equipped, owned, slot_map, wide)
+	var core_title := Cartoon.label(GameManager.t("core_actions"), 14, Tokens.YELLOW, HORIZONTAL_ALIGNMENT_LEFT)
+	core_title.name = "CoreActionsTitle"
+	_ability_loadout.add_child(core_title)
+	var core_grid := GridContainer.new()
+	core_grid.name = "CoreActionGrid"
+	core_grid.columns = 2 if wide else 1
+	core_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	core_grid.add_theme_constant_override("h_separation", 10)
+	core_grid.add_theme_constant_override("v_separation", 10)
+	_ability_loadout.add_child(core_grid)
+	for action_def in AbilitiesLib.BASE_ACTIONS:
+		_add_ability_card(core_grid, str(action_def["id"]), equipped, owned, slot_map, wide)
+
+
+func _add_ability_card(grid: GridContainer, id: String, equipped: Array[String], owned: Array[String], slot_map: Dictionary, wide: bool) -> void:
+	var is_base := AbilitiesLib.is_base(id)
+	var is_owned := is_base or owned.has(id)
+	var is_equipped := equipped.has(id)
+	var slot: String = str(slot_map.get(id, ""))
+	var can_buy: bool = is_base or AbilitiesLib.TEST_FREE or SaveManager.coins >= AbilitiesLib.price_of(id)
+	var card := Cartoon.panel(Color(0.16, 0.14, 0.24, 0.9), Tokens.RADIUS_CARD, Tokens.SPACE_S, Tokens.PURPLE_DARK, 1, 0)
+	card.name = "AbilityCard_" + id
+	card.custom_minimum_size = Vector2(0, 72 if wide else 96)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var cbox := UIKit.hbox(8)
+	cbox.add_theme_constant_override("margin_left", Tokens.SPACE_S)
+	cbox.add_theme_constant_override("margin_right", Tokens.SPACE_S)
+	cbox.add_theme_constant_override("margin_top", Tokens.SPACE_XS)
+	cbox.add_theme_constant_override("margin_bottom", Tokens.SPACE_XS)
+	card.add_child(cbox)
+	var glyph := Cartoon.icon_rect(AbilitiesLib.icon_of(id), 28 if wide else 34, AbilitiesLib.color_of(id))
+	glyph.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cbox.add_child(glyph)
+	var text_col := UIKit.vbox(2)
+	text_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cbox.add_child(text_col)
+	var name_lbl := Cartoon.label(GameManager.t(AbilitiesLib.key_of(id)), 15 if wide else 16)
+	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_col.add_child(name_lbl)
+	var badge_txt := ""
+	if is_equipped:
+		badge_txt = GameManager.t("ability_owned") + (" [" + slot + "]" if slot != "" else "")
+	elif is_base:
+		badge_txt = GameManager.t("always_available")
+	elif is_owned:
+		badge_txt = GameManager.t("ability_owned")
+	elif len(equipped) >= AbilitiesLib.MAX_EQUIPPED:
+		badge_txt = GameManager.t("loadout_full")
+	else:
+		badge_txt = GameManager.t("ability_free") if AbilitiesLib.TEST_FREE else str(AbilitiesLib.price_of(id)) + " coins"
+	var badge := Cartoon.label(badge_txt, 12, Tokens.YELLOW if is_equipped else Tokens.LILAC)
+	badge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_col.add_child(badge)
+	var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(120 if wide else 116, 40))
+	action.name = "ActionButton"
+	action.size_flags_horizontal = Control.SIZE_SHRINK_END
+	action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	action.clip_text = true
+	action.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# These are compact card actions, not full-width menu buttons. A 26 px font
+	# makes Equip/Unequip ellipsized even when the slot itself is reachable.
+	action.add_theme_font_size_override("font_size", 16)
+	if is_equipped:
+		action.text = GameManager.t("unequip")
+	elif is_owned:
+		action.text = GameManager.t("equip")
+		action.disabled = len(equipped) >= AbilitiesLib.MAX_EQUIPPED
+		action.tooltip_text = GameManager.t("loadout_full") if action.disabled else ""
+	else:
+		action.text = GameManager.t("unlock")
+		action.disabled = not can_buy
+	# The card action starts with empty text, so button() cannot install its
+	# single visible label yet. Install it now that Equip/Unequip/Unlock is set.
+	Cartoon._install_centered_content(action, "", false, GameManager.is_rtl())
+	action.pressed.connect(func():
+		var r: String = ""
 		if is_equipped:
-			badge_txt = GameManager.t("ability_owned") + (" [" + slot + "]" if slot != "" else "")
+			r = SaveManager.unequip_action(id)
 		elif is_owned:
-			badge_txt = GameManager.t("ability_owned")
+			r = SaveManager.equip_action(id)
 		else:
-			badge_txt = GameManager.t("ability_free") if AbilitiesLib.TEST_FREE else str(int(it.get("price", 0))) + " coins"
-		var badge := Cartoon.label(badge_txt, 12, Tokens.YELLOW if is_equipped else (Tokens.LILAC if is_owned else Tokens.CREAM), HORIZONTAL_ALIGNMENT_RIGHT)
-		badge.size_flags_horizontal = Control.SIZE_SHRINK_END
-		cbox.add_child(badge)
-		# Action button: Equip / Unequip / Unlock.
-		var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(0, 40))
-		action.size_flags_horizontal = Control.SIZE_SHRINK_END
-		if is_equipped:
-			action.text = GameManager.t("unequip")
-			action.disabled = false
-		elif is_owned:
-			action.text = GameManager.t("equip")
-			action.disabled = len(equipped) >= AbilitiesLib.MAX_EQUIPPED
-		else:
-			action.text = GameManager.t("unlock")
-			action.disabled = not can_buy
-		action.pressed.connect(func():
-			var r: String = ""
-			if is_equipped:
-				r = SaveManager.unequip_action(id)
-			elif is_owned:
-				r = SaveManager.equip_action(id)
-			else:
-				r = SaveManager.buy_ability(id)
-			if r == "" or r == "equipped" or r == "unequipped" or r == "owned" or r == "full":
-				_refresh_abilities_tab(ability_grid)
-		)
-		cbox.add_child(action)
-		ability_grid.add_child(card)
+			r = SaveManager.buy_ability(id)
+		# unequip_action() returns "removed"; include every successful transition
+		# so badges, slots and disabled states never remain stale.
+		if r in ["", "equipped", "unequipped", "removed", "owned", "full"]:
+			_refresh_abilities_tab()
+	)
+	cbox.add_child(action)
+	grid.add_child(card)
 
 
 ## Save/Reset sit as a compact pair on the end edge (Save right-adjacent),
@@ -412,19 +487,25 @@ func _apply_actions_layout(width: float) -> void:
 		for action in [_save_action, _reset_action]:
 			action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			action.custom_minimum_size = Vector2(0, 50)
+		_save_action.add_theme_font_size_override("font_size", 20)
+		_reset_action.add_theme_font_size_override("font_size", 16)
 	else:
 		for action in [_save_action, _reset_action]:
 			action.size_flags_horizontal = Control.SIZE_SHRINK_END
 			action.custom_minimum_size = Vector2(0, 52)
 		_save_action.custom_minimum_size = Vector2(210, 52)
-		_reset_action.custom_minimum_size = Vector2(240, 52)
+		_reset_action.custom_minimum_size = Vector2(300, 52)
+		_save_action.add_theme_font_size_override("font_size", 22)
+		_reset_action.add_theme_font_size_override("font_size", 18)
+	Cartoon._sync_centered_content(_save_action)
+	Cartoon._sync_centered_content(_reset_action)
 
 
 func _on_viewport_resized() -> void:
 	if _body_layout == null or _color_grid == null:
 		return
 	var width := get_viewport().get_visible_rect().size.x
-	var compact := width < 900.0
+	var compact := width < 1100.0
 	_apply_actions_layout(width)
 	_header_title.add_theme_font_size_override("font_size", 24 if width < 520.0 else 38)
 	# The back affordance is a square icon chip: a wide pill only wasted header
@@ -436,12 +517,15 @@ func _on_viewport_resized() -> void:
 		_detail_grid.columns = 2 if width < 520.0 else 4
 	if _acc_grid != null:
 		_acc_grid.columns = 3 if width < 520.0 else 4
-	# Four tabs share the strip on a wide panel and scroll sideways on a phone.
-	var tab_scroll := find_child("CustomizeTabs", true, false) as ScrollContainer
-	if tab_scroll != null:
-		tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if width < 760.0 else ScrollContainer.SCROLL_MODE_DISABLED
+	# Three columns on phones, five on wider panels; no horizontal scrolling.
+	var tab_grid := find_child("CustomizeTabs", true, false) as GridContainer
+	if tab_grid != null:
+		tab_grid.columns = 3 if width < 700.0 else 5
 	_apply_preview_size()
 	_fit_body_height()
+	if is_instance_valid(_ability_loadout):
+		_refresh_abilities_tab()
+	_refresh_custom_color_ui()
 	_frame_preview_camera()
 
 
@@ -454,14 +538,30 @@ func _apply_preview_size() -> void:
 	if _preview_frame == null or _preview_container == null or _body_layout == null:
 		return
 	var compact := _body_layout.vertical
-	if _preview_small:
-		var small := Vector2(0, 200) if compact else Vector2(240, 0)
+	if compact:
+		# A tall preview consumed the whole 600 px-high body and hid the tab
+		# strip until the user scrolled. Keep the character visible, but leave
+		# room for tabs and the first controls at every supported height.
+		var view_h := get_viewport().get_visible_rect().size.y
+		var full_h := 240.0
+		if view_h < 520.0:
+			full_h = 110.0
+		elif view_h < 650.0:
+			full_h = 140.0
+		elif view_h < 760.0:
+			full_h = 180.0
+		var preview_h := maxf(90.0, full_h * 0.65) if _preview_small else full_h
+		var stacked := Vector2(0, preview_h)
+		_preview_frame.custom_minimum_size = stacked
+		_preview_container.custom_minimum_size = stacked
+	elif _preview_small:
+		var small := Vector2(240, 0)
 		_preview_frame.custom_minimum_size = small
 		_preview_container.custom_minimum_size = small
 	else:
 		# The character is the point of this screen: give the preview column
 		# more of the panel and shrink the options column beside it.
-		var full := Vector2(0, 380) if compact else Vector2(560, 0)
+		var full := Vector2(360, 0)
 		_preview_frame.custom_minimum_size = full
 		_preview_container.custom_minimum_size = full
 
@@ -645,6 +745,9 @@ func _refresh_custom_color_ui() -> void:
 	if _custom_color_btn != null:
 		_custom_color_btn.visible = not SaveManager.custom_color_unlocked
 		_custom_color_btn.text = GameManager.t("custom_color_unlock") % SaveManager.CUSTOM_COLOR_COST
+		var unlock_font := 16 if get_viewport().get_visible_rect().size.x < 700.0 else 18
+		_custom_color_btn.add_theme_font_size_override("font_size", unlock_font)
+		Cartoon._sync_centered_content(_custom_color_btn)
 	if _color_picker_btn != null:
 		_color_picker_btn.visible = SaveManager.custom_color_unlocked
 		_color_picker_btn.color = SaveManager.custom_detail_color

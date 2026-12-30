@@ -177,13 +177,18 @@ func _build_banner() -> void:
 	_progress_text.add_theme_font_size_override("font_size", 17)
 	_progress_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(_progress_text)
-	var restart := Button.new()
-	restart.theme = Cartoon.theme()
-	Cartoon.set_icon(restart, "reset")
-	restart.text = "إعادة التدريب" if GameManager.is_rtl() else "Restart training"
-	restart.pressed.connect(_restart_practice)
+	var restart_text := "إعادة التدريب" if GameManager.is_rtl() else "Restart training"
+	var wide_tutorial := get_viewport().get_visible_rect().size.x >= 900.0
+	# Use the shared factory so the button style and font colours are explicitly
+	# initialized before the centered icon/label content is installed.
+	var restart := Cartoon.button(restart_text, _restart_practice, Cartoon.STYLE_NORMAL, Vector2(200 if wide_tutorial else 160, 64), "reset")
+	# Keep the complete training label inside the top row without forcing a
+	# wider three-button row onto a phone.
+	restart.add_theme_font_size_override("font_size", 16 if wide_tutorial else (14 if get_viewport().get_visible_rect().size.x >= 700.0 else 13))
+	restart.add_theme_constant_override("icon_max_width", 20 if wide_tutorial else 18)
+	restart.add_theme_constant_override("icon_max_height", 20 if wide_tutorial else 18)
+	Cartoon._sync_centered_content(restart)
 	_restart_button = restart
-	restart.custom_minimum_size = Vector2(160, 64)
 	restart.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_exit_button.get_parent().add_child(restart)
 	touch_controls.input_exclusion_controls.append(restart)
@@ -425,6 +430,7 @@ func _practice_lesson(index: int) -> void:
 	_parkour_stage_only = is_stage
 	var arabic := GameManager.is_rtl()
 	_restart_button.text = ("أعد المستوى" if arabic else "Retry stage") if is_stage else (("أعد الباركور" if arabic else "Retry parkour") if _parkour_active else ("إعادة التدريب" if arabic else "Restart training"))
+	Cartoon._sync_centered_content(_restart_button)
 	_parkour_finished = false
 	_parkour_checkpoint = stage_pick * 3 if is_stage else 0
 	_parkour_goal = (stage_pick + 1) * 3 if is_stage else 9

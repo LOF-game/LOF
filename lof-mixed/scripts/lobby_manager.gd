@@ -56,6 +56,7 @@ var _last_kb_height := 0.0
 var _status_tick := 0.0
 var _host_col: VBoxContainer
 var _connect_columns: BoxContainer
+var _ip_port_row: BoxContainer
 var _connect_separator: ColorRect
 var _responsive_boxes: Array[BoxContainer] = []
 var _title_label: Label
@@ -173,8 +174,12 @@ func _build() -> void:
 	_room_edit.focus_entered.connect(_on_field_focused.bind(_room_edit))
 	host_col.add_child(_room_edit)
 	var max_row := UIKit.hbox(8)
-	max_row.add_child(Cartoon.icon_label(GameManager.t("max_players"), "group", 18, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
-	max_row.add_child(UIKit.spacer())
+	# The label row must share the available width with the steppers. Without
+	# EXPAND_FILL the spacer/stepper minimums leave its autowrapping Label 1 px
+	# wide, which wraps every letter vertically and pushes Create Room offscreen.
+	var max_label := Cartoon.icon_label(GameManager.t("max_players"), "group", 18, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	max_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	max_row.add_child(max_label)
 	max_row.add_child(Cartoon.button("-", func() -> void: _set_max(_max_value - 1), Cartoon.STYLE_NORMAL, Vector2(56, 54)))
 	_max_label = Cartoon.label(str(_max_value), 24, Color(1.0, 0.85, 0.12))
 	_max_label.custom_minimum_size = Vector2(56, 0)
@@ -184,11 +189,19 @@ func _build() -> void:
 	host_col.add_child(Cartoon.button(GameManager.t("create_room"), _on_host_pressed, Cartoon.STYLE_PRIMARY, Vector2(0, 62), "plus"))
 	# Shareable IP and port share one compact line. Splitting them cost a whole
 	# row that pushed the port field under the painted bottom pins.
-	var ip_port_row := UIKit.hbox(8)
+	var ip_port_row := BoxContainer.new()
+	ip_port_row.add_theme_constant_override("separation", 8)
+	_ip_port_row = ip_port_row
 	_ip_list_label = Cartoon.wrapped_label("", 17, Color(1.0, 0.85, 0.12))
 	_ip_list_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ip_port_row.add_child(_ip_list_label)
-	ip_port_row.add_child(Cartoon.icon_label(GameManager.t("port"), "info", 16, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_LEFT))
+	var port_label := Cartoon.icon_label(GameManager.t("port"), "info", 16, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_LEFT)
+	# Keep Port at a readable fixed share instead of letting it compete with the
+	# wrapping IP address for all the leftover width. The row stacks on compact
+	# screens, where each field gets the full width below.
+	port_label.custom_minimum_size.x = 112
+	port_label.size_flags_horizontal = Control.SIZE_SHRINK_END
+	ip_port_row.add_child(port_label)
 	_port_edit = LineEdit.new()
 	_port_edit.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	_port_edit.text_direction = Control.TEXT_DIRECTION_LTR
@@ -379,6 +392,8 @@ func _on_viewport_resized() -> void:
 	# rows still fit side by side and stacking them wastes the little height.
 	var tight := size.x < 700.0 or size.y < 480.0
 	_connect_columns.vertical = compact
+	if _ip_port_row != null:
+		_ip_port_row.vertical = compact
 	if _connect_separator != null:
 		_connect_separator.custom_minimum_size = Vector2(0, 2) if compact else Vector2(2, 0)
 	for box in _responsive_boxes:

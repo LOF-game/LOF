@@ -1,0 +1,96 @@
+name: QA Capture
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/qa_capture.yml'
+      - 'lof-mixed/tools/qa_full_audit.gd'
+      - 'lof-mixed/tools/qa_full_audit.tscn'
+      - 'lof-mixed/scripts/**'
+      - 'lof-mixed/tests/arabic_ui_test.gd'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Install Xvfb and software GL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils
+      - name: Download Godot 4.7
+        run: |
+          curl -fsSL -o /tmp/godot.zip https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7-stable_linux.x86_64
+          /tmp/godot/Godot_v4.7-stable_linux.x86_64 --version
+      - name: Import project
+        run: |
+          cd lof-mixed
+          /tmp/godot/Godot_v4.7-stable_linux.x86_64 --headless --editor --path . --quit
+      - name: Smoke load QA scene (fast script/scene check)
+        run: |
+          cd lof-mixed
+          mkdir -p "$GITHUB_WORKSPACE/qa_output"
+          set +e
+          QA_OUT="$GITHUB_WORKSPACE/qa_output/smoke" timeout 120 /tmp/godot/Godot_v4.7-stable_linux.x86_64 --headless --path . --quit-after 5 res://tools/qa_full_audit.tscn > "$GITHUB_WORKSPACE/qa_output/smoke_log.txt" 2>&1
+          echo "SMOKE_EXIT=$?" >> "$GITHUB_WORKSPACE/qa_output/smoke_log.txt"
+          if grep -E "Parse Error|Failed to load script|SCRIPT ERROR" "$GITHUB_WORKSPACE/qa_output/smoke_log.txt"; then
+            echo "QA scene has script errors; see qa_output/smoke_log.txt" >&2
+            exit 1
+          fi
+      - name: Run Arabic UI regression
+        continue-on-error: true
+        env:
+          XDG_DATA_HOME: ${{ runner.temp }}/arabic-ui-data
+        run: |
+          cd lof-mixed
+          rm -rf "$GITHUB_WORKSPACE/qa_output/fix_validation"
+          mkdir -p "$GITHUB_WORKSPACE/qa_output/fix_validation"
+          set +e
+          timeout 120 xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . res://tests/arabic_ui_test.tscn > "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt" 2>&1
+          status=$?
+          echo "ARABIC_UI_EXIT=$status" >> "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt"
+          cat "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt"
+          if grep -E "Parse Error|Failed to load script|SCRIPT ERROR" "$GITHUB_WORKSPACE/qa_output/fix_validation/arabic_ui_log.txt"; then
+            exit 1
+          fi
+          exit "$status"
+      - name: Run QA capture
+        continue-on-error: true
+        run: |
+          cd lof-mixed
+          mkdir -p "$GITHUB_WORKSPACE/qa_output"
+          set +e
+          QA_OUT="$GITHUB_WORKSPACE/qa_output/fix_validation" timeout 420 stdbuf -oL -eL xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . --quit-after 60000 res://tools/qa_full_audit.tscn > "$GITHUB_WORKSPACE/qa_output/fix_validation/godot_log.txt" 2>&1
+          echo "CAPTURE_EXIT=$?" >> "$GITHUB_WORKSPACE/qa_output/fix_validation/godot_log.txt"
+      - name: Validate fresh QA evidence
+        if: always()
+        run: |
+          set -e
+          test -f qa_output/fix_validation/arabic_ui_log.txt
+          test -f qa_output/fix_validation/godot_log.txt
+          test -n "$(find qa_output/fix_validation -maxdepth 1 -name '*.png' -print -quit)"
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' qa_output/fix_validation/arabic_ui_log.txt
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' qa_output/fix_validation/godot_log.txt
+          grep -q 'ARABIC_UI_EXIT=0' qa_output/fix_validation/arabic_ui_log.txt
+          grep -q '\[AR-UI\] finished with 0 failure(s)' qa_output/fix_validation/arabic_ui_log.txt
+          grep -q 'CAPTURE_EXIT=0' qa_output/fix_validation/godot_log.txt
+      - name: Commit QA output
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add qa_output
+          git diff --cached --quiet || git commit -m "QA capture evidence"
+          git push origin "HEAD:${{ github.ref_name }}"
+      - name: Upload QA artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-fix-validation
+          path: qa_output/fix_validation
+          if-no-files-found: ignore
