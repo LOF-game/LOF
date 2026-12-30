@@ -1,0 +1,793 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[MCPRuntimeServer] port: scanning 6570-6585 (default)
+[MCPRuntimeServer] listening on 127.0.0.1:6570
+[MCPRegistry] runtime port 6570 registered for /home/runner/work/LOF/LOF/lof-mixed
+[QA] harness start out=/home/runner/work/LOF/LOF/qa_output skip=[]
+[QA 45ms] === PASS 1280x720 EN ===
+[MobileUX] haptics=false reduced_motion=false battery_saver=false tablet=true
+[QA 7605ms] CAPTURE en_1280_01_main_menu 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:297)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 7606ms] MENU_CLICK how_to_play
+[QA 8431ms] CAPTURE en_1280_menu_how_to_play 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 8513ms] MENU_CLICK rewards
+[QA 10053ms] CAPTURE en_1280_menu_rewards 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 10140ms] MENU_CLICK credits
+[QA 11439ms] CAPTURE en_1280_menu_credits 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 11526ms] MENU_CLICK play
+[QA 12550ms] CAPTURE en_1280_menu_play 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 12649ms] MAIN_MENU_DONE en_1280
+[QA 13798ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:321)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 13799ms] SETTINGS_NAV_CLICK graphics GRAPHICS
+[QA 14268ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 14270ms]   SETTINGS_CLICK[graphics] text= name=@Button@640
+[QA 14298ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@657
+[QA 14418ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@658
+[QA 14548ms]   SETTINGS_CLICK[graphics] text=High name=@Button@659
+[QA 14669ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@660
+[QA 14799ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 14921ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 15059ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 15314ms] CAPTURE en_1280_02_settings_graphics_after 1280x720 err=0
+[QA 15315ms] SETTINGS_NAV_CLICK audio AUDIO
+[QA 15807ms] CAPTURE en_1280_02_settings_audio 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 15809ms]   SETTINGS_CLICK[audio] text= name=@Button@640
+[QA 15813ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 15931ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 16053ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 16176ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 16458ms] CAPTURE en_1280_02_settings_audio_after 1280x720 err=0
+[QA 16459ms] SETTINGS_NAV_CLICK voice VOICE
+[QA 16936ms] CAPTURE en_1280_02_settings_voice 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 16938ms]   SETTINGS_CLICK[voice] text= name=@Button@640
+[QA 16942ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 17070ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 17201ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@776
+[QA 17485ms] CAPTURE en_1280_02_settings_voice_after 1280x720 err=0
+[QA 17486ms] SETTINGS_NAV_CLICK controls CONTROLS
+[QA 17975ms] CAPTURE en_1280_02_settings_controls 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 17976ms]   SETTINGS_CLICK[controls] text= name=@Button@640
+[QA 17981ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@822
+[QA 18277ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 18583ms] CAPTURE en_1280_02_settings_controls_after 1280x720 err=0
+[QA 18583ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
+[QA 19066ms] CAPTURE en_1280_02_settings_gameplay 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 19068ms]   SETTINGS_CLICK[gameplay] text= name=@Button@640
+[QA 19100ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19235ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19370ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19498ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19628ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19755ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19883ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
+[QA 20192ms] CAPTURE en_1280_02_settings_gameplay_after 1280x720 err=0
+[QA 20193ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
+[QA 20691ms] CAPTURE en_1280_02_settings_accessibility 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 20692ms]   SETTINGS_CLICK[accessibility] text= name=@Button@640
+[QA 20725ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 20861ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 20989ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 21117ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 21394ms] CAPTURE en_1280_02_settings_accessibility_after 1280x720 err=0
+[QA 21780ms] CAPTURE en_1280_02_settings_reset_confirm 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:362)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 21781ms] SETTINGS_DONE en_1280
+[QA 24065ms] CAPTURE en_1280_03_custom_profile 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 24601ms] CAPTURE en_1280_03_custom_colors 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 25118ms] CAPTURE en_1280_03_custom_accessories 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 25667ms] CAPTURE en_1280_03_custom_progress 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 26187ms] CAPTURE en_1280_03_custom_abilities 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 26453ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#366615727457>
+[QA 26453ms] ABILITIES_INIT owned=[] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 26665ms] CAPTURE en_1280_03_abilities_initial 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:398)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 26666ms] ABILITY_CARDS initial count=5
+[QA 26666ms]   CARD 0 action='Unlock' disabled=false labels=["Ground Hit", "Free"]
+[QA 26666ms]   CARD 1 action='Unlock' disabled=false labels=["Fly", "Free"]
+[QA 26666ms]   CARD 2 action='Unlock' disabled=false labels=["Barrier", "Free"]
+[QA 26666ms]   CARD 3 action='Unlock' disabled=false labels=["Vortex", "Free"]
+[QA 26666ms]   CARD 4 action='Unlock' disabled=false labels=["Surge", "Free"]
+[QA 26666ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
+[QA 26666ms] ABILITY_CLICK unlock step=0 disabled=false
+[QA 26840ms] ABILITY_CLICK unlock step=1 disabled=false
+[QA 27168ms] ABILITY_CLICK unlock step=2 disabled=false
+[QA 27498ms] ABILITY_CLICK unlock step=3 disabled=false
+[QA 27824ms] ABILITY_CLICK unlock step=4 disabled=false
+[QA 28687ms] CAPTURE en_1280_03_abilities_unlocked 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:416)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 28688ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
+[QA 28688ms] ABILITY_CARDS unlocked count=5
+[QA 28688ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 28688ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 28688ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 28688ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 28688ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 28883ms] CAPTURE en_1280_03_abilities_unequipped 1280x720 err=0
+[QA 28883ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 28883ms] ABILITY_CARDS unequipped count=5
+[QA 28883ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 28883ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 28883ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 28883ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 28883ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 28883ms] ABILITY_CLICK equip step=0 disabled=true equipped=["jump", "punch", "grab", "dash"]
+[QA 28883ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "grab", "dash"]
+[QA 29276ms] CAPTURE en_1280_03_abilities_equipped 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:444)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 29277ms] ABILITIES_FINAL equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 29277ms] ABILITY_CARDS final count=5
+[QA 29277ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 29277ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 29277ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 29277ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 29277ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 29277ms] CUSTOMIZATION_DONE en_1280
+[QA 30525ms] CAPTURE en_1280_04_shop 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:528)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 30526ms] MISC_DONE shop
+[QA 32057ms] CAPTURE en_1280_04_results 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:528)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 32591ms] CAPTURE en_1280_04_results_rewards 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:533)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 32592ms] MISC_DONE results
+[QA 33756ms] CAPTURE en_1280_04_lobby 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:528)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 33757ms] MISC_DONE lobby
+[QA 36244ms] CAPTURE en_1280_04_tutorial 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:528)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 36245ms] MISC_DONE tutorial
+[QA 37332ms] CAPTURE en_1280_04_quality 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:528)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 37332ms] MISC_DONE quality
+[QA 38465ms] CAPTURE en_1280_04_loading 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_misc_screens (res://tools/qa_full_audit.gd:528)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 38465ms] MISC_DONE loading
+[QA 44208ms] CAPTURE en_1280_05_arena_hud 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_gameplay_abilities (res://tools/qa_full_audit.gd:571)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 44208ms] GAME_ROOM rm=RoundManager:<Node#457112030535> player=P1:<CharacterBody3D#473302043049>
+[QA 44208ms] TOUCH_SLOTS { "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 44208ms] TOUCH_TRIGGER slot=jump action=jump center=(1217.832, 657.832)
+[QA 44938ms] CAPTURE en_1280_05_touch_jump 1280x720 err=0
+[QA 45006ms] TOUCH_TRIGGER slot=punch action=punch center=(1117.832, 657.832)
+[QA 46332ms] CAPTURE en_1280_05_touch_punch 1280x720 err=0
+[QA 46455ms] TOUCH_TRIGGER slot=grab action=grab center=(1217.832, 557.832)
+[QA 47614ms] CAPTURE en_1280_05_touch_grab 1280x720 err=0
+[QA 47680ms] TOUCH_TRIGGER slot=dash action=dash center=(1117.832, 569.832)
+[QA 48584ms] CAPTURE en_1280_05_touch_dash 1280x720 err=0
+[QA 48652ms] ABILITY_TRY jump
+[QA 49772ms] CAPTURE en_1280_05_ability_jump 1280x720 err=0
+[QA 49773ms] ABILITY_TRY punch
+[QA 50717ms] CAPTURE en_1280_05_ability_punch 1280x720 err=0
+[QA 50717ms] ABILITY_TRY grab
+[QA 51688ms] CAPTURE en_1280_05_ability_grab 1280x720 err=0
+[QA 51688ms] ABILITY_TRY dash
+[QA 52653ms] CAPTURE en_1280_05_ability_dash 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_gameplay_abilities (res://tools/qa_full_audit.gd:608)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 53266ms] CAPTURE en_1280_05_pause_menu 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_gameplay_abilities (res://tools/qa_full_audit.gd:616)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 53825ms] CAPTURE en_1280_05_pause_audio 1280x720 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_gameplay_abilities (res://tools/qa_full_audit.gd:621)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 53826ms] GAMEPLAY_DONE en_1280
+[QA 53887ms] === PASS 412x915 AR ===
+[QA 55496ms] CAPTURE ar_412_01_main_menu 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:297)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 55496ms] MENU_CLICK how_to_play
+[QA 56085ms] CAPTURE ar_412_menu_how_to_play 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 56233ms] MENU_CLICK rewards
+[QA 56902ms] CAPTURE ar_412_menu_rewards 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 57034ms] MENU_CLICK credits
+[QA 57672ms] CAPTURE ar_412_menu_credits 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 57822ms] MENU_CLICK play
+[QA 58484ms] CAPTURE ar_412_menu_play 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_main_menu (res://tools/qa_full_audit.gd:308)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 58619ms] MAIN_MENU_DONE ar_412
+[QA 59726ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:321)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 59728ms] SETTINGS_NAV_CLICK graphics الرسوميات
+[QA 60216ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 60218ms]   SETTINGS_CLICK[graphics] text= name=@Button@2404
+[QA 60282ms]   SETTINGS_CLICK[graphics] text=منخفضة name=@Button@2421
+[QA 60407ms]   SETTINGS_CLICK[graphics] text=متوسطة name=@Button@2422
+[QA 60537ms]   SETTINGS_CLICK[graphics] text=عالية name=@Button@2423
+[QA 60675ms]   SETTINGS_CLICK[graphics] text=اقتصادية name=@Button@2424
+[QA 60798ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 60916ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 61045ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 61259ms] CAPTURE ar_412_02_settings_graphics_after 412x915 err=0
+[QA 61259ms] SETTINGS_NAV_CLICK audio الصوت
+[QA 61742ms] CAPTURE ar_412_02_settings_audio 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 61744ms]   SETTINGS_CLICK[audio] text= name=@Button@2404
+[QA 61804ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 61937ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 62067ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 62201ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 62417ms] CAPTURE ar_412_02_settings_audio_after 412x915 err=0
+[QA 62417ms] SETTINGS_NAV_CLICK voice المحادثة الصوتية
+[QA 62902ms] CAPTURE ar_412_02_settings_voice 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 62903ms]   SETTINGS_CLICK[voice] text= name=@Button@2404
+[QA 62963ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 63095ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 63224ms]   SETTINGS_CLICK[voice] text=اختبار المايك name=@Button@2544
+[QA 63456ms] CAPTURE ar_412_02_settings_voice_after 412x915 err=0
+[QA 63457ms] SETTINGS_NAV_CLICK controls التحكم
+[QA 63943ms] CAPTURE ar_412_02_settings_controls 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 63945ms]   SETTINGS_CLICK[controls] text= name=@Button@2404
+[QA 64004ms]   SETTINGS_CLICK[controls] text=تخصيص الأزرار name=@Button@2592
+[QA 64134ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 64365ms] CAPTURE ar_412_02_settings_controls_after 412x915 err=0
+[QA 64365ms] SETTINGS_NAV_CLICK gameplay اللعب
+[QA 64852ms] CAPTURE ar_412_02_settings_gameplay 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 64854ms]   SETTINGS_CLICK[gameplay] text= name=@Button@2404
+[QA 64931ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 65049ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 65187ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 65326ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 65468ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 65607ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 65747ms]   SETTINGS_CLICK[gameplay] text=ساحة المحيط name=MenuMapButton
+[QA 65987ms] CAPTURE ar_412_02_settings_gameplay_after 412x915 err=0
+[QA 65987ms] SETTINGS_NAV_CLICK accessibility إمكانية الوصول
+[QA 66472ms] CAPTURE ar_412_02_settings_accessibility 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 66474ms]   SETTINGS_CLICK[accessibility] text= name=@Button@2404
+[QA 66549ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 66671ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 66809ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 66953ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 67185ms] CAPTURE ar_412_02_settings_accessibility_after 412x915 err=0
+[QA 67545ms] CAPTURE ar_412_02_settings_reset_confirm 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:362)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 67546ms] SETTINGS_DONE ar_412
+[QA 69358ms] CAPTURE ar_412_03_custom_profile 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 69906ms] CAPTURE ar_412_03_custom_colors 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 70385ms] CAPTURE ar_412_03_custom_accessories 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 70929ms] CAPTURE ar_412_03_custom_progress 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 71448ms] CAPTURE ar_412_03_custom_abilities 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 71778ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#588595072643>
+[QA 71778ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 71907ms] CAPTURE ar_412_03_abilities_initial 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:398)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 71908ms] ABILITY_CARDS initial count=5
+[QA 71908ms]   CARD 0 action='تجهيز' disabled=true labels=["ضربة أرضية", "مملوكة"]
+[QA 71908ms]   CARD 1 action='تجهيز' disabled=true labels=["طيران", "مملوكة"]
+[QA 71908ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
+[QA 71908ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
+[QA 71908ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
+[QA 71908ms] ABILITY_LABELS equip=تجهيز unequip=إزالة unlock=إلغاء القفل
+[QA 72261ms] CAPTURE ar_412_03_abilities_unlocked 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:416)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 72262ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
+[QA 72262ms] ABILITY_CARDS unlocked count=5
+[QA 72262ms]   CARD 0 action='تجهيز' disabled=true labels=["ضربة أرضية", "مملوكة"]
+[QA 72262ms]   CARD 1 action='تجهيز' disabled=true labels=["طيران", "مملوكة"]
+[QA 72262ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
+[QA 72262ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
+[QA 72262ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
+[QA 72367ms] CAPTURE ar_412_03_abilities_unequipped 412x915 err=0
+[QA 72367ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 72368ms] ABILITY_CARDS unequipped count=5
+[QA 72368ms]   CARD 0 action='تجهيز' disabled=true labels=["ضربة أرضية", "مملوكة"]
+[QA 72368ms]   CARD 1 action='تجهيز' disabled=true labels=["طيران", "مملوكة"]
+[QA 72368ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
+[QA 72368ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
+[QA 72368ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
+[QA 72368ms] ABILITY_CLICK equip step=0 disabled=true equipped=["jump", "punch", "grab", "dash"]
+[QA 72368ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "grab", "dash"]
+[QA 72746ms] CAPTURE ar_412_03_abilities_equipped 412x915 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:444)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 72747ms] ABILITIES_FINAL equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 72747ms] ABILITY_CARDS final count=5
+[QA 72747ms]   CARD 0 action='تجهيز' disabled=true labels=["ضربة أرضية", "مملوكة"]
+[QA 72747ms]   CARD 1 action='تجهيز' disabled=true labels=["طيران", "مملوكة"]
+[QA 72747ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
+[QA 72747ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
+[QA 72747ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
+[QA 72747ms] CUSTOMIZATION_DONE ar_412
+[QA 72884ms] === PASS 800x600 EN ===
+[QA 74058ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:321)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 74060ms] SETTINGS_NAV_CLICK graphics GRAPHICS
+[QA 74550ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 74552ms]   SETTINGS_CLICK[graphics] text= name=@Button@3076
+[QA 74611ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@3093
+[QA 74743ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@3094
+[QA 74871ms]   SETTINGS_CLICK[graphics] text=High name=@Button@3095
+[QA 75005ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@3096
+[QA 75132ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 75269ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 75411ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 75723ms] CAPTURE en_800_02_settings_graphics_after 800x600 err=0
+[QA 75724ms] SETTINGS_NAV_CLICK audio AUDIO
+[QA 76198ms] CAPTURE en_800_02_settings_audio 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 76200ms]   SETTINGS_CLICK[audio] text= name=@Button@3076
+[QA 76261ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 76394ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 76526ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 76660ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 76921ms] CAPTURE en_800_02_settings_audio_after 800x600 err=0
+[QA 76922ms] SETTINGS_NAV_CLICK voice VOICE
+[QA 77421ms] CAPTURE en_800_02_settings_voice 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 77422ms]   SETTINGS_CLICK[voice] text= name=@Button@3076
+[QA 77482ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 77595ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 77727ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@3216
+[QA 77998ms] CAPTURE en_800_02_settings_voice_after 800x600 err=0
+[QA 77999ms] SETTINGS_NAV_CLICK controls CONTROLS
+[QA 78492ms] CAPTURE en_800_02_settings_controls 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 78494ms]   SETTINGS_CLICK[controls] text= name=@Button@3076
+[QA 78526ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@3264
+[QA 78645ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 78936ms] CAPTURE en_800_02_settings_controls_after 800x600 err=0
+[QA 78937ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
+[QA 79465ms] CAPTURE en_800_02_settings_gameplay 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 79467ms]   SETTINGS_CLICK[gameplay] text= name=@Button@3076
+[QA 79506ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79621ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79766ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79908ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 80049ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 80194ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 80335ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
+[QA 80649ms] CAPTURE en_800_02_settings_gameplay_after 800x600 err=0
+[QA 80649ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
+[QA 81161ms] CAPTURE en_800_02_settings_accessibility 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:333)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 81162ms]   SETTINGS_CLICK[accessibility] text= name=@Button@3076
+[QA 81202ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81316ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81457ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81598ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81887ms] CAPTURE en_800_02_settings_accessibility_after 800x600 err=0
+[QA 82262ms] CAPTURE en_800_02_settings_reset_confirm 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_settings (res://tools/qa_full_audit.gd:362)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 82263ms] SETTINGS_DONE en_800
+[QA 84140ms] CAPTURE en_800_03_custom_profile 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 84688ms] CAPTURE en_800_03_custom_colors 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 85207ms] CAPTURE en_800_03_custom_accessories 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 85755ms] CAPTURE en_800_03_custom_progress 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 86310ms] CAPTURE en_800_03_custom_abilities 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:389)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 86612ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#661475298710>
+[QA 86612ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 86795ms] CAPTURE en_800_03_abilities_initial 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:398)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 86795ms] ABILITY_CARDS initial count=5
+[QA 86795ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 86795ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 86795ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 86795ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 86795ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 86795ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
+[QA 87200ms] CAPTURE en_800_03_abilities_unlocked 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:416)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 87201ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
+[QA 87201ms] ABILITY_CARDS unlocked count=5
+[QA 87201ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 87201ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 87201ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 87201ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 87201ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 87351ms] CAPTURE en_800_03_abilities_unequipped 800x600 err=0
+[QA 87351ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 87351ms] ABILITY_CARDS unequipped count=5
+[QA 87351ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 87351ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 87351ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 87351ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 87351ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 87351ms] ABILITY_CLICK equip step=0 disabled=true equipped=["jump", "punch", "grab", "dash"]
+[QA 87351ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "grab", "dash"]
+[QA 87715ms] CAPTURE en_800_03_abilities_equipped 800x600 err=0
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _audit (res://tools/qa_full_audit.gd:166)
+          GDScript backtrace (most recent call first):
+              [0] _audit (res://tools/qa_full_audit.gd:166)
+              [1] audit_customization (res://tools/qa_full_audit.gd:444)
+              [2] _capture (res://tools/qa_full_audit.gd:146)
+[QA 87716ms] ABILITIES_FINAL equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 87716ms] ABILITY_CARDS final count=5
+[QA 87716ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 87716ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 87716ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 87716ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 87716ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 87716ms] CUSTOMIZATION_DONE en_800
+[QA] finalize code=0 captures=97 elapsed_ms=87716
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2535)
+CAPTURE_EXIT=0
