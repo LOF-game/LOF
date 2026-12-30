@@ -1,717 +1,748 @@
-[QA 59ms] === PASS 1280x720 EN ===
-[QA 8228ms] CAPTURE en_1280_01_main_menu 1280x720 err=0
-[QA 8230ms] AUDIT en_1280_main_menu controls=170 buttons=10 issues=0
-[QA 8230ms] MENU_CLICK how_to_play
-[QA 9235ms] CAPTURE en_1280_menu_how_to_play 1280x720 err=0
-[QA 9238ms] AUDIT en_1280_menu_how_to_play controls=209 buttons=11 issues=0
-[QA 9326ms] MENU_CLICK rewards
-[QA 11072ms] CAPTURE en_1280_menu_rewards 1280x720 err=0
-[QA 11074ms] AUDIT en_1280_menu_rewards controls=363 buttons=16 issues=0
-[QA 11161ms] MENU_CLICK credits
-[QA 12354ms] CAPTURE en_1280_menu_credits 1280x720 err=0
-[QA 12357ms] AUDIT en_1280_menu_credits controls=194 buttons=11 issues=0
-[QA 12443ms] MENU_CLICK play
-[QA 13480ms] CAPTURE en_1280_menu_play 1280x720 err=0
-[QA 13483ms] AUDIT en_1280_menu_play controls=297 buttons=13 issues=0
-[QA 13575ms] MAIN_MENU_DONE en_1280
-[QA 14725ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
-[QA 14728ms] AUDIT en_1280_settings_graphics controls=401 buttons=15 issues=7
-[QA 14728ms]   ISSUE {"name":"@Button@641","outline":2,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14728ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14728ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14729ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14729ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14729ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14729ms]   ISSUE {"name":"@Button@656","outline":2,"rect":[529.0,389.0,171.0,65.0],"text":"Medium","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 14729ms] SETTINGS_NAV_CLICK graphics GRAPHICS
-[QA 15208ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
-[QA 15211ms] AUDIT en_1280_settings_graphics controls=401 buttons=15 issues=7
-[QA 15211ms]   ISSUE {"name":"@Button@641","outline":2,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   ISSUE {"name":"@Button@656","outline":2,"rect":[529.0,437.0,171.0,65.0],"text":"Medium","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 15211ms]   SETTINGS_CLICK[graphics] text= name=@Button@638
-[QA 15236ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@655
-[QA 15351ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@656
-[QA 15476ms]   SETTINGS_CLICK[graphics] text=High name=@Button@657
-[QA 15611ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@658
-[QA 15753ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 15890ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 16013ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 16308ms] CAPTURE en_1280_02_settings_graphics_after 1280x720 err=0
-[QA 16309ms] SETTINGS_NAV_CLICK audio AUDIO
-[QA 16798ms] CAPTURE en_1280_02_settings_audio 1280x720 err=0
-[QA 16801ms] AUDIT en_1280_settings_audio controls=401 buttons=12 issues=9
-[QA 16801ms]   ISSUE {"name":"SettingsBack","rect":[1233.0,136.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 16801ms]   ISSUE {"name":"@Button@641","outline":4,"rect":[70.0,229.0,406.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 16801ms]   ISSUE {"name":"@Button@642","outline":2,"rect":[482.0,229.0,405.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 16801ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 16801ms]   ISSUE {"name":"@Button@643","rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 16801ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[70.0,299.0,406.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 16801ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[482.0,299.0,405.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 16801ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 16801ms]   ISSUE {"name":"@Button@646","rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 16802ms]   SETTINGS_CLICK[audio] text= name=@Button@638
-[QA 16805ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 16925ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 17055ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 17187ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 17479ms] CAPTURE en_1280_02_settings_audio_after 1280x720 err=0
-[QA 17480ms] SETTINGS_NAV_CLICK voice VOICE
-[QA 17974ms] CAPTURE en_1280_02_settings_voice 1280x720 err=0
-[QA 17977ms] AUDIT en_1280_settings_voice controls=401 buttons=11 issues=9
-[QA 17977ms]   ISSUE {"name":"SettingsBack","rect":[1233.0,136.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 17977ms]   ISSUE {"name":"@Button@641","outline":4,"rect":[70.0,229.0,406.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 17977ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[482.0,229.0,405.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 17977ms]   ISSUE {"name":"@Button@643","outline":2,"rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 17977ms]   ISSUE {"name":"@Button@643","rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 17977ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[70.0,299.0,406.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 17977ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[482.0,299.0,405.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 17977ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 17977ms]   ISSUE {"name":"@Button@646","rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 17978ms]   SETTINGS_CLICK[voice] text= name=@Button@638
-[QA 17981ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 18085ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 18214ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@774
-[QA 18515ms] CAPTURE en_1280_02_settings_voice_after 1280x720 err=0
-[QA 18515ms] SETTINGS_NAV_CLICK controls CONTROLS
-[QA 19010ms] CAPTURE en_1280_02_settings_controls 1280x720 err=0
-[QA 19013ms] AUDIT en_1280_settings_controls controls=401 buttons=10 issues=9
-[QA 19013ms]   ISSUE {"name":"SettingsBack","rect":[1233.0,136.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 19013ms]   ISSUE {"name":"@Button@641","outline":4,"rect":[70.0,229.0,406.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 19013ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[482.0,229.0,405.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 19013ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 19013ms]   ISSUE {"name":"@Button@643","rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 19013ms]   ISSUE {"name":"@Button@644","outline":2,"rect":[70.0,299.0,406.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 19013ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[482.0,299.0,405.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 19013ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 19013ms]   ISSUE {"name":"@Button@646","rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 19013ms]   SETTINGS_CLICK[controls] text= name=@Button@638
-[QA 19018ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@820
-[QA 19301ms]   SETTINGS_CLICK[controls] text= name=Toggle
-[QA 19602ms] CAPTURE en_1280_02_settings_controls_after 1280x720 err=0
-[QA 19602ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
-[QA 20076ms] CAPTURE en_1280_02_settings_gameplay 1280x720 err=0
-[QA 20079ms] AUDIT en_1280_settings_gameplay controls=401 buttons=15 issues=6
-[QA 20079ms]   ISSUE {"name":"@Button@641","outline":4,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 20079ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 20079ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 20079ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 20079ms]   ISSUE {"name":"@Button@645","outline":2,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 20079ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 20079ms]   SETTINGS_CLICK[gameplay] text= name=@Button@638
-[QA 20108ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 20237ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 20362ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 20487ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 20612ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 20752ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 20883ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
-[QA 21186ms] CAPTURE en_1280_02_settings_gameplay_after 1280x720 err=0
-[QA 21186ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
-[QA 21684ms] CAPTURE en_1280_02_settings_accessibility 1280x720 err=0
-[QA 21687ms] AUDIT en_1280_settings_accessibility controls=401 buttons=14 issues=6
-[QA 21687ms]   ISSUE {"name":"@Button@641","outline":4,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 21687ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 21687ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 21687ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 21687ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 21687ms]   ISSUE {"name":"@Button@646","outline":2,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 21687ms]   SETTINGS_CLICK[accessibility] text= name=@Button@638
-[QA 21691ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 21807ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 21932ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 22057ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 22342ms] CAPTURE en_1280_02_settings_accessibility_after 1280x720 err=0
-[QA 22708ms] CAPTURE en_1280_02_settings_reset_confirm 1280x720 err=0
-[QA 22711ms] AUDIT en_1280_settings_reset_confirm controls=420 buttons=16 issues=7
-[QA 22711ms]   ISSUE {"name":"@Button@641","outline":4,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 22711ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 22711ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 22711ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 22711ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 22711ms]   ISSUE {"name":"@Button@646","outline":2,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 22711ms]   ISSUE {"name":"@Label@1139","rect":[228.0,275.0,824.0,135.0],"text":"This restores graphics, audio, voice, controls and gameplay settings to their original values.\nYour name, colour, stats and language are NOT changed.","text_w":1441.0,"type":"LABEL_TEXT_SPILL"}
-[QA 22711ms] SETTINGS_DONE en_1280
-[QA 25075ms] CAPTURE en_1280_03_custom_profile 1280x720 err=0
-[QA 25077ms] AUDIT en_1280_custom_profile controls=200 buttons=8 issues=0
-[QA 25624ms] CAPTURE en_1280_03_custom_colors 1280x720 err=0
-[QA 25626ms] AUDIT en_1280_custom_colors controls=200 buttons=31 issues=3
-[QA 25626ms]   ISSUE {"name":"BackButton","rect":[1244.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 25626ms]   ISSUE {"name":"@Button@1195","rect":[626.0,896.0,636.0,90.0],"text":"Unlock colour picker (1000 coins)","text_w":604.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 25626ms]   ISSUE {"name":"@Button@1157","rect":[1060.0,575.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
-[QA 26157ms] CAPTURE en_1280_03_custom_accessories 1280x720 err=0
-[QA 26159ms] AUDIT en_1280_custom_accessories controls=200 buttons=17 issues=0
-[QA 26718ms] CAPTURE en_1280_03_custom_progress 1280x720 err=0
-[QA 26719ms] AUDIT en_1280_custom_progress controls=200 buttons=8 issues=0
-[QA 27253ms] CAPTURE en_1280_03_custom_abilities 1280x720 err=0
-[QA 27255ms] AUDIT en_1280_custom_abilities controls=200 buttons=13 issues=0
-[QA 27532ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#368041790812>
-[QA 27533ms] ABILITIES_INIT owned=[] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
-[QA 27754ms] CAPTURE en_1280_03_abilities_initial 1280x720 err=0
-[QA 27756ms] AUDIT en_1280_abilities_initial controls=200 buttons=13 issues=0
-[QA 27756ms] ABILITY_CARDS initial count=5
-[QA 27756ms]   CARD 0 action='Unlock' disabled=false labels=["Ground Hit", "Free"]
-[QA 27756ms]   CARD 1 action='Unlock' disabled=false labels=["Fly", "Free"]
-[QA 27756ms]   CARD 2 action='Unlock' disabled=false labels=["Barrier", "Free"]
-[QA 27756ms]   CARD 3 action='Unlock' disabled=false labels=["Vortex", "Free"]
-[QA 27756ms]   CARD 4 action='Unlock' disabled=false labels=["Surge", "Free"]
-[QA 27756ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
-[QA 27756ms] ABILITY_CLICK unlock step=0 disabled=false
-[QA 27922ms] ABILITY_CLICK unlock step=1 disabled=false
-[QA 28228ms] ABILITY_CLICK unlock step=2 disabled=false
-[QA 28537ms] ABILITY_CLICK unlock step=3 disabled=false
-[QA 28842ms] ABILITY_CLICK unlock step=4 disabled=false
-[QA 29667ms] CAPTURE en_1280_03_abilities_unlocked 1280x720 err=0
-[QA 29668ms] AUDIT en_1280_abilities_unlocked controls=200 buttons=13 issues=0
-[QA 29669ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
-[QA 29669ms] ABILITY_CARDS unlocked count=5
-[QA 29669ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
-[QA 29669ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
-[QA 29669ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
-[QA 29669ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
-[QA 29669ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
-[QA 29669ms] ABILITY_NO_UNEQUIP_BUTTON equipped=["jump", "punch", "grab", "dash"]
-[QA 29669ms] ABILITY_WORKAROUND_UNEQUIP_BASE dash -> removed
-[QA 29670ms] ABILITY_WORKAROUND_UNEQUIP_BASE grab -> removed
-[QA 30072ms] CAPTURE en_1280_03_abilities_unequipped 1280x720 err=0
-[QA 30072ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch"] slots={ "jump": "jump", "punch": "punch" }
-[QA 30072ms] ABILITY_CARDS unequipped count=5
-[QA 30072ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
-[QA 30072ms]   CARD 1 action='Equip' disabled=false labels=["Fly", "Owned"]
-[QA 30072ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
-[QA 30072ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
-[QA 30072ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
-[QA 30072ms] ABILITY_CLICK equip step=0 disabled=false equipped=["jump", "punch"]
-[QA 30259ms] ABILITY_CLICK equip step=1 disabled=false equipped=["jump", "punch", "ground_hit"]
-[QA 30562ms] ABILITY_CLICK equip step=2 disabled=true equipped=["jump", "punch", "ground_hit", "fly"]
-[QA 30563ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "ground_hit", "fly"]
-[QA 31106ms] CAPTURE en_1280_03_abilities_equipped 1280x720 err=0
-[QA 31108ms] AUDIT en_1280_abilities_equipped controls=200 buttons=13 issues=0
-[QA 31108ms] ABILITIES_EQUIPPED equipped=["jump", "punch", "ground_hit", "fly"] slots={ "jump": "jump", "punch": "punch", "ground_hit": "grab", "fly": "dash" }
-[QA 31108ms] ABILITY_CARDS equipped count=5
-[QA 31108ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
-[QA 31108ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
-[QA 31108ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
-[QA 31108ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
-[QA 31108ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
-[QA 31108ms] ABILITY_CLICK unequip_final text=Unequip
-[QA 31467ms] CAPTURE en_1280_03_abilities_unequipped_one 1280x720 err=0
-[QA 31467ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["jump", "punch", "fly"]
-[QA 31647ms] CAPTURE en_1280_03_abilities_final 1280x720 err=0
-[QA 31647ms] ABILITIES_FINAL equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
-[QA 31647ms] ABILITY_CARDS final count=5
-[QA 31647ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
-[QA 31647ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
-[QA 31647ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
-[QA 31647ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
-[QA 31647ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
-[QA 31647ms] CUSTOMIZATION_DONE en_1280
-[QA 32884ms] CAPTURE en_1280_04_shop 1280x720 err=0
-[QA 32885ms] AUDIT en_1280_shop controls=94 buttons=10 issues=0
-[QA 32885ms] MISC_DONE shop
-[QA 34400ms] CAPTURE en_1280_04_results 1280x720 err=0
-[QA 34402ms] AUDIT en_1280_results controls=140 buttons=5 issues=0
-[QA 34934ms] CAPTURE en_1280_04_results_rewards 1280x720 err=0
-[QA 34936ms] AUDIT en_1280_results_rewards controls=333 buttons=11 issues=0
-[QA 34936ms] MISC_DONE results
-[QA 36103ms] CAPTURE en_1280_04_lobby 1280x720 err=0
-[QA 36105ms] AUDIT en_1280_lobby controls=134 buttons=7 issues=0
-[QA 36105ms] MISC_DONE lobby
-[QA 38582ms] CAPTURE en_1280_04_tutorial 1280x720 err=0
-[QA 38583ms] AUDIT en_1280_tutorial controls=25 buttons=3 issues=1
-[QA 38583ms]   ISSUE {"name":"@Button@2008","rect":[174.0,8.0,224.0,64.0],"text":"Restart training","text_w":192.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 38583ms] MISC_DONE tutorial
-[QA 39663ms] CAPTURE en_1280_04_quality 1280x720 err=0
-[QA 39664ms] AUDIT en_1280_quality controls=11 buttons=4 issues=0
-[QA 39664ms] MISC_DONE quality
-[QA 40812ms] CAPTURE en_1280_04_loading 1280x720 err=0
-[QA 40812ms] AUDIT en_1280_loading controls=15 buttons=0 issues=0
-[QA 40812ms] MISC_DONE loading
-[QA 46601ms] CAPTURE en_1280_05_arena_hud 1280x720 err=0
-[QA 46602ms] AUDIT en_1280_arena_hud controls=94 buttons=0 issues=0
-[QA 46603ms] GAME_ROOM rm=RoundManager:<Node#465886513576> player=P1:<CharacterBody3D#482076527438>
-[QA 46603ms] TOUCH_SLOTS { "jump": "jump", "punch": "punch", "fly": "grab" }
-[QA 46603ms] TOUCH_TRIGGER slot=jump action=jump center=(1217.832, 657.832)
-[QA 47411ms] CAPTURE en_1280_05_touch_jump 1280x720 err=0
-[QA 47477ms] TOUCH_TRIGGER slot=punch action=punch center=(1117.832, 657.832)
-[QA 48291ms] CAPTURE en_1280_05_touch_punch 1280x720 err=0
-[QA 48361ms] ABILITY_TRY ground_hit equipped=false
-[QA 49779ms] CAPTURE en_1280_05_ability_ground_hit 1280x720 err=0
-[QA 49779ms] ABILITY_CD ground_hit { "ground_hit": 1.85 }
-[QA 49779ms] ABILITY_TRY fly equipped=true
-[QA 51076ms] CAPTURE en_1280_05_ability_fly 1280x720 err=0
-[QA 51076ms] ABILITY_CD fly { "ground_hit": 0.68333333333334, "fly": 0.23333333333333 }
-[QA 51076ms] ABILITY_TRY barrier equipped=false
-[QA 52344ms] CAPTURE en_1280_05_ability_barrier 1280x720 err=0
-[QA 52344ms] ABILITY_CD barrier { "ground_hit": 0.0, "fly": 0.0, "barrier": 6.86666666666667 }
-[QA 52344ms] ABILITY_TRY vortex equipped=false
-[QA 53623ms] CAPTURE en_1280_05_ability_vortex 1280x720 err=0
-[QA 53623ms] ABILITY_CD vortex { "ground_hit": 0.0, "fly": 0.0, "barrier": 5.71666666666667, "vortex": 5.35 }
-[QA 53623ms] ABILITY_TRY surge equipped=false
-[QA 54916ms] CAPTURE en_1280_05_ability_surge 1280x720 err=0
-[QA 54916ms] ABILITY_CD surge { "ground_hit": 0.0, "fly": 0.0, "barrier": 4.55000000000001, "vortex": 4.18333333333334, "surge": 7.83333333333329 }
-[QA 54917ms] AUDIT en_1280_arena_after_abilities controls=94 buttons=0 issues=0
-[QA 55603ms] CAPTURE en_1280_05_pause_menu 1280x720 err=0
-[QA 55605ms] AUDIT en_1280_pause_menu controls=94 buttons=3 issues=0
-[QA 56154ms] CAPTURE en_1280_05_pause_audio 1280x720 err=0
-[QA 56156ms] AUDIT en_1280_pause_audio controls=94 buttons=4 issues=0
-[QA 56156ms] GAMEPLAY_DONE en_1280
-[QA 56218ms] === PASS 412x915 AR ===
-[QA 57825ms] CAPTURE ar_412_01_main_menu 412x915 err=0
-[QA 57827ms] AUDIT ar_412_main_menu controls=76 buttons=10 issues=0
-[QA 57827ms] MENU_CLICK how_to_play
-[QA 58394ms] CAPTURE ar_412_menu_how_to_play 412x915 err=0
-[QA 58397ms] AUDIT ar_412_menu_how_to_play controls=111 buttons=11 issues=0
-[QA 58554ms] MENU_CLICK rewards
-[QA 59221ms] CAPTURE ar_412_menu_rewards 412x915 err=0
-[QA 59223ms] AUDIT ar_412_menu_rewards controls=269 buttons=16 issues=0
-[QA 59363ms] MENU_CLICK credits
-[QA 60002ms] CAPTURE ar_412_menu_credits 412x915 err=0
-[QA 60004ms] AUDIT ar_412_menu_credits controls=100 buttons=11 issues=0
-[QA 60168ms] MENU_CLICK play
-[QA 60830ms] CAPTURE ar_412_menu_play 412x915 err=0
-[QA 60833ms] AUDIT ar_412_menu_play controls=205 buttons=13 issues=1
-[QA 60833ms]   ISSUE {"name":"PlayTitle","rect":[60.0,96.0,219.0,105.0],"text":"كلاسيك — بطولة مصنّفة","text_w":224.0,"type":"LABEL_TEXT_SPILL"}
-[QA 60967ms] MAIN_MENU_DONE ar_412
-[QA 62083ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
-[QA 62086ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=13
-[QA 62086ms]   ISSUE {"name":"@Button@2481","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"@Button@2484","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62087ms]   ISSUE {"name":"@Button@2485","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62087ms]   ISSUE {"name":"@Button@2486","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62087ms]   ISSUE {"name":"@Button@2487","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62087ms]   ISSUE {"name":"@Button@2488","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms]   ISSUE {"name":"@Button@2489","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62087ms]   ISSUE {"name":"@Button@2489","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62087ms] SETTINGS_NAV_CLICK graphics الرسوميات
-[QA 62563ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
-[QA 62566ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=13
-[QA 62566ms]   ISSUE {"name":"@Button@2481","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"@Button@2484","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62566ms]   ISSUE {"name":"@Button@2485","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62566ms]   ISSUE {"name":"@Button@2486","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62566ms]   ISSUE {"name":"@Button@2487","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62566ms]   ISSUE {"name":"@Button@2488","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62566ms]   ISSUE {"name":"@Button@2489","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 62566ms]   ISSUE {"name":"@Button@2489","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 62567ms]   SETTINGS_CLICK[graphics] text= name=@Button@2481
-[QA 62627ms]   SETTINGS_CLICK[graphics] text=منخفضة name=@Button@2498
-[QA 62745ms]   SETTINGS_CLICK[graphics] text=متوسطة name=@Button@2499
-[QA 62879ms]   SETTINGS_CLICK[graphics] text=عالية name=@Button@2500
-[QA 63012ms]   SETTINGS_CLICK[graphics] text=اقتصادية name=@Button@2501
-[QA 63145ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 63276ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 63392ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 63609ms] CAPTURE ar_412_02_settings_graphics_after 412x915 err=0
-[QA 63610ms] SETTINGS_NAV_CLICK audio الصوت
-[QA 64099ms] CAPTURE ar_412_02_settings_audio 412x915 err=0
-[QA 64102ms] AUDIT ar_412_settings_audio controls=411 buttons=12 issues=13
-[QA 64102ms]   ISSUE {"name":"@Button@2481","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"@Button@2484","outline":4,"rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 64102ms]   ISSUE {"name":"@Button@2484","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"@Button@2485","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 64102ms]   ISSUE {"name":"@Button@2486","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 64102ms]   ISSUE {"name":"@Button@2487","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 64102ms]   ISSUE {"name":"@Button@2488","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64102ms]   ISSUE {"name":"@Button@2489","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 64102ms]   ISSUE {"name":"@Button@2489","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 64103ms]   SETTINGS_CLICK[audio] text= name=@Button@2481
-[QA 64163ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 64294ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 64425ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 64555ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 64781ms] CAPTURE ar_412_02_settings_audio_after 412x915 err=0
-[QA 64781ms] SETTINGS_NAV_CLICK voice المحادثة الصوتية
-[QA 65257ms] CAPTURE ar_412_02_settings_voice 412x915 err=0
-[QA 65260ms] AUDIT ar_412_settings_voice controls=411 buttons=11 issues=13
-[QA 65260ms]   ISSUE {"name":"@Button@2481","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"@Button@2484","outline":4,"rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 65260ms]   ISSUE {"name":"@Button@2484","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 65260ms]   ISSUE {"name":"@Button@2485","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"@Button@2486","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 65260ms]   ISSUE {"name":"@Button@2487","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 65260ms]   ISSUE {"name":"@Button@2488","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   ISSUE {"name":"@Button@2489","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 65260ms]   ISSUE {"name":"@Button@2489","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 65260ms]   SETTINGS_CLICK[voice] text= name=@Button@2481
-[QA 65318ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 65439ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 65571ms]   SETTINGS_CLICK[voice] text=اختبار المايك name=@Button@2621
-[QA 65807ms] CAPTURE ar_412_02_settings_voice_after 412x915 err=0
-[QA 65808ms] SETTINGS_NAV_CLICK controls التحكم
-[QA 66298ms] CAPTURE ar_412_02_settings_controls 412x915 err=0
-[QA 66301ms] AUDIT ar_412_settings_controls controls=411 buttons=10 issues=13
-[QA 66301ms]   ISSUE {"name":"@Button@2481","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"@Button@2484","outline":4,"rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 66301ms]   ISSUE {"name":"@Button@2484","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 66301ms]   ISSUE {"name":"@Button@2485","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 66301ms]   ISSUE {"name":"@Button@2486","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"@Button@2487","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 66301ms]   ISSUE {"name":"@Button@2488","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66301ms]   ISSUE {"name":"@Button@2489","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 66301ms]   ISSUE {"name":"@Button@2489","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 66302ms]   SETTINGS_CLICK[controls] text= name=@Button@2481
-[QA 66359ms]   SETTINGS_CLICK[controls] text=تخصيص الأزرار name=@Button@2669
-[QA 66484ms]   SETTINGS_CLICK[controls] text= name=Toggle
-[QA 66713ms] CAPTURE ar_412_02_settings_controls_after 412x915 err=0
-[QA 66713ms] SETTINGS_NAV_CLICK gameplay اللعب
-[QA 67189ms] CAPTURE ar_412_02_settings_gameplay 412x915 err=0
-[QA 67192ms] AUDIT ar_412_settings_gameplay controls=411 buttons=15 issues=13
-[QA 67192ms]   ISSUE {"name":"@Button@2481","rect":[384.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"SettingsBack","rect":[448.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"@Button@2484","outline":4,"rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 67192ms]   ISSUE {"name":"@Button@2484","rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 67192ms]   ISSUE {"name":"@Button@2485","rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 67192ms]   ISSUE {"name":"@Button@2486","rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 67192ms]   ISSUE {"name":"@Button@2487","rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"@Button@2488","rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   ISSUE {"name":"@Button@2489","outline":4,"rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 67192ms]   ISSUE {"name":"@Button@2489","rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 67192ms]   SETTINGS_CLICK[gameplay] text= name=@Button@2481
-[QA 67286ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 67399ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 67535ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 67667ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 67805ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 67938ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 68072ms]   SETTINGS_CLICK[gameplay] text=ساحة المحيط name=MenuMapButton
-[QA 68295ms] CAPTURE ar_412_02_settings_gameplay_after 412x915 err=0
-[QA 68295ms] SETTINGS_NAV_CLICK accessibility إمكانية الوصول
-[QA 68793ms] CAPTURE ar_412_02_settings_accessibility 412x915 err=0
-[QA 68797ms] AUDIT ar_412_settings_accessibility controls=411 buttons=14 issues=13
-[QA 68797ms]   ISSUE {"name":"@Button@2481","rect":[384.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"SettingsBack","rect":[448.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"@Button@2484","outline":4,"rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 68797ms]   ISSUE {"name":"@Button@2484","rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 68797ms]   ISSUE {"name":"@Button@2485","rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 68797ms]   ISSUE {"name":"@Button@2486","rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 68797ms]   ISSUE {"name":"@Button@2487","rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 68797ms]   ISSUE {"name":"@Button@2488","rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   ISSUE {"name":"@Button@2489","rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 68797ms]   SETTINGS_CLICK[accessibility] text= name=@Button@2481
-[QA 68870ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 69006ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 69142ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 69277ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 69506ms] CAPTURE ar_412_02_settings_accessibility_after 412x915 err=0
-[QA 69883ms] CAPTURE ar_412_02_settings_reset_confirm 412x915 err=0
-[QA 69886ms] AUDIT ar_412_settings_reset_confirm controls=430 buttons=16 issues=14
-[QA 69886ms]   ISSUE {"name":"@Button@2481","rect":[384.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69886ms]   ISSUE {"name":"SettingsBack","rect":[448.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69886ms]   ISSUE {"name":"@Button@2484","outline":4,"rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 69886ms]   ISSUE {"name":"@Button@2484","rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69886ms]   ISSUE {"name":"@Button@2485","outline":4,"rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 69886ms]   ISSUE {"name":"@Button@2485","rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69886ms]   ISSUE {"name":"@Button@2486","outline":4,"rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 69886ms]   ISSUE {"name":"@Button@2486","rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69886ms]   ISSUE {"name":"@Button@2487","outline":4,"rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 69886ms]   ISSUE {"name":"@Button@2487","rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69886ms]   ISSUE {"name":"@Button@2488","outline":4,"rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 69886ms]   ISSUE {"name":"@Button@2488","rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69887ms]   ISSUE {"name":"@Button@2489","rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 69887ms]   ISSUE {"name":"@Label@2991","rect":[32.0,372.0,348.0,135.0],"text":"ده هيرجّع إعدادات الرسوم والصوت والدردشة والتحكم واللعب لقيمها الأصلية.\nاسمك ولونك وإحصائياتك واللغة مش هتتغير.","text_w":884.0,"type":"LABEL_TEXT_SPILL"}
-[QA 69887ms] SETTINGS_DONE ar_412
-[QA 71710ms] CAPTURE ar_412_03_custom_profile 412x915 err=0
-[QA 71712ms] AUDIT ar_412_custom_profile controls=200 buttons=8 issues=1
-[QA 71712ms]   ISSUE {"name":"CustomizeTab2","rect":[196.0,558.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 72219ms] CAPTURE ar_412_03_custom_colors 412x915 err=0
-[QA 72221ms] AUDIT ar_412_custom_colors controls=200 buttons=31 issues=4
-[QA 72221ms]   ISSUE {"name":"CustomizeTab2","rect":[63.0,558.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 72221ms]   ISSUE {"name":"@Button@3047","rect":[-127.0,1632.0,467.0,90.0],"text":"فتح منتقي الألوان (1000 عملة)","text_w":435.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 72221ms]   ISSUE {"name":"@Button@3008","rect":[-137.0,702.0,505.0,59.0],"text":"حفظ","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 72221ms]   ISSUE {"name":"@Button@3009","rect":[-137.0,773.0,505.0,56.0],"text":"استعادة الافتراضي","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
-[QA 72739ms] CAPTURE ar_412_03_custom_accessories 412x915 err=0
-[QA 72741ms] AUDIT ar_412_custom_accessories controls=200 buttons=17 issues=1
-[QA 72742ms]   ISSUE {"name":"CustomizeTab2","rect":[196.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 73243ms] CAPTURE ar_412_03_custom_progress 412x915 err=0
-[QA 73245ms] AUDIT ar_412_custom_progress controls=200 buttons=8 issues=1
-[QA 73245ms]   ISSUE {"name":"CustomizeTab2","rect":[196.0,558.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 73753ms] CAPTURE ar_412_03_custom_abilities 412x915 err=0
-[QA 73755ms] AUDIT ar_412_custom_abilities controls=200 buttons=13 issues=1
-[QA 73755ms]   ISSUE {"name":"CustomizeTab2","rect":[190.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 74120ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#583075369050>
-[QA 74120ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
-[QA 74245ms] CAPTURE ar_412_03_abilities_initial 412x915 err=0
-[QA 74247ms] AUDIT ar_412_abilities_initial controls=200 buttons=13 issues=1
-[QA 74247ms]   ISSUE {"name":"CustomizeTab2","rect":[190.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 74247ms] ABILITY_CARDS initial count=5
-[QA 74247ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة"]
-[QA 74247ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [grab]"]
-[QA 74247ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة"]
-[QA 74247ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة"]
-[QA 74247ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة"]
-[QA 74247ms] ABILITY_LABELS equip=تجهيز unequip=إزالة unlock=إلغاء القفل
-[QA 74600ms] CAPTURE ar_412_03_abilities_unlocked 412x915 err=0
-[QA 74602ms] AUDIT ar_412_abilities_unlocked controls=200 buttons=13 issues=1
-[QA 74602ms]   ISSUE {"name":"CustomizeTab2","rect":[190.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 74602ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"]
-[QA 74602ms] ABILITY_CARDS unlocked count=5
-[QA 74602ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة"]
-[QA 74602ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [grab]"]
-[QA 74602ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة"]
-[QA 74602ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة"]
-[QA 74602ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة"]
-[QA 74602ms] ABILITY_CLICK unequip step=0
-[QA 74831ms] ABILITY_CLICK unequip step=1
-[QA 75137ms] ABILITY_CLICK unequip step=2
-[QA 75461ms] ABILITY_CLICK unequip step=3
-[QA 75787ms] ABILITY_CLICK unequip step=4
-[QA 76097ms] ABILITY_CLICK unequip step=5
-[QA 76532ms] CAPTURE ar_412_03_abilities_unequipped 412x915 err=0
-[QA 76532ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch"] slots={ "jump": "jump", "punch": "punch" }
-[QA 76532ms] ABILITY_CARDS unequipped count=5
-[QA 76532ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة"]
-[QA 76532ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [grab]"]
-[QA 76532ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة"]
-[QA 76532ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة"]
-[QA 76532ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة"]
-[QA 76532ms] ABILITY_CLICK equip step=0 disabled=false equipped=["jump", "punch"]
-[QA 76773ms] ABILITY_CLICK equip step=1 disabled=false equipped=["jump", "punch", "ground_hit"]
-[QA 77075ms] ABILITY_CLICK equip step=2 disabled=true equipped=["jump", "punch", "ground_hit", "fly"]
-[QA 77075ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "ground_hit", "fly"]
-[QA 77510ms] CAPTURE ar_412_03_abilities_equipped 412x915 err=0
-[QA 77512ms] AUDIT ar_412_abilities_equipped controls=200 buttons=13 issues=1
-[QA 77512ms]   ISSUE {"name":"CustomizeTab2","rect":[169.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
-[QA 77512ms] ABILITIES_EQUIPPED equipped=["jump", "punch", "ground_hit", "fly"] slots={ "jump": "jump", "punch": "punch", "ground_hit": "grab", "fly": "dash" }
-[QA 77512ms] ABILITY_CARDS equipped count=5
-[QA 77512ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [grab]"]
-[QA 77512ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [dash]"]
-[QA 77512ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
-[QA 77512ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
-[QA 77512ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
-[QA 77512ms] ABILITY_CLICK unequip_final text=إزالة
-[QA 77876ms] CAPTURE ar_412_03_abilities_unequipped_one 412x915 err=0
-[QA 77876ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["jump", "punch", "fly"]
-[QA 77983ms] CAPTURE ar_412_03_abilities_final 412x915 err=0
-[QA 77983ms] ABILITIES_FINAL equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
-[QA 77983ms] ABILITY_CARDS final count=5
-[QA 77983ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [grab]"]
-[QA 77983ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [dash]"]
-[QA 77983ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
-[QA 77983ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
-[QA 77983ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
-[QA 77983ms] CUSTOMIZATION_DONE ar_412
-[QA 78094ms] === PASS 800x600 EN ===
-[QA 79258ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
-[QA 79261ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=7
-[QA 79261ms]   ISSUE {"name":"@Button@3216","outline":2,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79261ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79261ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79261ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79261ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79261ms]   ISSUE {"name":"@Button@3221","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79261ms]   ISSUE {"name":"@Button@3233","outline":2,"rect":[36.0,677.0,704.0,65.0],"text":"POTATO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79262ms] SETTINGS_NAV_CLICK graphics GRAPHICS
-[QA 79762ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
-[QA 79764ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=7
-[QA 79764ms]   ISSUE {"name":"@Button@3216","outline":2,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79764ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79764ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79764ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79764ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79764ms]   ISSUE {"name":"@Button@3221","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79764ms]   ISSUE {"name":"@Button@3233","outline":2,"rect":[36.0,725.0,704.0,65.0],"text":"POTATO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 79765ms]   SETTINGS_CLICK[graphics] text= name=@Button@3213
-[QA 79794ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@3230
-[QA 79913ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@3231
-[QA 80056ms]   SETTINGS_CLICK[graphics] text=High name=@Button@3232
-[QA 80176ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@3233
-[QA 80294ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 80417ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 80538ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 80787ms] CAPTURE en_800_02_settings_graphics_after 800x600 err=0
-[QA 80788ms] SETTINGS_NAV_CLICK audio AUDIO
-[QA 81294ms] CAPTURE en_800_02_settings_audio 800x600 err=0
-[QA 81297ms] AUDIT en_800_settings_audio controls=411 buttons=12 issues=6
-[QA 81297ms]   ISSUE {"name":"@Button@3216","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 81297ms]   ISSUE {"name":"@Button@3217","outline":2,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 81298ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 81298ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 81298ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 81298ms]   ISSUE {"name":"@Button@3221","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 81298ms]   SETTINGS_CLICK[audio] text= name=@Button@3213
-[QA 81327ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 81453ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 81576ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 81702ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 81948ms] CAPTURE en_800_02_settings_audio_after 800x600 err=0
-[QA 81948ms] SETTINGS_NAV_CLICK voice VOICE
-[QA 82458ms] CAPTURE en_800_02_settings_voice 800x600 err=0
-[QA 82461ms] AUDIT en_800_settings_voice controls=411 buttons=11 issues=6
-[QA 82461ms]   ISSUE {"name":"@Button@3216","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 82461ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 82461ms]   ISSUE {"name":"@Button@3218","outline":2,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 82461ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 82461ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 82461ms]   ISSUE {"name":"@Button@3221","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 82461ms]   SETTINGS_CLICK[voice] text= name=@Button@3213
-[QA 82516ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 82641ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 82765ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@3353
-[QA 83050ms] CAPTURE en_800_02_settings_voice_after 800x600 err=0
-[QA 83050ms] SETTINGS_NAV_CLICK controls CONTROLS
-[QA 83538ms] CAPTURE en_800_02_settings_controls 800x600 err=0
-[QA 83541ms] AUDIT en_800_settings_controls controls=411 buttons=10 issues=6
-[QA 83541ms]   ISSUE {"name":"@Button@3216","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 83541ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 83541ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 83541ms]   ISSUE {"name":"@Button@3219","outline":2,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 83541ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 83541ms]   ISSUE {"name":"@Button@3221","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 83541ms]   SETTINGS_CLICK[controls] text= name=@Button@3213
-[QA 83595ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@3401
-[QA 83734ms]   SETTINGS_CLICK[controls] text= name=Toggle
-[QA 84011ms] CAPTURE en_800_02_settings_controls_after 800x600 err=0
-[QA 84012ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
-[QA 84510ms] CAPTURE en_800_02_settings_gameplay 800x600 err=0
-[QA 84513ms] AUDIT en_800_settings_gameplay controls=411 buttons=15 issues=6
-[QA 84513ms]   ISSUE {"name":"@Button@3216","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 84513ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 84513ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 84513ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 84513ms]   ISSUE {"name":"@Button@3220","outline":2,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 84513ms]   ISSUE {"name":"@Button@3221","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 84514ms]   SETTINGS_CLICK[gameplay] text= name=@Button@3213
-[QA 84549ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 84682ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 84816ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 84948ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 85080ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 85217ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 85350ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
-[QA 85641ms] CAPTURE en_800_02_settings_gameplay_after 800x600 err=0
-[QA 85642ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
-[QA 86190ms] CAPTURE en_800_02_settings_accessibility 800x600 err=0
-[QA 86193ms] AUDIT en_800_settings_accessibility controls=411 buttons=14 issues=6
-[QA 86193ms]   ISSUE {"name":"@Button@3216","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 86193ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 86193ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 86193ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 86193ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 86193ms]   ISSUE {"name":"@Button@3221","outline":2,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 86194ms]   SETTINGS_CLICK[accessibility] text= name=@Button@3213
-[QA 86230ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 86361ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 86491ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 86626ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 86898ms] CAPTURE en_800_02_settings_accessibility_after 800x600 err=0
-[QA 87302ms] CAPTURE en_800_02_settings_reset_confirm 800x600 err=0
-[QA 87305ms] AUDIT en_800_settings_reset_confirm controls=430 buttons=16 issues=7
-[QA 87305ms]   ISSUE {"name":"@Button@3216","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 87305ms]   ISSUE {"name":"@Button@3217","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 87305ms]   ISSUE {"name":"@Button@3218","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 87305ms]   ISSUE {"name":"@Button@3219","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 87305ms]   ISSUE {"name":"@Button@3220","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 87305ms]   ISSUE {"name":"@Button@3221","outline":2,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
-[QA 87305ms]   ISSUE {"name":"@Label@3723","rect":[32.0,215.0,736.0,135.0],"text":"This restores graphics, audio, voice, controls and gameplay settings to their original values.\nYour name, colour, stats and language are NOT changed.","text_w":1441.0,"type":"LABEL_TEXT_SPILL"}
-[QA 87306ms] SETTINGS_DONE en_800
-[QA 89194ms] CAPTURE en_800_03_custom_profile 800x600 err=0
-[QA 89196ms] AUDIT en_800_custom_profile controls=200 buttons=8 issues=0
-[QA 89748ms] CAPTURE en_800_03_custom_colors 800x600 err=0
-[QA 89750ms] AUDIT en_800_custom_colors controls=200 buttons=31 issues=0
-[QA 90263ms] CAPTURE en_800_03_custom_accessories 800x600 err=0
-[QA 90265ms] AUDIT en_800_custom_accessories controls=200 buttons=17 issues=0
-[QA 90823ms] CAPTURE en_800_03_custom_progress 800x600 err=0
-[QA 90824ms] AUDIT en_800_custom_progress controls=200 buttons=8 issues=0
-[QA 91349ms] CAPTURE en_800_03_custom_abilities 800x600 err=0
-[QA 91351ms] AUDIT en_800_custom_abilities controls=200 buttons=13 issues=2
-[QA 91351ms]   ISSUE {"name":"BackButton","rect":[757.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 91351ms]   ISSUE {"name":"@Button@3741","rect":[573.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 91652ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#662968470901>
-[QA 91652ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
-[QA 91833ms] CAPTURE en_800_03_abilities_initial 800x600 err=0
-[QA 91834ms] AUDIT en_800_abilities_initial controls=200 buttons=13 issues=2
-[QA 91834ms]   ISSUE {"name":"BackButton","rect":[757.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 91835ms]   ISSUE {"name":"@Button@3741","rect":[573.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 91835ms] ABILITY_CARDS initial count=5
-[QA 91835ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
-[QA 91835ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [grab]"]
-[QA 91835ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
-[QA 91835ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
-[QA 91835ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
-[QA 91835ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
-[QA 92218ms] CAPTURE en_800_03_abilities_unlocked 800x600 err=0
-[QA 92220ms] AUDIT en_800_abilities_unlocked controls=200 buttons=13 issues=2
-[QA 92220ms]   ISSUE {"name":"BackButton","rect":[757.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 92220ms]   ISSUE {"name":"@Button@3741","rect":[573.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 92220ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"]
-[QA 92220ms] ABILITY_CARDS unlocked count=5
-[QA 92220ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
-[QA 92220ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [grab]"]
-[QA 92220ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
-[QA 92220ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
-[QA 92220ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
-[QA 92220ms] ABILITY_CLICK unequip step=0
-[QA 92427ms] ABILITY_CLICK unequip step=1
-[QA 92728ms] ABILITY_CLICK unequip step=2
-[QA 93058ms] ABILITY_CLICK unequip step=3
-[QA 93395ms] ABILITY_CLICK unequip step=4
-[QA 93728ms] ABILITY_CLICK unequip step=5
-[QA 94245ms] CAPTURE en_800_03_abilities_unequipped 800x600 err=0
-[QA 94245ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch"] slots={ "jump": "jump", "punch": "punch" }
-[QA 94245ms] ABILITY_CARDS unequipped count=5
-[QA 94245ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
-[QA 94245ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [grab]"]
-[QA 94245ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
-[QA 94245ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
-[QA 94245ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
-[QA 94245ms] ABILITY_CLICK equip step=0 disabled=false equipped=["jump", "punch"]
-[QA 94427ms] ABILITY_CLICK equip step=1 disabled=false equipped=["jump", "punch", "ground_hit"]
-[QA 94737ms] ABILITY_CLICK equip step=2 disabled=true equipped=["jump", "punch", "ground_hit", "fly"]
-[QA 94737ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "ground_hit", "fly"]
-[QA 95225ms] CAPTURE en_800_03_abilities_equipped 800x600 err=0
-[QA 95227ms] AUDIT en_800_abilities_equipped controls=200 buttons=13 issues=2
-[QA 95227ms]   ISSUE {"name":"BackButton","rect":[846.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 95227ms]   ISSUE {"name":"@Button@3741","rect":[662.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
-[QA 95227ms] ABILITIES_EQUIPPED equipped=["jump", "punch", "ground_hit", "fly"] slots={ "jump": "jump", "punch": "punch", "ground_hit": "grab", "fly": "dash" }
-[QA 95227ms] ABILITY_CARDS equipped count=5
-[QA 95227ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
-[QA 95227ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
-[QA 95227ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
-[QA 95227ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
-[QA 95227ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
-[QA 95227ms] ABILITY_CLICK unequip_final text=Unequip
-[QA 95587ms] CAPTURE en_800_03_abilities_unequipped_one 800x600 err=0
-[QA 95587ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["jump", "punch", "fly"]
-[QA 95738ms] CAPTURE en_800_03_abilities_final 800x600 err=0
-[QA 95738ms] ABILITIES_FINAL equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
-[QA 95738ms] ABILITY_CARDS final count=5
-[QA 95738ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
-[QA 95738ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
-[QA 95738ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
-[QA 95738ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
-[QA 95738ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
-[QA 95738ms] CUSTOMIZATION_DONE en_800
+[QA 47ms] === PASS 1280x720 EN ===
+[QA 7198ms] CAPTURE en_1280_01_main_menu 1280x720 err=0
+[QA 7200ms] AUDIT en_1280_main_menu controls=170 buttons=10 issues=0
+[QA 7200ms] MENU_CLICK how_to_play
+[QA 8293ms] CAPTURE en_1280_menu_how_to_play 1280x720 err=0
+[QA 8297ms] AUDIT en_1280_menu_how_to_play controls=209 buttons=11 issues=0
+[QA 8370ms] MENU_CLICK rewards
+[QA 9796ms] CAPTURE en_1280_menu_rewards 1280x720 err=0
+[QA 9800ms] AUDIT en_1280_menu_rewards controls=363 buttons=16 issues=0
+[QA 9875ms] MENU_CLICK credits
+[QA 10865ms] CAPTURE en_1280_menu_credits 1280x720 err=0
+[QA 10868ms] AUDIT en_1280_menu_credits controls=194 buttons=11 issues=0
+[QA 11010ms] MENU_CLICK play
+[QA 11996ms] CAPTURE en_1280_menu_play 1280x720 err=0
+[QA 11999ms] AUDIT en_1280_menu_play controls=297 buttons=13 issues=0
+[QA 12077ms] MAIN_MENU_DONE en_1280
+[QA 13209ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
+[QA 13212ms] AUDIT en_1280_settings_graphics controls=401 buttons=15 issues=7
+[QA 13212ms]   ISSUE {"name":"@Button@642","outline":2,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13212ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13212ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13212ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13212ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13212ms]   ISSUE {"name":"@Button@647","outline":4,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13212ms]   ISSUE {"name":"@Button@657","outline":2,"rect":[529.0,389.0,171.0,65.0],"text":"Medium","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13213ms] SETTINGS_NAV_CLICK graphics GRAPHICS
+[QA 13690ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
+[QA 13692ms] AUDIT en_1280_settings_graphics controls=401 buttons=15 issues=7
+[QA 13692ms]   ISSUE {"name":"@Button@642","outline":2,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13692ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13692ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13692ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13692ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13692ms]   ISSUE {"name":"@Button@647","outline":4,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13692ms]   ISSUE {"name":"@Button@657","outline":2,"rect":[529.0,437.0,171.0,65.0],"text":"Medium","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 13693ms]   SETTINGS_CLICK[graphics] text= name=@Button@639
+[QA 13719ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@656
+[QA 13850ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@657
+[QA 13980ms]   SETTINGS_CLICK[graphics] text=High name=@Button@658
+[QA 14101ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@659
+[QA 14233ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 14357ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 14489ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 14730ms] CAPTURE en_1280_02_settings_graphics_after 1280x720 err=0
+[QA 15012ms] CAPTURE en_1280_02_settings_graphics_scrolled 1280x720 err=0
+[QA 15078ms] SETTINGS_NAV_CLICK audio AUDIO
+[QA 15678ms] CAPTURE en_1280_02_settings_audio 1280x720 err=0
+[QA 15681ms] AUDIT en_1280_settings_audio controls=401 buttons=12 issues=9
+[QA 15681ms]   ISSUE {"name":"SettingsBack","rect":[1233.0,136.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 15681ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[70.0,229.0,406.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 15681ms]   ISSUE {"name":"@Button@643","outline":2,"rect":[482.0,229.0,405.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 15682ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 15682ms]   ISSUE {"name":"@Button@644","rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 15682ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[70.0,299.0,406.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 15682ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[482.0,299.0,405.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 15682ms]   ISSUE {"name":"@Button@647","outline":4,"rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 15682ms]   ISSUE {"name":"@Button@647","rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 15682ms]   SETTINGS_CLICK[audio] text= name=@Button@639
+[QA 15707ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 15833ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 15954ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 16089ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 16359ms] CAPTURE en_1280_02_settings_audio_after 1280x720 err=0
+[QA 16642ms] CAPTURE en_1280_02_settings_audio_scrolled 1280x720 err=0
+[QA 16685ms] SETTINGS_NAV_CLICK voice VOICE
+[QA 17286ms] CAPTURE en_1280_02_settings_voice 1280x720 err=0
+[QA 17288ms] AUDIT en_1280_settings_voice controls=401 buttons=11 issues=9
+[QA 17289ms]   ISSUE {"name":"SettingsBack","rect":[1233.0,136.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 17289ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[70.0,229.0,406.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 17289ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[482.0,229.0,405.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 17289ms]   ISSUE {"name":"@Button@644","outline":2,"rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 17289ms]   ISSUE {"name":"@Button@644","rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 17289ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[70.0,299.0,406.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 17289ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[482.0,299.0,405.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 17289ms]   ISSUE {"name":"@Button@647","outline":4,"rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 17289ms]   ISSUE {"name":"@Button@647","rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 17289ms]   SETTINGS_CLICK[voice] text= name=@Button@639
+[QA 17292ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 17415ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 17549ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@775
+[QA 17839ms] CAPTURE en_1280_02_settings_voice_after 1280x720 err=0
+[QA 18119ms] CAPTURE en_1280_02_settings_voice_scrolled 1280x720 err=0
+[QA 18168ms] SETTINGS_NAV_CLICK controls CONTROLS
+[QA 18767ms] CAPTURE en_1280_02_settings_controls 1280x720 err=0
+[QA 18770ms] AUDIT en_1280_settings_controls controls=401 buttons=10 issues=9
+[QA 18770ms]   ISSUE {"name":"SettingsBack","rect":[1233.0,136.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 18770ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[70.0,229.0,406.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 18770ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[482.0,229.0,405.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 18770ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 18770ms]   ISSUE {"name":"@Button@644","rect":[893.0,229.0,405.0,64.0],"text":"VOICE","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 18770ms]   ISSUE {"name":"@Button@645","outline":2,"rect":[70.0,299.0,406.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 18770ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[482.0,299.0,405.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 18770ms]   ISSUE {"name":"@Button@647","outline":4,"rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 18770ms]   ISSUE {"name":"@Button@647","rect":[893.0,299.0,405.0,64.0],"text":"ACCESSIBILITY","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 18771ms]   SETTINGS_CLICK[controls] text= name=@Button@639
+[QA 18796ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@821
+[QA 19069ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 19362ms] CAPTURE en_1280_02_settings_controls_after 1280x720 err=0
+[QA 19650ms] CAPTURE en_1280_02_settings_controls_scrolled 1280x720 err=0
+[QA 19692ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
+[QA 20286ms] CAPTURE en_1280_02_settings_gameplay 1280x720 err=0
+[QA 20289ms] AUDIT en_1280_settings_gameplay controls=401 buttons=15 issues=6
+[QA 20289ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 20289ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 20289ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 20289ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 20289ms]   ISSUE {"name":"@Button@646","outline":2,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 20289ms]   ISSUE {"name":"@Button@647","outline":4,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 20290ms]   SETTINGS_CLICK[gameplay] text= name=@Button@639
+[QA 20320ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 20450ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 20578ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 20703ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 20830ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 20957ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 21086ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
+[QA 21414ms] CAPTURE en_1280_02_settings_gameplay_after 1280x720 err=0
+[QA 21703ms] CAPTURE en_1280_02_settings_gameplay_scrolled 1280x720 err=0
+[QA 21762ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
+[QA 22349ms] CAPTURE en_1280_02_settings_accessibility 1280x720 err=0
+[QA 22352ms] AUDIT en_1280_settings_accessibility controls=401 buttons=14 issues=6
+[QA 22352ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 22352ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 22352ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 22352ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 22352ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 22352ms]   ISSUE {"name":"@Button@647","outline":2,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 22353ms]   SETTINGS_CLICK[accessibility] text= name=@Button@639
+[QA 22383ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 22495ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 22623ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 22752ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 23024ms] CAPTURE en_1280_02_settings_accessibility_after 1280x720 err=0
+[QA 23317ms] CAPTURE en_1280_02_settings_accessibility_scrolled 1280x720 err=0
+[QA 23857ms] CAPTURE en_1280_02_settings_reset_confirm 1280x720 err=0
+[QA 23860ms] AUDIT en_1280_settings_reset_confirm controls=420 buttons=16 issues=7
+[QA 23860ms]   ISSUE {"name":"@Button@642","outline":4,"rect":[198.0,229.0,291.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 23860ms]   ISSUE {"name":"@Button@643","outline":4,"rect":[495.0,229.0,291.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 23860ms]   ISSUE {"name":"@Button@644","outline":4,"rect":[792.0,229.0,290.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 23860ms]   ISSUE {"name":"@Button@645","outline":4,"rect":[198.0,299.0,291.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 23860ms]   ISSUE {"name":"@Button@646","outline":4,"rect":[495.0,299.0,291.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 23860ms]   ISSUE {"name":"@Button@647","outline":2,"rect":[792.0,299.0,290.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 23860ms]   ISSUE {"name":"@Label@1140","rect":[228.0,275.0,824.0,135.0],"text":"This restores graphics, audio, voice, controls and gameplay settings to their original values.\nYour name, colour, stats and language are NOT changed.","text_w":1441.0,"type":"LABEL_TEXT_SPILL"}
+[QA 23860ms] SETTINGS_DONE en_1280
+[QA 26070ms] CAPTURE en_1280_03_custom_profile 1280x720 err=0
+[QA 26072ms] AUDIT en_1280_custom_profile controls=200 buttons=8 issues=0
+[QA 26603ms] CAPTURE en_1280_03_custom_colors 1280x720 err=0
+[QA 26605ms] AUDIT en_1280_custom_colors controls=200 buttons=31 issues=3
+[QA 26605ms]   ISSUE {"name":"BackButton","rect":[1244.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 26605ms]   ISSUE {"name":"@Button@1196","rect":[626.0,896.0,636.0,90.0],"text":"Unlock colour picker (1000 coins)","text_w":604.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 26605ms]   ISSUE {"name":"@Button@1158","rect":[1060.0,575.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[1280.0,720.0]}
+[QA 27119ms] CAPTURE en_1280_03_custom_accessories 1280x720 err=0
+[QA 27121ms] AUDIT en_1280_custom_accessories controls=200 buttons=17 issues=0
+[QA 27664ms] CAPTURE en_1280_03_custom_progress 1280x720 err=0
+[QA 27666ms] AUDIT en_1280_custom_progress controls=200 buttons=8 issues=0
+[QA 28177ms] CAPTURE en_1280_03_custom_abilities 1280x720 err=0
+[QA 28179ms] AUDIT en_1280_custom_abilities controls=200 buttons=13 issues=0
+[QA 28463ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#369501408606>
+[QA 28463ms] ABILITIES_INIT owned=[] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 28662ms] CAPTURE en_1280_03_abilities_initial 1280x720 err=0
+[QA 28664ms] AUDIT en_1280_abilities_initial controls=200 buttons=13 issues=0
+[QA 28664ms] ABILITY_CARDS initial count=5
+[QA 28664ms]   CARD 0 action='Unlock' disabled=false labels=["Ground Hit", "Free"]
+[QA 28664ms]   CARD 1 action='Unlock' disabled=false labels=["Fly", "Free"]
+[QA 28664ms]   CARD 2 action='Unlock' disabled=false labels=["Barrier", "Free"]
+[QA 28664ms]   CARD 3 action='Unlock' disabled=false labels=["Vortex", "Free"]
+[QA 28664ms]   CARD 4 action='Unlock' disabled=false labels=["Surge", "Free"]
+[QA 28664ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
+[QA 28664ms] ABILITY_CLICK unlock step=0 disabled=false
+[QA 28858ms] ABILITY_CLICK unlock step=1 disabled=false
+[QA 29175ms] ABILITY_CLICK unlock step=2 disabled=false
+[QA 29491ms] ABILITY_CLICK unlock step=3 disabled=false
+[QA 29806ms] ABILITY_CLICK unlock step=4 disabled=false
+[QA 30639ms] CAPTURE en_1280_03_abilities_unlocked 1280x720 err=0
+[QA 30641ms] AUDIT en_1280_abilities_unlocked controls=200 buttons=13 issues=0
+[QA 30641ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
+[QA 30641ms] ABILITY_CARDS unlocked count=5
+[QA 30641ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned"]
+[QA 30641ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned"]
+[QA 30641ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 30641ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 30641ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 30641ms] ABILITY_NO_UNEQUIP_BUTTON equipped=["jump", "punch", "grab", "dash"]
+[QA 30642ms] ABILITY_WORKAROUND_UNEQUIP_BASE dash -> removed
+[QA 30642ms] ABILITY_WORKAROUND_UNEQUIP_BASE grab -> removed
+[QA 31005ms] CAPTURE en_1280_03_abilities_unequipped 1280x720 err=0
+[QA 31005ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch"] slots={ "jump": "jump", "punch": "punch" }
+[QA 31005ms] ABILITY_CARDS unequipped count=5
+[QA 31005ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
+[QA 31005ms]   CARD 1 action='Equip' disabled=false labels=["Fly", "Owned"]
+[QA 31005ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
+[QA 31005ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
+[QA 31005ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
+[QA 31006ms] ABILITY_CLICK equip step=0 disabled=false equipped=["jump", "punch"]
+[QA 31170ms] ABILITY_CLICK equip step=1 disabled=false equipped=["jump", "punch", "ground_hit"]
+[QA 31486ms] ABILITY_CLICK equip step=2 disabled=true equipped=["jump", "punch", "ground_hit", "fly"]
+[QA 31486ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "ground_hit", "fly"]
+[QA 32000ms] CAPTURE en_1280_03_abilities_equipped 1280x720 err=0
+[QA 32002ms] AUDIT en_1280_abilities_equipped controls=200 buttons=13 issues=0
+[QA 32002ms] ABILITIES_EQUIPPED equipped=["jump", "punch", "ground_hit", "fly"] slots={ "jump": "jump", "punch": "punch", "ground_hit": "grab", "fly": "dash" }
+[QA 32002ms] ABILITY_CARDS equipped count=5
+[QA 32002ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
+[QA 32002ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
+[QA 32002ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 32002ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 32002ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 32002ms] ABILITY_CLICK unequip_final text=Unequip
+[QA 32392ms] CAPTURE en_1280_03_abilities_unequipped_one 1280x720 err=0
+[QA 32392ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["jump", "punch", "fly"]
+[QA 32561ms] CAPTURE en_1280_03_abilities_final 1280x720 err=0
+[QA 32562ms] ABILITIES_FINAL equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
+[QA 32562ms] ABILITY_CARDS final count=5
+[QA 32562ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
+[QA 32562ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
+[QA 32562ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 32562ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 32562ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 32885ms] CAPTURE en_1280_03_abilities_scrolled 1280x720 err=0
+[QA 32887ms] AUDIT en_1280_abilities_scrolled controls=200 buttons=13 issues=0
+[QA 32887ms] CUSTOMIZATION_DONE en_1280
+[QA 34111ms] CAPTURE en_1280_04_shop 1280x720 err=0
+[QA 34113ms] AUDIT en_1280_shop controls=94 buttons=10 issues=0
+[QA 34113ms] MISC_DONE shop
+[QA 35620ms] CAPTURE en_1280_04_results 1280x720 err=0
+[QA 35621ms] AUDIT en_1280_results controls=140 buttons=5 issues=0
+[QA 36048ms] CAPTURE en_1280_04_results_leaderboard 1280x720 err=0
+[QA 36050ms] AUDIT en_1280_results_leaderboard controls=140 buttons=5 issues=0
+[QA 36601ms] CAPTURE en_1280_04_results_rewards 1280x720 err=0
+[QA 36604ms] AUDIT en_1280_results_rewards controls=333 buttons=11 issues=0
+[QA 36605ms] MISC_DONE results
+[QA 37755ms] CAPTURE en_1280_04_lobby 1280x720 err=0
+[QA 37757ms] AUDIT en_1280_lobby controls=134 buttons=7 issues=0
+[QA 37757ms] MISC_DONE lobby
+[QA 40062ms] CAPTURE en_1280_04_tutorial 1280x720 err=0
+[QA 40063ms] AUDIT en_1280_tutorial controls=25 buttons=3 issues=1
+[QA 40063ms]   ISSUE {"name":"@Button@2009","rect":[174.0,8.0,224.0,64.0],"text":"Restart training","text_w":192.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 40063ms] MISC_DONE tutorial
+[QA 41133ms] CAPTURE en_1280_04_quality 1280x720 err=0
+[QA 41134ms] AUDIT en_1280_quality controls=11 buttons=4 issues=0
+[QA 41134ms] MISC_DONE quality
+[QA 42253ms] CAPTURE en_1280_04_loading 1280x720 err=0
+[QA 42254ms] AUDIT en_1280_loading controls=15 buttons=0 issues=0
+[QA 42254ms] MISC_DONE loading
+[QA 47792ms] CAPTURE en_1280_05_arena_hud 1280x720 err=0
+[QA 47794ms] AUDIT en_1280_arena_hud controls=94 buttons=0 issues=0
+[QA 47794ms] GAME_ROOM rm=RoundManager:<Node#468520536486> player=P1:<CharacterBody3D#484710550354>
+[QA 47794ms] TOUCH_SLOTS action->slot { "jump": "jump", "punch": "punch", "fly": "grab" }
+[QA 47794ms] TOUCH_TRIGGER slot=jump action=jump center=(1217.832, 657.832)
+[QA 48457ms] CAPTURE en_1280_05_touch_jump 1280x720 err=0
+[QA 48576ms] TOUCH_TRIGGER slot=punch action=punch center=(1117.832, 657.832)
+[QA 49349ms] CAPTURE en_1280_05_touch_punch 1280x720 err=0
+[QA 49412ms] TOUCH_TRIGGER slot=grab action=fly center=(1217.832, 557.832)
+[QA 50278ms] CAPTURE en_1280_05_touch_fly 1280x720 err=0
+[QA 50342ms] ABILITY_TRY ground_hit equipped=false
+[QA 52425ms] CAPTURE en_1280_05_ability_ground_hit 1280x720 err=0
+[QA 52425ms] ABILITY_CD ground_hit { "ground_hit": 1.81666666666667 }
+[QA 52425ms] ABILITY_TRY fly equipped=true
+[QA 53685ms] CAPTURE en_1280_05_ability_fly 1280x720 err=0
+[QA 53686ms] ABILITY_CD fly { "ground_hit": 1.48333333333334, "fly": 1.06666666666667 }
+[QA 53686ms] ABILITY_TRY barrier equipped=false
+[QA 54902ms] CAPTURE en_1280_05_ability_barrier 1280x720 err=0
+[QA 54902ms] ABILITY_CD barrier { "ground_hit": 1.48333333333334, "fly": 1.06666666666667, "barrier": 8.0 }
+[QA 54902ms] ABILITY_TRY vortex equipped=false
+[QA 56132ms] CAPTURE en_1280_05_ability_vortex 1280x720 err=0
+[QA 56132ms] ABILITY_CD vortex { "ground_hit": 1.48333333333334, "fly": 1.06666666666667, "barrier": 8.0, "vortex": 6.5 }
+[QA 56132ms] ABILITY_TRY surge equipped=false
+[QA 57347ms] CAPTURE en_1280_05_ability_surge 1280x720 err=0
+[QA 57347ms] ABILITY_CD surge { "ground_hit": 1.48333333333334, "fly": 1.06666666666667, "barrier": 8.0, "vortex": 6.5, "surge": 9.0 }
+[QA 57348ms] AUDIT en_1280_arena_after_abilities controls=94 buttons=0 issues=0
+[QA 57959ms] CAPTURE en_1280_05_pause_menu 1280x720 err=0
+[QA 57961ms] AUDIT en_1280_pause_menu controls=93 buttons=3 issues=0
+[QA 58433ms] CAPTURE en_1280_05_pause_audio 1280x720 err=0
+[QA 58435ms] AUDIT en_1280_pause_audio controls=93 buttons=4 issues=0
+[QA 58435ms] GAMEPLAY_DONE en_1280
+[QA 58509ms] === PASS 412x915 AR ===
+[QA 60103ms] CAPTURE ar_412_01_main_menu 412x915 err=0
+[QA 60105ms] AUDIT ar_412_main_menu controls=76 buttons=10 issues=0
+[QA 60105ms] MENU_CLICK how_to_play
+[QA 60682ms] CAPTURE ar_412_menu_how_to_play 412x915 err=0
+[QA 60684ms] AUDIT ar_412_menu_how_to_play controls=111 buttons=11 issues=0
+[QA 60846ms] MENU_CLICK rewards
+[QA 61515ms] CAPTURE ar_412_menu_rewards 412x915 err=0
+[QA 61517ms] AUDIT ar_412_menu_rewards controls=269 buttons=16 issues=0
+[QA 61652ms] MENU_CLICK credits
+[QA 62283ms] CAPTURE ar_412_menu_credits 412x915 err=0
+[QA 62284ms] AUDIT ar_412_menu_credits controls=100 buttons=11 issues=0
+[QA 62454ms] MENU_CLICK play
+[QA 63108ms] CAPTURE ar_412_menu_play 412x915 err=0
+[QA 63111ms] AUDIT ar_412_menu_play controls=205 buttons=13 issues=1
+[QA 63111ms]   ISSUE {"name":"PlayTitle","rect":[60.0,96.0,219.0,105.0],"text":"كلاسيك — بطولة مصنّفة","text_w":224.0,"type":"LABEL_TEXT_SPILL"}
+[QA 63262ms] MAIN_MENU_DONE ar_412
+[QA 64375ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
+[QA 64379ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=13
+[QA 64379ms]   ISSUE {"name":"@Button@2498","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"@Button@2501","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64379ms]   ISSUE {"name":"@Button@2502","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64379ms]   ISSUE {"name":"@Button@2503","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64379ms]   ISSUE {"name":"@Button@2504","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64379ms]   ISSUE {"name":"@Button@2505","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64379ms]   ISSUE {"name":"@Button@2506","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64379ms]   ISSUE {"name":"@Button@2506","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64380ms] SETTINGS_NAV_CLICK graphics الرسوميات
+[QA 64853ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
+[QA 64855ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=13
+[QA 64855ms]   ISSUE {"name":"@Button@2498","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"@Button@2501","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64855ms]   ISSUE {"name":"@Button@2502","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64855ms]   ISSUE {"name":"@Button@2503","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64855ms]   ISSUE {"name":"@Button@2504","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64855ms]   ISSUE {"name":"@Button@2505","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64855ms]   ISSUE {"name":"@Button@2506","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 64855ms]   ISSUE {"name":"@Button@2506","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 64856ms]   SETTINGS_CLICK[graphics] text= name=@Button@2498
+[QA 64918ms]   SETTINGS_CLICK[graphics] text=منخفضة name=@Button@2515
+[QA 65040ms]   SETTINGS_CLICK[graphics] text=متوسطة name=@Button@2516
+[QA 65163ms]   SETTINGS_CLICK[graphics] text=عالية name=@Button@2517
+[QA 65299ms]   SETTINGS_CLICK[graphics] text=اقتصادية name=@Button@2518
+[QA 65431ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 65561ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 65688ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 65900ms] CAPTURE ar_412_02_settings_graphics_after 412x915 err=0
+[QA 66189ms] CAPTURE ar_412_02_settings_graphics_scrolled 412x915 err=0
+[QA 66291ms] SETTINGS_NAV_CLICK audio الصوت
+[QA 66825ms] CAPTURE ar_412_02_settings_audio 412x915 err=0
+[QA 66828ms] AUDIT ar_412_settings_audio controls=411 buttons=12 issues=13
+[QA 66828ms]   ISSUE {"name":"@Button@2498","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66828ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66828ms]   ISSUE {"name":"@Button@2501","outline":4,"rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 66828ms]   ISSUE {"name":"@Button@2501","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66828ms]   ISSUE {"name":"@Button@2502","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66828ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 66828ms]   ISSUE {"name":"@Button@2503","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66829ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 66829ms]   ISSUE {"name":"@Button@2504","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66829ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 66829ms]   ISSUE {"name":"@Button@2505","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66829ms]   ISSUE {"name":"@Button@2506","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 66829ms]   ISSUE {"name":"@Button@2506","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 66829ms]   SETTINGS_CLICK[audio] text= name=@Button@2498
+[QA 66907ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 67024ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 67153ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 67284ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 67497ms] CAPTURE ar_412_02_settings_audio_after 412x915 err=0
+[QA 67786ms] CAPTURE ar_412_02_settings_audio_scrolled 412x915 err=0
+[QA 67905ms] SETTINGS_NAV_CLICK voice المحادثة الصوتية
+[QA 68441ms] CAPTURE ar_412_02_settings_voice 412x915 err=0
+[QA 68444ms] AUDIT ar_412_settings_voice controls=411 buttons=11 issues=13
+[QA 68444ms]   ISSUE {"name":"@Button@2498","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"@Button@2501","outline":4,"rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 68444ms]   ISSUE {"name":"@Button@2501","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 68444ms]   ISSUE {"name":"@Button@2502","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"@Button@2503","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 68444ms]   ISSUE {"name":"@Button@2504","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 68444ms]   ISSUE {"name":"@Button@2505","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   ISSUE {"name":"@Button@2506","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 68444ms]   ISSUE {"name":"@Button@2506","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 68444ms]   SETTINGS_CLICK[voice] text= name=@Button@2498
+[QA 68520ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 68649ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 68777ms]   SETTINGS_CLICK[voice] text=اختبار المايك name=@Button@2638
+[QA 69002ms] CAPTURE ar_412_02_settings_voice_after 412x915 err=0
+[QA 69276ms] CAPTURE ar_412_02_settings_voice_scrolled 412x915 err=0
+[QA 69379ms] SETTINGS_NAV_CLICK controls التحكم
+[QA 69917ms] CAPTURE ar_412_02_settings_controls 412x915 err=0
+[QA 69920ms] AUDIT ar_412_settings_controls controls=411 buttons=10 issues=13
+[QA 69920ms]   ISSUE {"name":"@Button@2498","rect":[521.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"SettingsBack","rect":[585.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"@Button@2501","outline":4,"rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 69921ms]   ISSUE {"name":"@Button@2501","rect":[36.0,173.0,614.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 69921ms]   ISSUE {"name":"@Button@2502","rect":[36.0,243.0,614.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 69921ms]   ISSUE {"name":"@Button@2503","rect":[36.0,313.0,614.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"@Button@2504","rect":[36.0,383.0,614.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 69921ms]   ISSUE {"name":"@Button@2505","rect":[36.0,453.0,614.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   ISSUE {"name":"@Button@2506","outline":4,"rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 69921ms]   ISSUE {"name":"@Button@2506","rect":[36.0,523.0,614.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 69921ms]   SETTINGS_CLICK[controls] text= name=@Button@2498
+[QA 69980ms]   SETTINGS_CLICK[controls] text=تخصيص الأزرار name=@Button@2686
+[QA 70105ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 70328ms] CAPTURE ar_412_02_settings_controls_after 412x915 err=0
+[QA 70637ms] CAPTURE ar_412_02_settings_controls_scrolled 412x915 err=0
+[QA 70742ms] SETTINGS_NAV_CLICK gameplay اللعب
+[QA 71282ms] CAPTURE ar_412_02_settings_gameplay 412x915 err=0
+[QA 71285ms] AUDIT ar_412_settings_gameplay controls=411 buttons=15 issues=13
+[QA 71285ms]   ISSUE {"name":"@Button@2498","rect":[384.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"SettingsBack","rect":[448.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"@Button@2501","outline":4,"rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 71285ms]   ISSUE {"name":"@Button@2501","rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 71285ms]   ISSUE {"name":"@Button@2502","rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 71285ms]   ISSUE {"name":"@Button@2503","rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 71285ms]   ISSUE {"name":"@Button@2504","rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"@Button@2505","rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   ISSUE {"name":"@Button@2506","outline":4,"rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 71285ms]   ISSUE {"name":"@Button@2506","rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 71285ms]   SETTINGS_CLICK[gameplay] text= name=@Button@2498
+[QA 71358ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 71494ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 71628ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 71762ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 71898ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 72030ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 72164ms]   SETTINGS_CLICK[gameplay] text=ساحة المحيط name=MenuMapButton
+[QA 72385ms] CAPTURE ar_412_02_settings_gameplay_after 412x915 err=0
+[QA 72689ms] CAPTURE ar_412_02_settings_gameplay_scrolled 412x915 err=0
+[QA 72807ms] SETTINGS_NAV_CLICK accessibility إمكانية الوصول
+[QA 73349ms] CAPTURE ar_412_02_settings_accessibility 412x915 err=0
+[QA 73352ms] AUDIT ar_412_settings_accessibility controls=411 buttons=14 issues=13
+[QA 73352ms]   ISSUE {"name":"@Button@2498","rect":[384.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"SettingsBack","rect":[448.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"@Button@2501","outline":4,"rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 73352ms]   ISSUE {"name":"@Button@2501","rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 73352ms]   ISSUE {"name":"@Button@2502","rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 73352ms]   ISSUE {"name":"@Button@2503","rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 73352ms]   ISSUE {"name":"@Button@2504","rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 73352ms]   ISSUE {"name":"@Button@2505","rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73352ms]   ISSUE {"name":"@Button@2506","rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 73353ms]   SETTINGS_CLICK[accessibility] text= name=@Button@2498
+[QA 73425ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 73561ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 73693ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 73830ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 74052ms] CAPTURE ar_412_02_settings_accessibility_after 412x915 err=0
+[QA 74335ms] CAPTURE ar_412_02_settings_accessibility_scrolled 412x915 err=0
+[QA 74900ms] CAPTURE ar_412_02_settings_reset_confirm 412x915 err=0
+[QA 74903ms] AUDIT ar_412_settings_reset_confirm controls=430 buttons=16 issues=14
+[QA 74903ms]   ISSUE {"name":"@Button@2498","rect":[384.0,100.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"SettingsBack","rect":[448.0,96.0,64.0,64.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Button@2501","outline":4,"rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 74903ms]   ISSUE {"name":"@Button@2501","rect":[173.0,173.0,340.0,64.0],"text":"الرسوميات","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Button@2502","outline":4,"rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 74903ms]   ISSUE {"name":"@Button@2502","rect":[173.0,243.0,340.0,64.0],"text":"الصوت","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Button@2503","outline":4,"rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 74903ms]   ISSUE {"name":"@Button@2503","rect":[173.0,313.0,340.0,64.0],"text":"المحادثة الصوتية","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Button@2504","outline":4,"rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 74903ms]   ISSUE {"name":"@Button@2504","rect":[173.0,383.0,340.0,64.0],"text":"التحكم","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Button@2505","outline":4,"rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 74903ms]   ISSUE {"name":"@Button@2505","rect":[173.0,453.0,340.0,64.0],"text":"اللعب","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Button@2506","rect":[173.0,523.0,340.0,64.0],"text":"إمكانية الوصول","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 74903ms]   ISSUE {"name":"@Label@3008","rect":[32.0,372.0,348.0,135.0],"text":"ده هيرجّع إعدادات الرسوم والصوت والدردشة والتحكم واللعب لقيمها الأصلية.\nاسمك ولونك وإحصائياتك واللغة مش هتتغير.","text_w":884.0,"type":"LABEL_TEXT_SPILL"}
+[QA 74904ms] SETTINGS_DONE ar_412
+[QA 76713ms] CAPTURE ar_412_03_custom_profile 412x915 err=0
+[QA 76715ms] AUDIT ar_412_custom_profile controls=200 buttons=8 issues=1
+[QA 76715ms]   ISSUE {"name":"CustomizeTab2","rect":[196.0,558.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 77217ms] CAPTURE ar_412_03_custom_colors 412x915 err=0
+[QA 77219ms] AUDIT ar_412_custom_colors controls=200 buttons=31 issues=4
+[QA 77219ms]   ISSUE {"name":"CustomizeTab2","rect":[63.0,558.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 77219ms]   ISSUE {"name":"@Button@3064","rect":[-127.0,1632.0,467.0,90.0],"text":"فتح منتقي الألوان (1000 عملة)","text_w":435.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 77219ms]   ISSUE {"name":"@Button@3025","rect":[-137.0,702.0,505.0,59.0],"text":"حفظ","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 77219ms]   ISSUE {"name":"@Button@3026","rect":[-137.0,773.0,505.0,56.0],"text":"استعادة الافتراضي","type":"OFFSCREEN_BUTTON","viewport":[412.0,915.0]}
+[QA 77713ms] CAPTURE ar_412_03_custom_accessories 412x915 err=0
+[QA 77715ms] AUDIT ar_412_custom_accessories controls=200 buttons=17 issues=1
+[QA 77715ms]   ISSUE {"name":"CustomizeTab2","rect":[196.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 78242ms] CAPTURE ar_412_03_custom_progress 412x915 err=0
+[QA 78244ms] AUDIT ar_412_custom_progress controls=200 buttons=8 issues=1
+[QA 78244ms]   ISSUE {"name":"CustomizeTab2","rect":[196.0,558.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 78779ms] CAPTURE ar_412_03_custom_abilities 412x915 err=0
+[QA 78781ms] AUDIT ar_412_custom_abilities controls=200 buttons=13 issues=1
+[QA 78781ms]   ISSUE {"name":"CustomizeTab2","rect":[190.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 79118ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#602436274949>
+[QA 79118ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
+[QA 79236ms] CAPTURE ar_412_03_abilities_initial 412x915 err=0
+[QA 79237ms] AUDIT ar_412_abilities_initial controls=200 buttons=13 issues=1
+[QA 79237ms]   ISSUE {"name":"CustomizeTab2","rect":[190.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 79238ms] ABILITY_CARDS initial count=5
+[QA 79238ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة"]
+[QA 79238ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [grab]"]
+[QA 79238ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة"]
+[QA 79238ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة"]
+[QA 79238ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة"]
+[QA 79238ms] ABILITY_LABELS equip=تجهيز unequip=إزالة unlock=إلغاء القفل
+[QA 79591ms] CAPTURE ar_412_03_abilities_unlocked 412x915 err=0
+[QA 79592ms] AUDIT ar_412_abilities_unlocked controls=200 buttons=13 issues=1
+[QA 79592ms]   ISSUE {"name":"CustomizeTab2","rect":[190.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 79592ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"]
+[QA 79592ms] ABILITY_CARDS unlocked count=5
+[QA 79592ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة"]
+[QA 79592ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [grab]"]
+[QA 79592ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة"]
+[QA 79592ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة"]
+[QA 79592ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة"]
+[QA 79593ms] ABILITY_CLICK unequip step=0
+[QA 79824ms] ABILITY_CLICK unequip step=1
+[QA 80127ms] ABILITY_CLICK unequip step=2
+[QA 80435ms] ABILITY_CLICK unequip step=3
+[QA 80738ms] ABILITY_CLICK unequip step=4
+[QA 81044ms] ABILITY_CLICK unequip step=5
+[QA 81467ms] CAPTURE ar_412_03_abilities_unequipped 412x915 err=0
+[QA 81467ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch"] slots={ "jump": "jump", "punch": "punch" }
+[QA 81467ms] ABILITY_CARDS unequipped count=5
+[QA 81467ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة"]
+[QA 81467ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [grab]"]
+[QA 81467ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة"]
+[QA 81468ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة"]
+[QA 81468ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة"]
+[QA 81468ms] ABILITY_CLICK equip step=0 disabled=false equipped=["jump", "punch"]
+[QA 81710ms] ABILITY_CLICK equip step=1 disabled=false equipped=["jump", "punch", "ground_hit"]
+[QA 82034ms] ABILITY_CLICK equip step=2 disabled=true equipped=["jump", "punch", "ground_hit", "fly"]
+[QA 82034ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "ground_hit", "fly"]
+[QA 82474ms] CAPTURE ar_412_03_abilities_equipped 412x915 err=0
+[QA 82476ms] AUDIT ar_412_abilities_equipped controls=200 buttons=13 issues=1
+[QA 82476ms]   ISSUE {"name":"CustomizeTab2","rect":[169.0,378.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 82476ms] ABILITIES_EQUIPPED equipped=["jump", "punch", "ground_hit", "fly"] slots={ "jump": "jump", "punch": "punch", "ground_hit": "grab", "fly": "dash" }
+[QA 82476ms] ABILITY_CARDS equipped count=5
+[QA 82476ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [grab]"]
+[QA 82476ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [dash]"]
+[QA 82476ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
+[QA 82476ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
+[QA 82476ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
+[QA 82476ms] ABILITY_CLICK unequip_final text=إزالة
+[QA 82834ms] CAPTURE ar_412_03_abilities_unequipped_one 412x915 err=0
+[QA 82834ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["jump", "punch", "fly"]
+[QA 82934ms] CAPTURE ar_412_03_abilities_final 412x915 err=0
+[QA 82934ms] ABILITIES_FINAL equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
+[QA 82934ms] ABILITY_CARDS final count=5
+[QA 82934ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [grab]"]
+[QA 82934ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [dash]"]
+[QA 82934ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة"]
+[QA 82934ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة"]
+[QA 82934ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة"]
+[QA 83225ms] CAPTURE ar_412_03_abilities_scrolled 412x915 err=0
+[QA 83227ms] AUDIT ar_412_abilities_scrolled controls=200 buttons=13 issues=1
+[QA 83227ms]   ISSUE {"name":"CustomizeTab2","rect":[169.0,4.0,88.0,65.0],"text":"الإكسسوارات","text_w":82.0,"type":"BUTTON_TEXT_OVERFLOW"}
+[QA 83227ms] CUSTOMIZATION_DONE ar_412
+[QA 83370ms] === PASS 800x600 EN ===
+[QA 84517ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
+[QA 84520ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=7
+[QA 84520ms]   ISSUE {"name":"@Button@3233","outline":2,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84520ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84520ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84520ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84520ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84520ms]   ISSUE {"name":"@Button@3238","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84520ms]   ISSUE {"name":"@Button@3250","outline":2,"rect":[36.0,677.0,704.0,65.0],"text":"POTATO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 84521ms] SETTINGS_NAV_CLICK graphics GRAPHICS
+[QA 85021ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
+[QA 85024ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=7
+[QA 85024ms]   ISSUE {"name":"@Button@3233","outline":2,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   ISSUE {"name":"@Button@3238","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   ISSUE {"name":"@Button@3250","outline":2,"rect":[36.0,725.0,704.0,65.0],"text":"POTATO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 85024ms]   SETTINGS_CLICK[graphics] text= name=@Button@3230
+[QA 85080ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@3247
+[QA 85204ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@3248
+[QA 85326ms]   SETTINGS_CLICK[graphics] text=High name=@Button@3249
+[QA 85448ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@3250
+[QA 85571ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 85699ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 85826ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 86077ms] CAPTURE en_800_02_settings_graphics_after 800x600 err=0
+[QA 86371ms] CAPTURE en_800_02_settings_graphics_scrolled 800x600 err=0
+[QA 86459ms] SETTINGS_NAV_CLICK audio AUDIO
+[QA 87036ms] CAPTURE en_800_02_settings_audio 800x600 err=0
+[QA 87040ms] AUDIT en_800_settings_audio controls=411 buttons=12 issues=6
+[QA 87040ms]   ISSUE {"name":"@Button@3233","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 87040ms]   ISSUE {"name":"@Button@3234","outline":2,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 87040ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 87040ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 87040ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 87040ms]   ISSUE {"name":"@Button@3238","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 87040ms]   SETTINGS_CLICK[audio] text= name=@Button@3230
+[QA 87097ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 87225ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 87354ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 87482ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 87730ms] CAPTURE en_800_02_settings_audio_after 800x600 err=0
+[QA 88026ms] CAPTURE en_800_02_settings_audio_scrolled 800x600 err=0
+[QA 88112ms] SETTINGS_NAV_CLICK voice VOICE
+[QA 88684ms] CAPTURE en_800_02_settings_voice 800x600 err=0
+[QA 88687ms] AUDIT en_800_settings_voice controls=411 buttons=11 issues=6
+[QA 88687ms]   ISSUE {"name":"@Button@3233","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 88688ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 88688ms]   ISSUE {"name":"@Button@3235","outline":2,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 88688ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 88688ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 88688ms]   ISSUE {"name":"@Button@3238","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 88688ms]   SETTINGS_CLICK[voice] text= name=@Button@3230
+[QA 88744ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 88874ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 89006ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@3370
+[QA 89263ms] CAPTURE en_800_02_settings_voice_after 800x600 err=0
+[QA 89557ms] CAPTURE en_800_02_settings_voice_scrolled 800x600 err=0
+[QA 89624ms] SETTINGS_NAV_CLICK controls CONTROLS
+[QA 90209ms] CAPTURE en_800_02_settings_controls 800x600 err=0
+[QA 90212ms] AUDIT en_800_settings_controls controls=411 buttons=10 issues=6
+[QA 90212ms]   ISSUE {"name":"@Button@3233","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 90212ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 90212ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 90212ms]   ISSUE {"name":"@Button@3236","outline":2,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 90212ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 90212ms]   ISSUE {"name":"@Button@3238","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 90213ms]   SETTINGS_CLICK[controls] text= name=@Button@3230
+[QA 90269ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@3418
+[QA 90410ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 90687ms] CAPTURE en_800_02_settings_controls_after 800x600 err=0
+[QA 90991ms] CAPTURE en_800_02_settings_controls_scrolled 800x600 err=0
+[QA 91077ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
+[QA 91684ms] CAPTURE en_800_02_settings_gameplay 800x600 err=0
+[QA 91688ms] AUDIT en_800_settings_gameplay controls=411 buttons=15 issues=6
+[QA 91688ms]   ISSUE {"name":"@Button@3233","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 91688ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 91688ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 91688ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 91688ms]   ISSUE {"name":"@Button@3237","outline":2,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 91688ms]   ISSUE {"name":"@Button@3238","outline":4,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 91688ms]   SETTINGS_CLICK[gameplay] text= name=@Button@3230
+[QA 91726ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 91864ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 92001ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 92144ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 92277ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 92413ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 92549ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
+[QA 92846ms] CAPTURE en_800_02_settings_gameplay_after 800x600 err=0
+[QA 93150ms] CAPTURE en_800_02_settings_gameplay_scrolled 800x600 err=0
+[QA 93234ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
+[QA 93816ms] CAPTURE en_800_02_settings_accessibility 800x600 err=0
+[QA 93820ms] AUDIT en_800_settings_accessibility controls=411 buttons=14 issues=6
+[QA 93820ms]   ISSUE {"name":"@Button@3233","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 93820ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 93820ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 93820ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 93820ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 93820ms]   ISSUE {"name":"@Button@3238","outline":2,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 93820ms]   SETTINGS_CLICK[accessibility] text= name=@Button@3230
+[QA 93889ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 94028ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 94167ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 94302ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 94579ms] CAPTURE en_800_02_settings_accessibility_after 800x600 err=0
+[QA 94906ms] CAPTURE en_800_02_settings_accessibility_scrolled 800x600 err=0
+[QA 95464ms] CAPTURE en_800_02_settings_reset_confirm 800x600 err=0
+[QA 95467ms] AUDIT en_800_settings_reset_confirm controls=430 buttons=16 issues=7
+[QA 95467ms]   ISSUE {"name":"@Button@3233","outline":4,"rect":[36.0,181.0,361.0,64.0],"text":"GRAPHICS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 95467ms]   ISSUE {"name":"@Button@3234","outline":4,"rect":[403.0,181.0,361.0,64.0],"text":"AUDIO","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 95467ms]   ISSUE {"name":"@Button@3235","outline":4,"rect":[36.0,251.0,361.0,64.0],"text":"VOICE","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 95467ms]   ISSUE {"name":"@Button@3236","outline":4,"rect":[403.0,251.0,361.0,64.0],"text":"CONTROLS","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 95468ms]   ISSUE {"name":"@Button@3237","outline":4,"rect":[36.0,321.0,361.0,64.0],"text":"GAMEPLAY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 95468ms]   ISSUE {"name":"@Button@3238","outline":2,"rect":[403.0,321.0,361.0,64.0],"text":"ACCESSIBILITY","type":"DOUBLE_TEXT_OUTLINE"}
+[QA 95468ms]   ISSUE {"name":"@Label@3740","rect":[32.0,215.0,736.0,135.0],"text":"This restores graphics, audio, voice, controls and gameplay settings to their original values.\nYour name, colour, stats and language are NOT changed.","text_w":1441.0,"type":"LABEL_TEXT_SPILL"}
+[QA 95468ms] SETTINGS_DONE en_800
+[QA 97346ms] CAPTURE en_800_03_custom_profile 800x600 err=0
+[QA 97348ms] AUDIT en_800_custom_profile controls=200 buttons=8 issues=0
+[QA 97903ms] CAPTURE en_800_03_custom_colors 800x600 err=0
+[QA 97905ms] AUDIT en_800_custom_colors controls=200 buttons=31 issues=0
+[QA 98420ms] CAPTURE en_800_03_custom_accessories 800x600 err=0
+[QA 98422ms] AUDIT en_800_custom_accessories controls=200 buttons=17 issues=0
+[QA 98971ms] CAPTURE en_800_03_custom_progress 800x600 err=0
+[QA 98972ms] AUDIT en_800_custom_progress controls=200 buttons=8 issues=0
+[QA 99492ms] CAPTURE en_800_03_custom_abilities 800x600 err=0
+[QA 99494ms] AUDIT en_800_custom_abilities controls=200 buttons=13 issues=2
+[QA 99494ms]   ISSUE {"name":"BackButton","rect":[757.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 99494ms]   ISSUE {"name":"@Button@3758","rect":[573.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 99805ms] ABILITIES_PAGE CustomizePage4:<VBoxContainer#683772218882>
+[QA 99805ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
+[QA 99978ms] CAPTURE en_800_03_abilities_initial 800x600 err=0
+[QA 99980ms] AUDIT en_800_abilities_initial controls=200 buttons=13 issues=2
+[QA 99980ms]   ISSUE {"name":"BackButton","rect":[757.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 99980ms]   ISSUE {"name":"@Button@3758","rect":[573.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 99980ms] ABILITY_CARDS initial count=5
+[QA 99980ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
+[QA 99980ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [grab]"]
+[QA 99980ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
+[QA 99980ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
+[QA 99980ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
+[QA 99980ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
+[QA 100365ms] CAPTURE en_800_03_abilities_unlocked 800x600 err=0
+[QA 100367ms] AUDIT en_800_abilities_unlocked controls=200 buttons=13 issues=2
+[QA 100367ms]   ISSUE {"name":"BackButton","rect":[757.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 100367ms]   ISSUE {"name":"@Button@3758","rect":[573.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 100367ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "fly"]
+[QA 100367ms] ABILITY_CARDS unlocked count=5
+[QA 100367ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
+[QA 100367ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [grab]"]
+[QA 100367ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
+[QA 100367ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
+[QA 100367ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
+[QA 100367ms] ABILITY_CLICK unequip step=0
+[QA 100576ms] ABILITY_CLICK unequip step=1
+[QA 100883ms] ABILITY_CLICK unequip step=2
+[QA 101223ms] ABILITY_CLICK unequip step=3
+[QA 101528ms] ABILITY_CLICK unequip step=4
+[QA 101833ms] ABILITY_CLICK unequip step=5
+[QA 102313ms] CAPTURE en_800_03_abilities_unequipped 800x600 err=0
+[QA 102313ms] ABILITIES_AFTER_UNEQUIP equipped=["jump", "punch"] slots={ "jump": "jump", "punch": "punch" }
+[QA 102313ms] ABILITY_CARDS unequipped count=5
+[QA 102313ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned"]
+[QA 102313ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [grab]"]
+[QA 102313ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned"]
+[QA 102313ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned"]
+[QA 102313ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned"]
+[QA 102313ms] ABILITY_CLICK equip step=0 disabled=false equipped=["jump", "punch"]
+[QA 102528ms] ABILITY_CLICK equip step=1 disabled=false equipped=["jump", "punch", "ground_hit"]
+[QA 102852ms] ABILITY_CLICK equip step=2 disabled=true equipped=["jump", "punch", "ground_hit", "fly"]
+[QA 102852ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["jump", "punch", "ground_hit", "fly"]
+[QA 103353ms] CAPTURE en_800_03_abilities_equipped 800x600 err=0
+[QA 103355ms] AUDIT en_800_abilities_equipped controls=200 buttons=13 issues=2
+[QA 103355ms]   ISSUE {"name":"BackButton","rect":[846.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 103355ms]   ISSUE {"name":"@Button@3758","rect":[662.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 103355ms] ABILITIES_EQUIPPED equipped=["jump", "punch", "ground_hit", "fly"] slots={ "jump": "jump", "punch": "punch", "ground_hit": "grab", "fly": "dash" }
+[QA 103355ms] ABILITY_CARDS equipped count=5
+[QA 103355ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
+[QA 103355ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
+[QA 103355ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 103355ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 103355ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 103355ms] ABILITY_CLICK unequip_final text=Unequip
+[QA 103744ms] CAPTURE en_800_03_abilities_unequipped_one 800x600 err=0
+[QA 103744ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["jump", "punch", "fly"]
+[QA 103888ms] CAPTURE en_800_03_abilities_final 800x600 err=0
+[QA 103888ms] ABILITIES_FINAL equipped=["jump", "punch", "fly"] slots={ "jump": "jump", "punch": "punch", "fly": "grab" }
+[QA 103888ms] ABILITY_CARDS final count=5
+[QA 103888ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [grab]"]
+[QA 103888ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [dash]"]
+[QA 103889ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned"]
+[QA 103889ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned"]
+[QA 103889ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned"]
+[QA 104185ms] CAPTURE en_800_03_abilities_scrolled 800x600 err=0
+[QA 104187ms] AUDIT en_800_abilities_scrolled controls=200 buttons=13 issues=2
+[QA 104187ms]   ISSUE {"name":"BackButton","rect":[846.0,107.0,56.0,56.0],"text":"","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 104187ms]   ISSUE {"name":"@Button@3758","rect":[662.0,455.0,240.0,59.0],"text":"RESET DEFAULT","type":"OFFSCREEN_BUTTON","viewport":[800.0,600.0]}
+[QA 104187ms] CUSTOMIZATION_DONE en_800
