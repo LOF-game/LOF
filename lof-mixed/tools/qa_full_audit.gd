@@ -278,6 +278,17 @@ func _walk_buttons(node: Node, out: Array) -> void:
 		_walk_buttons(child, out)
 
 
+func _scroll_containers(root: Node, to_end: bool) -> void:
+	if root == null:
+		return
+	if root is ScrollContainer and (root as Control).is_visible_in_tree():
+		var sc := root as ScrollContainer
+		var bar := sc.get_v_scroll_bar()
+		sc.scroll_vertical = int(bar.max_value) if to_end else 0
+	for ch in root.get_children():
+		_scroll_containers(ch, to_end)
+
+
 func _find_node_by_name(root: Node, target: String) -> Node:
 	if root == null:
 		return null
@@ -356,6 +367,12 @@ func audit_settings(prefix: String) -> void:
 				(s.get("_map_picker") as Control).queue_free()
 				s.set("_map_picker", null)
 		await _capture("%s_02_settings_%s_after" % [prefix, key])
+		# Scroll to the bottom to prove off-screen content is still reachable.
+		_scroll_containers(s, true)
+		await _wait(0.25)
+		await _capture("%s_02_settings_%s_scrolled" % [prefix, key])
+		_scroll_containers(s, false)
+		await _wait(0.15)
 	# Reset confirmation dialog.
 	if s.has_method("_ask_reset"):
 		s.call("_ask_reset")
@@ -475,6 +492,11 @@ func audit_customization(prefix: String) -> void:
 	await _capture("%s_03_abilities_final" % prefix)
 	_log("ABILITIES_FINAL equipped=%s slots=%s" % [str(SaveManager.equipped_actions), str(SaveManager.action_slot_map())])
 	_dump_ability_cards(page, "final")
+	_scroll_containers(c, true)
+	await _wait(0.25)
+	await _capture("%s_03_abilities_scrolled" % prefix)
+	_audit("%s_abilities_scrolled" % prefix, c)
+	_scroll_containers(c, false)
 	_log("CUSTOMIZATION_DONE %s" % prefix)
 
 
@@ -569,6 +591,13 @@ func audit_misc_screens(prefix: String) -> void:
 			await _wait(0.4)
 		await _capture("%s_04_%s" % [prefix, nm])
 		_audit("%s_%s" % [prefix, nm], node)
+		if nm == "results":
+			var tab := _find_node_by_name(node, "ResultsTab1")
+			if tab is Button:
+				(tab as Button).pressed.emit()
+				await _wait(0.4)
+				await _capture("%s_04_results_leaderboard" % prefix)
+				_audit("%s_results_leaderboard" % prefix, node)
 		if nm == "results" and node.has_method("_open_rewards"):
 			node.call("_open_rewards")
 			await _wait(0.4)
@@ -624,11 +653,13 @@ func audit_gameplay_abilities(prefix: String) -> void:
 		tc = hud.get("touch_controls")
 	if tc != null:
 		tc.call("set_enabled", true)
-		var slots: Dictionary = SaveManager.action_slot_map()
-		_log("TOUCH_SLOTS %s" % str(slots))
-		for slot in AbilitiesLib.SLOT_NAMES:
-			var action_id := str(slots.get(slot, ""))
-			if action_id == "":
+		# action_slot_map() returns action_id -> physical slot name.
+		var slot_map: Dictionary = SaveManager.action_slot_map()
+		_log("TOUCH_SLOTS action->slot %s" % str(slot_map))
+		for action_key in slot_map.keys():
+			var action_id := str(action_key)
+			var slot := str(slot_map[action_key])
+			if not AbilitiesLib.SLOT_NAMES.has(slot):
 				continue
 			var center: Vector2 = tc.call("_control_center", slot)
 			_log("TOUCH_TRIGGER slot=%s action=%s center=%s" % [slot, action_id, str(center)])

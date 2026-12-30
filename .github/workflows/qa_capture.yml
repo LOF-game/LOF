@@ -46,7 +46,7 @@ jobs:
           cd lof-mixed
           mkdir -p "$GITHUB_WORKSPACE/qa_output"
           set +e
-          QA_OUT="$GITHUB_WORKSPACE/qa_output" timeout 420 stdbuf -oL -eL xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . --quit-after 60000 res://tools/qa_full_audit.tscn >> "$GITHUB_WORKSPACE/qa_output/godot_log.txt" 2>&1
+          QA_OUT="$GITHUB_WORKSPACE/qa_output" timeout 420 stdbuf -oL -eL xvfb-run -a -s "-screen 0 1400x900x24" /tmp/godot/Godot_v4.7-stable_linux.x86_64 --path . --quit-after 60000 res://tools/qa_full_audit.tscn > "$GITHUB_WORKSPACE/qa_output/godot_log.txt" 2>&1
           echo "CAPTURE_EXIT=$?" >> "$GITHUB_WORKSPACE/qa_output/godot_log.txt"
       - name: Commit QA output
         if: always()
