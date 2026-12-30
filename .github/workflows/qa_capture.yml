@@ -1,6 +1,11 @@
 name: QA Capture
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/qa_capture.yml'
+      - 'lof-mixed/tools/qa_full_audit.gd'
+      - 'lof-mixed/tools/qa_full_audit.tscn'
 permissions:
   contents: write
 jobs:
