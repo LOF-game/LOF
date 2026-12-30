@@ -11,6 +11,7 @@ const MapBuilder := preload("res://scripts/map_builder.gd")
 const PropsLib := preload("res://scripts/props.gd")
 const Scenery := preload("res://scripts/scenery.gd")
 const AccessoriesLib := preload("res://scripts/accessories.gd")
+const AbilitiesLib := preload("res://scripts/abilities.gd")
 const BossIdentity := preload("res://scripts/character/boss_identity.gd")
 
 const SHIELD_SHADER := preload("res://assets/shaders/shield_bubble.gdshader")
@@ -172,6 +173,28 @@ var _arm_total_cd := 1.0
 var _dash_timer := 0.0
 var _dash_cd := 0.0
 var _dash_dir := Vector3.ZERO
+# --- Equippable abilities ---------------------------------------------------
+# Cooldown remaining per ability id; input is queued from TouchControls and
+# processed inside _simulate so physics state and cooldown agree on one frame.
+var _ability_cd: Dictionary = {}
+var _ability_presses: Array[String] = []
+var _ability_held: Dictionary = {}
+var _ground_hit_active := false
+var _ground_hit_slam := false
+var _ground_hit_timer := 0.0
+var _fly_active := false
+var _fly_fuel := 1.0
+var _fly_used := 0.0
+var _fly_visual_active := false
+var _barrier_time := 0.0
+var _barrier_visual_active := false
+var _surge_time := 0.0
+var _surge_visual_active := false
+var _surge_pulse_t := 0.0
+var _fly_prop: Node3D = null
+var _fly_particles: CPUParticles3D = null
+var _ability_barrier_node: MeshInstance3D = null
+var _ability_surge_node: MeshInstance3D = null
 var _aim_lock := 0.0
 var _coyote := 0.0
 var _jump_buffer := 0.0
@@ -484,7 +507,11 @@ func _physics_process(delta: float) -> void:
 				touch_controls.consume_charge()
 				touch_controls.consume_dash()
 				touch_controls.consume_mode()
+				if touch_controls.has_method("drain_all_inputs"):
+					touch_controls.drain_all_inputs()
 				camera_delta += touch_controls.consume_camera_delta()
+			_ability_presses.clear()
+			_ability_held.clear()
 		elif is_bot:
 			var ai_interval := _bot_ai_step_interval()
 			if ai_interval <= 0.0:
@@ -510,11 +537,18 @@ func _process(delta: float) -> void:
 	_tick_powerup(delta)
 	_tick_marker(delta)
 	_tick_nameplate_cull(delta)
+	_animate_ability_visuals(delta)
 	if not is_local:
 		return
 	_update_camera(delta)
 	if touch_controls != null and is_instance_valid(touch_controls):
 		touch_controls.set_status(_dash_cd / maxf(dash_cooldown, 0.01), _push_timer / maxf(_arm_total_cd, 0.01), arm_mode, grabbing_id == 0 and grabbed_by == 0)
+		if touch_controls.has_method("set_ability_status"):
+			var cooldowns := {}
+			for ability_id in AbilitiesLib.ids():
+				var total := maxf(AbilitiesLib.cooldown_of(ability_id), 0.01)
+				cooldowns[ability_id] = clampf(float(_ability_cd.get(ability_id, 0.0)) / total, 0.0, 1.0)
+			touch_controls.set_ability_status(cooldowns, _fly_fuel)
 
 
 # ---------------------------------------------------------------------------
@@ -559,6 +593,11 @@ func _gather_input() -> void:
 			dash_requested = true
 		if touch_controls.consume_mode():
 			toggle_arm_mode()
+		if touch_controls.has_method("consume_action_press"):
+			for ability_id in AbilitiesLib.ids():
+				if touch_controls.consume_action_press(ability_id):
+					_ability_presses.append(ability_id)
+				_ability_held[ability_id] = touch_controls.is_action_down(ability_id)
 		camera_delta += touch_controls.consume_camera_delta()
 	if input.length() > 1.0:
 		input = input.normalized()
@@ -734,12 +773,18 @@ func _simulate(delta: float) -> void:
 	_aim_lock = maxf(0.0, _aim_lock - delta)
 	_auto_jump_cd = maxf(0.0, _auto_jump_cd - delta)
 	_stun = maxf(0.0, _stun - delta)
+	_tick_ability_timers(delta)
 	if grabbed_by != 0 and grab_phase == 1:
+		_ability_presses.clear()
+		_cancel_movement_ability_states()
 		_simulate_carried(delta)
 		return
 	if hug_timer > 0.0:
+		_ability_presses.clear()
+		_cancel_movement_ability_states()
 		_simulate_hug(delta)
 		return
+	_consume_ability_presses(on_floor)
 	if on_floor:
 		_coyote = coyote_time
 	else:
@@ -770,6 +815,8 @@ func _simulate(delta: float) -> void:
 	var speed_scale := 1.15 if arena_event == 2 else 1.0
 	if _pu_type == 0 and _pu_time > 0.0:
 		speed_scale *= 1.20
+	if _surge_time > 0.0:
+		speed_scale *= GameConstants.SURGE_SPEED_MULT
 	var acceleration_scale := SLIPPERY_EVENT_GRIP if arena_event == 3 else 1.0
 	var deceleration_scale := SLIPPERY_EVENT_SLIDE if arena_event == 3 else 1.0
 	# Floor zones: values are accumulated into member vars by _query_zones (no dict allocation).
@@ -786,6 +833,9 @@ func _simulate(delta: float) -> void:
 	if not on_floor:
 		rate *= air_control
 	_move_vel = _move_vel.move_toward(target, rate * delta)
+	if _ground_hit_active:
+		# Ground hit owns the body: small drift while hopping, almost none during the dive.
+		_move_vel *= 0.15 if _ground_hit_slam else 0.6
 
 	# Dash: short, powerful directional burst that overrides normal run speed.
 	if dash_requested:
@@ -814,7 +864,27 @@ func _simulate(delta: float) -> void:
 	var jump_scale := 1.10 if arena_event == 1 else 1.0
 	if _pu_type == 1 and _pu_time > 0.0:
 		jump_scale *= 1.28
-	if in_water > 0:
+	if _surge_time > 0.0:
+		jump_scale *= GameConstants.SURGE_JUMP_MULT
+	if _ground_hit_active:
+		if _ground_hit_slam:
+			velocity.y = -GameConstants.GROUND_HIT_SLAM_SPEED
+			_ground_hit_timer = maxf(0.0, _ground_hit_timer - delta)
+			if _ground_hit_timer <= 0.0:
+				_cancel_movement_ability_states()
+		else:
+			_ground_hit_timer = maxf(0.0, _ground_hit_timer - delta)
+			velocity.y = maxf(velocity.y - gravity * gravity_scale * delta, -max_fall_speed)
+			if velocity.y <= 0.0 or _ground_hit_timer <= 0.0:
+				_ground_hit_slam = true
+				_ground_hit_timer = 1.6
+				velocity.y = -GameConstants.GROUND_HIT_SLAM_SPEED
+				_broadcast_ability_fx("ground_hit", "slam", global_position)
+	elif _fly_active:
+		# Fly overrides gravity (and lets the player rise out of water).
+		velocity.y = move_toward(velocity.y, GameConstants.FLY_RISE_SPEED, 46.0 * delta)
+		velocity.y = minf(velocity.y, GameConstants.FLY_MAX_RISE_SPEED)
+	elif in_water > 0:
 		# Swimming: buoyant. Holding Jump swims up, otherwise the character sinks slowly.
 		var swim_up := _jump_held or _jump_buffer > 0.0
 		# Floats chest-deep by itself (no button needed); Jump swims up to climb out.
@@ -831,7 +901,7 @@ func _simulate(delta: float) -> void:
 
 	# Two deliberate jump presses maximum. A press after the second jump is
 	# discarded, so it cannot remain buffered and auto-fire on landing.
-	if _jump_buffer > 0.0 and _jump_count < _jump_limit and not _celebrating:
+	if _jump_buffer > 0.0 and _jump_count < _jump_limit and not _celebrating and not _ground_hit_active and not _fly_active:
 		var double_jump := _jump_count == 1
 		velocity.y = jump_velocity * jump_scale
 		_jump_count += 1
@@ -845,7 +915,7 @@ func _simulate(delta: float) -> void:
 		AudioManager.play_character("jump", 0.06, 0.0 if is_local else -10.0)
 		if grabbed_by != 0:
 			_report_escape()   # jumping out of a grab is legitimate counterplay
-	elif _jump_buffer > 0.0 and _jump_count >= _jump_limit:
+	elif _jump_buffer > 0.0 and (_jump_count >= _jump_limit or _ground_hit_active or _fly_active):
 		_jump_buffer = 0.0
 
 	# Being pulled in (phase 0): applied here, on the held player's own authority, so it never fights the owner's input.
@@ -1182,6 +1252,8 @@ func _apply_trampoline_bounce(landing_speed: float) -> void:
 
 func _on_landed(landing_speed := 0.0) -> void:
 	_jump_count = 0
+	if _ground_hit_active:
+		_finish_ground_hit()
 	# Animation removed: movement-core only.
 	AudioManager.play_character("land", 0.08, -4.0 if is_local else -14.0)
 	if is_local and landing_speed >= TRAUMA_LAND_SPEED:
@@ -1249,6 +1321,374 @@ func _report_escape(instant := true) -> void:
 	if grabbed_by == 0 or round_manager == null:
 		return
 	round_manager.request_escape(self, instant)
+
+
+# ---------------------------------------------------------------------------
+# Equippable abilities
+
+func _tick_ability_timers(delta: float) -> void:
+	for ability_id in _ability_cd.keys():
+		_ability_cd[ability_id] = maxf(0.0, float(_ability_cd[ability_id]) - delta)
+	if _fly_active:
+		_fly_fuel = maxf(0.0, _fly_fuel - delta / maxf(GameConstants.FLY_FUEL, 0.01))
+		if not bool(_ability_held.get("fly", false)) or _fly_fuel <= 0.0 or _stun > 0.35:
+			_end_fly()
+	elif _fly_fuel < 1.0:
+		_fly_fuel = minf(1.0, _fly_fuel + GameConstants.FLY_RECHARGE * delta)
+	if _barrier_time > 0.0:
+		_barrier_time = maxf(0.0, _barrier_time - delta)
+		if _barrier_time <= 0.0 and is_multiplayer_authority():
+			_broadcast_ability_fx("barrier", "off", global_position)
+	if _surge_time > 0.0:
+		_surge_time = maxf(0.0, _surge_time - delta)
+		if _surge_time <= 0.0 and is_multiplayer_authority():
+			_broadcast_ability_fx("surge", "off", global_position)
+
+
+func _consume_ability_presses(on_floor: bool) -> void:
+	if _ability_presses.is_empty():
+		return
+	var queued := _ability_presses.duplicate()
+	_ability_presses.clear()
+	for value in queued:
+		if not _can_act():
+			break
+		_try_ability(str(value), on_floor)
+
+
+func _deny_ability(ability_id: String) -> void:
+	if is_local and touch_controls != null and is_instance_valid(touch_controls):
+		touch_controls.flash_denied(ability_id)
+
+
+func _try_ability(ability_id: String, on_floor: bool) -> void:
+	if not AbilitiesLib.is_ability(ability_id):
+		return
+	if _celebrating or _stun > 0.25 or hug_timer > 0.0 or grabbed_by != 0:
+		_deny_ability(ability_id)
+		return
+	if float(_ability_cd.get(ability_id, 0.0)) > 0.0:
+		_deny_ability(ability_id)
+		return
+	match ability_id:
+		"ground_hit":
+			if _ground_hit_active or _fly_active:
+				_deny_ability(ability_id)
+				return
+			_start_ground_hit(on_floor)
+		"fly":
+			if _ground_hit_active:
+				_deny_ability(ability_id)
+				return
+			if _fly_fuel <= 0.04:
+				_deny_ability(ability_id)
+				return
+			_start_fly()
+		"barrier":
+			if _barrier_time > 0.0:
+				_deny_ability(ability_id)
+				return
+			_start_barrier()
+		"vortex":
+			_start_vortex()
+		"surge":
+			_start_surge()
+
+
+func _start_ground_hit(on_floor: bool) -> void:
+	_ability_cd["ground_hit"] = GameConstants.GROUND_HIT_COOLDOWN
+	_ground_hit_active = true
+	_ground_hit_slam = false
+	_ground_hit_timer = 0.55
+	_jump_buffer = 0.0
+	_jump_count = MAX_JUMPS
+	_aim_lock = GameConstants.GROUND_HIT_AIR_LOCK
+	_dash_timer = 0.0
+	_broadcast_ability_fx("ground_hit", "start", global_position)
+	if on_floor:
+		velocity.y = GameConstants.GROUND_HIT_HOP_VELOCITY
+	else:
+		_ground_hit_slam = true
+		_ground_hit_timer = 1.6
+		velocity.y = -GameConstants.GROUND_HIT_SLAM_SPEED
+		_broadcast_ability_fx("ground_hit", "slam", global_position)
+	if round_manager != null and round_manager.has_method("request_ability"):
+		round_manager.request_ability(self, "ground_hit", global_position, on_floor)
+	if is_local:
+		GameManager.vibrate(30)
+	AudioManager.play_character("push", 0.08, 2.0 if is_local else -8.0)
+
+
+func _finish_ground_hit() -> void:
+	var was_slam := _ground_hit_slam
+	_ground_hit_active = false
+	_ground_hit_slam = false
+	_ground_hit_timer = 0.0
+	_broadcast_ability_fx("ground_hit", "impact", global_position)
+	if round_manager != null and round_manager.has_method("request_ability_impact"):
+		round_manager.request_ability_impact(self, "ground_hit", global_position, was_slam)
+	if is_local:
+		add_trauma(0.5)
+		GameManager.vibrate(75)
+
+
+func _start_fly() -> void:
+	_fly_active = true
+	_fly_used = 0.0
+	_ability_cd["fly"] = GameConstants.FLY_COOLDOWN
+	_jump_buffer = 0.0
+	_broadcast_ability_fx("fly", "on", global_position)
+	if is_local:
+		GameManager.vibrate(18)
+
+
+func _end_fly() -> void:
+	if not _fly_active:
+		return
+	_fly_active = false
+	if is_multiplayer_authority():
+		_broadcast_ability_fx("fly", "off", global_position)
+
+
+func _start_barrier() -> void:
+	_barrier_time = GameConstants.BARRIER_DURATION
+	_ability_cd["barrier"] = GameConstants.BARRIER_COOLDOWN
+	_broadcast_ability_fx("barrier", "on", global_position)
+	if is_local:
+		GameManager.vibrate(22)
+
+
+func _start_vortex() -> void:
+	_ability_cd["vortex"] = GameConstants.VORTEX_COOLDOWN
+	_aim_lock = GameConstants.VORTEX_DURATION
+	_broadcast_ability_fx("vortex", "cast", global_position)
+	if round_manager != null and round_manager.has_method("request_ability"):
+		round_manager.request_ability(self, "vortex", global_position, is_on_floor())
+	if is_local:
+		GameManager.vibrate(28)
+
+
+func _start_surge() -> void:
+	_surge_time = GameConstants.SURGE_DURATION
+	_ability_cd["surge"] = GameConstants.SURGE_COOLDOWN
+	_broadcast_ability_fx("surge", "on", global_position)
+	if is_local:
+		GameManager.vibrate(26)
+
+
+func _cancel_movement_ability_states() -> void:
+	if _ground_hit_active and is_multiplayer_authority():
+		_broadcast_ability_fx("ground_hit", "cancel", global_position)
+	_ground_hit_active = false
+	_ground_hit_slam = false
+	_ground_hit_timer = 0.0
+	if _fly_active:
+		_end_fly()
+
+
+func _cancel_all_ability_states(broadcast: bool) -> void:
+	if broadcast and is_multiplayer_authority():
+		if _fly_active or _fly_visual_active:
+			_broadcast_ability_fx("fly", "off", global_position)
+		if _barrier_time > 0.0 or _barrier_visual_active:
+			_broadcast_ability_fx("barrier", "off", global_position)
+		if _surge_time > 0.0 or _surge_visual_active:
+			_broadcast_ability_fx("surge", "off", global_position)
+		if _ground_hit_active:
+			_broadcast_ability_fx("ground_hit", "cancel", global_position)
+	_fly_active = false
+	_ground_hit_active = false
+	_ground_hit_slam = false
+	_ground_hit_timer = 0.0
+	_barrier_time = 0.0
+	_surge_time = 0.0
+	if not broadcast or not is_multiplayer_authority():
+		_force_clear_ability_visuals()
+
+
+func _force_clear_ability_visuals() -> void:
+	_fly_visual_active = false
+	_barrier_visual_active = false
+	_surge_visual_active = false
+	if visuals != null and is_instance_valid(visuals) and visuals.has_method("play_ability"):
+		visuals.play_ability("fly", "off")
+		visuals.play_ability("barrier", "off")
+		visuals.play_ability("surge", "off")
+		visuals.play_ability("ground_hit", "cancel")
+
+
+func _broadcast_ability_fx(action_id: String, state_name: String, pos: Vector3) -> void:
+	if NetworkManager.online:
+		_ability_fx.rpc(action_id, state_name, pos)
+	else:
+		_apply_ability_fx(action_id, state_name, pos)
+
+
+@rpc("authority", "call_local", "reliable")
+func _ability_fx(action_id: String, state_name: String, pos: Vector3) -> void:
+	_apply_ability_fx(action_id, state_name, pos)
+
+
+func _apply_ability_fx(action_id: String, state_name: String, pos: Vector3) -> void:
+	if not AbilitiesLib.is_valid_action(action_id):
+		return
+	if visuals == null or not is_instance_valid(visuals):
+		return
+	var has_play: bool = visuals.has_method("play_ability")
+	match action_id:
+		"ground_hit":
+			if has_play:
+				visuals.play_ability(action_id, state_name)
+			if state_name == "start":
+				if _effects_allowed():
+					_spawn_ability_cylinder(pos + Vector3(0, 0.12, 0), AbilitiesLib.color_of("ground_hit"), 1.0, 1.1, 0.28)
+			elif state_name == "impact":
+				var col := AbilitiesLib.color_of("ground_hit")
+				if _effects_allowed():
+					_spawn_ability_cylinder(pos + Vector3(0, 0.12, 0), col, GameConstants.GROUND_HIT_RADIUS, 1.5, 0.55)
+					_spawn_burst(pos + Vector3(0, 0.6, 0), Color(1.0, 0.58, 0.28, 0.95), 18 if _visual_quality() == 0 else 36, 12.0)
+				if is_local:
+					AudioManager.play_character("land", 0.12, 1.0)
+		"fly":
+			_ensure_ability_visual_nodes()
+			_fly_visual_active = state_name == "on"
+			if has_play:
+				visuals.play_ability(action_id, state_name)
+			if state_name == "on" and _effects_allowed():
+				_spawn_burst(pos + Vector3(0, 0.15, 0), Color(0.65, 0.92, 1.0, 0.9), 8 if _visual_quality() == 0 else 18, 4.2, Vector3.DOWN)
+		"barrier":
+			_ensure_ability_visual_nodes()
+			_barrier_visual_active = state_name == "on"
+			if has_play:
+				visuals.play_ability(action_id, state_name)
+			var col := AbilitiesLib.color_of("barrier")
+			if state_name == "on" and _effects_allowed():
+				_spawn_ability_cylinder(pos + Vector3(0, 0.12, 0), col, 1.7, 2.5, 0.5)
+				_spawn_burst(pos + Vector3(0, 1.0, 0), Color(col.r, col.g, col.b, 0.95), 14 if _visual_quality() == 0 else 26, 6.5)
+			elif state_name == "break":
+				if _effects_allowed():
+					_spawn_burst(pos + Vector3(0, 1.0, 0), Color(0.75, 1.0, 0.9, 0.95), 18 if _visual_quality() == 0 else 32, 8.5)
+					_spawn_ability_cylinder(pos + Vector3(0, 0.12, 0), col, 1.8, 2.2, 0.4)
+				if is_local:
+					add_trauma(0.25)
+					GameManager.vibrate(45)
+		"surge":
+			_ensure_ability_visual_nodes()
+			_surge_visual_active = state_name == "on"
+			if has_play:
+				visuals.play_ability(action_id, state_name)
+			var col := AbilitiesLib.color_of("surge")
+			if state_name == "on" and _effects_allowed():
+				_spawn_ability_cylinder(pos + Vector3(0, 0.12, 0), col, 1.6, 2.6, 0.5)
+				_spawn_burst(pos + Vector3(0, 1.0, 0), Color(col.r, col.g, col.b, 0.95), 14 if _visual_quality() == 0 else 28, 7.5)
+		"vortex":
+			if has_play:
+				visuals.play_ability(action_id, state_name)
+			if state_name == "cast":
+				var col := AbilitiesLib.color_of("vortex")
+				if _effects_allowed():
+					_spawn_ability_cylinder(pos + Vector3(0, 0.12, 0), col, GameConstants.VORTEX_RADIUS, 1.3, 0.5)
+					_spawn_burst(pos + Vector3(0, 0.7, 0), Color(col.r, col.g, col.b, 0.95), 16 if _visual_quality() == 0 else 34, 9.0)
+
+
+func _ensure_ability_visual_nodes() -> void:
+	if visuals == null or not is_instance_valid(visuals):
+		return
+	if _fly_prop == null or not is_instance_valid(_fly_prop):
+		_fly_prop = Node3D.new()
+		_fly_prop.name = "FlyExtinguisher"
+		_fly_prop.visible = false
+		var red := Scenery.mat(Color(0.9, 0.16, 0.14), 0.45)
+		var metal := Scenery.mat(Color(0.68, 0.71, 0.76), 0.35)
+		var dark := Scenery.mat(Color(0.12, 0.12, 0.16), 0.55)
+		_fly_prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.105, 0.12, 0.42, 10), red, Vector3.ZERO, false))
+		_fly_prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.115, 0.115, 0.08, 10), metal, Vector3(0, 0.02, 0), false))
+		_fly_prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.035, 0.06, 0.12, 8), metal, Vector3(0, 0.27, 0), false))
+		_fly_prop.add_child(Scenery.mesh_instance(Scenery.box(Vector3(0.16, 0.045, 0.07)), dark, Vector3(0, 0.22, 0.08), false))
+		_fly_prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.022, 0.07, 0.18, 8), dark, Vector3(0, -0.29, 0), false))
+		visuals.add_child(_fly_prop)
+		_fly_particles = CPUParticles3D.new()
+		_fly_particles.name = "FlyJetParticles"
+		_fly_particles.emitting = false
+		var preset := int(SettingsManager.get_setting("graphics_preset"))
+		_fly_particles.amount = 6 if preset == SettingsManager.PRESET_POTATO else (12 if preset == SettingsManager.PRESET_LOW else (18 if preset == SettingsManager.PRESET_MEDIUM else 24))
+		_fly_particles.lifetime = 0.38
+		_fly_particles.explosiveness = 0.75
+		_fly_particles.local_coords = false
+		_fly_particles.mesh = _puff_mesh()
+		_fly_particles.direction = Vector3.DOWN
+		_fly_particles.spread = 22.0
+		_fly_particles.initial_velocity_min = 2.2
+		_fly_particles.initial_velocity_max = 4.6
+		_fly_particles.gravity = Vector3(0, -2.5, 0)
+		_fly_particles.scale_amount_min = 0.35
+		_fly_particles.scale_amount_max = 0.8
+		_fly_particles.color = Color(0.72, 0.93, 1.0, 0.9)
+		_fly_particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+		_fly_particles.emission_sphere_radius = 0.06
+		_fly_particles.position = Vector3(0, -0.4, 0)
+		_fly_prop.add_child(_fly_particles)
+	if _ability_barrier_node == null or not is_instance_valid(_ability_barrier_node):
+		var quality := int(SettingsManager.get_setting("graphics_preset"))
+		var shell := CapsuleMesh.new()
+		shell.radius = 0.52
+		shell.height = 1.90
+		shell.radial_segments = 16 if quality >= SettingsManager.PRESET_MEDIUM else 10
+		shell.rings = 8 if quality >= SettingsManager.PRESET_MEDIUM else 5
+		_ability_barrier_node = MeshInstance3D.new()
+		_ability_barrier_node.name = "AbilityBarrierShell"
+		_ability_barrier_node.mesh = shell
+		_ability_barrier_node.scale = Vector3(1.22, 1.04, 0.86)
+		_ability_barrier_node.position = Vector3(0, 0.96, 0)
+		_ability_barrier_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bmat: Material = _shield_material(Color(0.42, 0.92, 0.72)) if _effects_allowed() else Scenery.mat(Color(0.42, 0.92, 0.72), 0.35, true, 0.3)
+		_ability_barrier_node.material_override = bmat
+		_ability_barrier_node.visible = false
+		add_child(_ability_barrier_node)
+	if _ability_surge_node == null or not is_instance_valid(_ability_surge_node):
+		_ability_surge_node = MeshInstance3D.new()
+		_ability_surge_node.name = "AbilitySurgeRing"
+		_ability_surge_node.mesh = Scenery.torus(0.52, 0.76, 28, 6)
+		_ability_surge_node.position = Vector3(0, 1.0, 0)
+		_ability_surge_node.rotation.x = 0.35
+		_ability_surge_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_ability_surge_node.material_override = Scenery.mat(Color(1.0, 0.86, 0.25), 0.3, true, 0.72)
+		_ability_surge_node.visible = false
+		add_child(_ability_surge_node)
+
+
+func _animate_ability_visuals(delta: float) -> void:
+	if not _fly_visual_active and not _barrier_visual_active and not _surge_visual_active:
+		if _fly_prop != null and is_instance_valid(_fly_prop) and _fly_prop.visible:
+			_fly_prop.visible = false
+		if _fly_particles != null and is_instance_valid(_fly_particles) and _fly_particles.emitting:
+			_fly_particles.emitting = false
+		if _ability_barrier_node != null and is_instance_valid(_ability_barrier_node) and _ability_barrier_node.visible:
+			_ability_barrier_node.visible = false
+		if _ability_surge_node != null and is_instance_valid(_ability_surge_node) and _ability_surge_node.visible:
+			_ability_surge_node.visible = false
+		return
+	_ensure_ability_visual_nodes()
+	if _fly_prop != null and is_instance_valid(_fly_prop):
+		_fly_prop.visible = _fly_visual_active
+		if _fly_visual_active:
+			_fly_used += delta
+			_fly_prop.position = Vector3(0.0, 1.06 + sin(_fly_used * 11.0) * 0.025, -0.34)
+			_fly_prop.rotation = Vector3(-0.10, 0.0, sin(_fly_used * 7.0) * 0.06)
+			if _fly_particles != null and is_instance_valid(_fly_particles):
+				_fly_particles.emitting = bool(SettingsManager.get_setting("effects"))
+		elif _fly_particles != null and is_instance_valid(_fly_particles):
+			_fly_particles.emitting = false
+	if _ability_barrier_node != null and is_instance_valid(_ability_barrier_node):
+		_ability_barrier_node.visible = _barrier_visual_active
+	if _ability_surge_node != null and is_instance_valid(_ability_surge_node):
+		_ability_surge_node.visible = _surge_visual_active
+		if _surge_visual_active:
+			_surge_pulse_t += delta
+			_ability_surge_node.rotation.y = _surge_pulse_t * 5.2
+			_ability_surge_node.position.y = 0.95 + sin(_surge_pulse_t * 4.0) * 0.12
+			var pulse := 1.0 + sin(_surge_pulse_t * 8.0) * 0.05
+			_ability_surge_node.scale = Vector3(pulse, pulse, pulse)
 
 
 # ---------------------------------------------------------------------------

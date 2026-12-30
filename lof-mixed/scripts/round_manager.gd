@@ -8,6 +8,7 @@ const PlayerScene := preload("res://scenes/player_character.tscn")
 const PropsLib := preload("res://scripts/props.gd")
 const PowerupsScript := preload("res://scripts/powerups.gd")
 const AccessoriesLib := preload("res://scripts/accessories.gd")
+const AbilitiesLib := preload("res://scripts/abilities.gd")
 const THROW_RELEASE_DELAY := GameConstants.THROW_TOTAL_TIME   # 2x faster wind-up + release; matches ContenderAnimator.THROW_TOTAL
 
 enum State { WAITING, COUNTDOWN, PLAYING, ENDED }
@@ -48,6 +49,9 @@ var _time_sync_accum := 0.0
 var _pending_elims: Array = []
 var _last_push_time: Dictionary = {}
 var _last_body_bump_time: Dictionary = {} # sorted player-pair key -> host elapsed time
+# Equippable abilities: per-ability host cooldown + delayed ground-hit impacts.
+var _last_ability_time: Dictionary = {}   # "id:ability" -> host elapsed time
+var _pending_ability_impacts: Array = []  # {"id","ability","center","delay","force","lift","radius"}
 var stats: Dictionary = {}       # id -> {attacks,hits,grabs,escapes,dodges,kos}  (host-authoritative)
 var _grabs: Dictionary = {}      # attacker id -> {"target": int, "t": float}
 var _escape_attempts: Dictionary = {} # target id -> {"count": int, "last": float}
@@ -507,6 +511,7 @@ func _process(delta: float) -> void:
 				else:
 					_process_arena_events(delta)
 					_process_sudden_death(delta)
+					_process_pending_ability_impacts(delta)
 				if NetworkManager.online:
 					_time_sync_accum += delta
 					if _time_sync_accum >= 0.5:
@@ -792,6 +797,10 @@ func _apply_state(new_state: int) -> void:
 		State.PLAYING:
 			elapsed = 0.0
 			remaining = round_duration
+			# Reset per-ability host timers at PLAYING start.
+			for id in AbilitiesLib.ids():
+				_last_ability_time[id] = 0.0
+			_pending_ability_impacts.clear()
 			# Start the arena-event clock from the actual PLAYING transition,
 			# not from scene construction (loading/countdown time must not consume it).
 			_event_cycle_timer = _adaptive_event_interval()
@@ -1437,6 +1446,210 @@ func _rpc_apply_push(target_id: int, impulse: Vector3, max_horizontal := 22.0, m
 	var b: Node = players.get(target_id)
 	if b != null and b.is_multiplayer_authority():
 		b.apply_knockback(impulse, max_horizontal, max_upward)
+
+
+# ---------------------------------------------------------------------------
+# Equippable abilities — host validated.
+# Clients REQUEST an ability; the host re-checks state, cooldown, position and
+# combat permission, then delivers the effect. Ground-hit impacts are delayed
+# so the slam can land before the push resolves.
+
+func request_ability(actor: Node, ability_id: String, origin: Vector3, on_floor: bool) -> void:
+	if actor == null:
+		return
+	if is_host:
+		_server_ability(int(actor.peer_id), str(ability_id), origin, bool(on_floor))
+	elif NetworkManager.online and actor.is_multiplayer_authority():
+		_rpc_request_ability.rpc_id(1, str(ability_id), origin, bool(on_floor))
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_ability(ability_id: String, origin: Vector3, on_floor: bool) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender := multiplayer.get_remote_sender_id()
+	_server_ability(sender, ability_id, origin, on_floor)
+
+
+func request_ability_impact(actor: Node, ability_id: String, origin: Vector3, was_slam: bool) -> void:
+	if actor == null:
+		return
+	if is_host:
+		_server_ability_impact(int(actor.peer_id), str(ability_id), origin, bool(was_slam))
+	elif NetworkManager.online and actor.is_multiplayer_authority():
+		_rpc_request_ability_impact.rpc_id(1, str(ability_id), origin, bool(was_slam))
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_ability_impact(ability_id: String, origin: Vector3, was_slam: bool) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender := multiplayer.get_remote_sender_id()
+	_server_ability_impact(sender, ability_id, origin, was_slam)
+
+
+func _server_ability(attacker_id: int, ability_id: String, origin: Vector3, on_floor: bool) -> void:
+	if state != State.PLAYING:
+		return
+	if not AbilitiesLib.is_valid(ability_id):
+		return
+	var attacker: Node = players.get(attacker_id)
+	if attacker == null or not bool(alive.get(attacker_id, false)):
+		return
+	if not _ability_origin_valid(attacker_id, origin):
+		return
+	# Per-ability cooldown + global request floor.
+	var key := String("%s:%s") % [ability_id, str(attacker_id)]
+	var now := Time.get_ticks_msec() / 1000.0
+	var cd := maxf(float(AbilitiesLib.cooldown_of(ability_id)), GameConstants.ABILITY_MIN_REQUEST_INTERVAL)
+	if now - float(_last_ability_time.get(key, -10.0)) < cd:
+		return
+	_last_ability_time[key] = now
+	var st: Dictionary = stats.get(attacker_id)
+	if st != null:
+		st["attacks"] = int(st.get("attacks", 0)) + 1
+	match ability_id:
+		"ground_hit":
+			# Delayed radial push at impact time. Impact is reported by the
+			# actor via request_ability_impact after the hop/slam lands; this
+			# request only consumes the cooldown and validates state here.
+			pass
+		"vortex":
+			# Immediate radial inward pull around the caster.
+			_ability_radial_pull(attacker_id, origin, GameConstants.VORTEX_RADIUS, GameConstants.VORTEX_PULL_FORCE, 0.0)
+		"barrier":
+			# Local on the actor (already active via client-side start), no host
+			# effect beyond cooldown accounting.
+			pass
+		"surge":
+			# Local buff on the actor, no host effect beyond cooldown accounting.
+			pass
+		"fly":
+			# Local flight, no host effect beyond cooldown accounting.
+			pass
+
+
+func _server_ability_impact(attacker_id: int, ability_id: String, origin: Vector3, was_slam: bool) -> void:
+	if state != State.PLAYING:
+		return
+	if not AbilitiesLib.is_valid(ability_id):
+		return
+	var attacker: Node = players.get(attacker_id)
+	if attacker == null or not bool(alive.get(attacker_id, false)):
+		return
+	if not _ability_origin_valid(attacker_id, origin):
+		return
+	if ability_id != "ground_hit":
+		return
+	var key := String("ground_hit:%d") % [attacker_id]
+	var now := Time.get_ticks_msec() / 1000.0
+	var cd := maxf(float(AbilitiesLib.cooldown_of("ground_hit")), GameConstants.ABILITY_MIN_REQUEST_INTERVAL)
+	if now - float(_last_ability_time.get(key, -10.0)) < cd:
+		return
+	_last_ability_time[key] = now
+	var st: Dictionary = stats.get(attacker_id)
+	if st != null:
+		st["attacks"] = int(st.get("attacks", 0)) + 1
+	# Execute after a brief delay so the slam lands first; re-check enemies at
+	# impact time around the reported origin.
+	var delay := 0.35 if was_slam else 0.08
+	_pending_ability_impacts.append({
+		"id": Time.get_ticks_usec(),
+		"attacker": attacker_id,
+		"center": Vector3(origin.x, 0.0, origin.z),
+		"t": delay,
+		"force": GameConstants.GROUND_HIT_FORCE,
+		"lift": GameConstants.GROUND_HIT_LIFT,
+		"radius": GameConstants.GROUND_HIT_RADIUS,
+	})
+
+
+func _process_pending_ability_impacts(delta: float) -> void:
+	if _pending_ability_impacts.is_empty():
+		return
+	var next: Array = []
+	for entry in _pending_ability_impacts:
+		entry["t"] = float(entry["t"]) - delta
+		if entry["t"] > 0.0:
+			next.append(entry)
+		else:
+			var attacker_id := int(entry["attacker"])
+			var center: Vector3 = entry["center"]
+			var radius := float(entry["radius"])
+			if not bool(alive.get(attacker_id, false)) or not players.has(attacker_id):
+				continue
+			var a: Node = players.get(attacker_id)
+			if a == null or not is_instance_valid(a):
+				continue
+			var center_w: Vector3 = Vector3(center.x, center.y, center.z)
+			if is_instance_valid(a):
+				center_w = Vector3(a.global_position.x, center.y, a.global_position.z)
+			var force := float(entry["force"])
+			var lift := float(entry["lift"])
+			var now := Time.get_ticks_msec() / 1000.0
+			for tid in players.keys():
+				var tid_i := int(tid)
+				if tid_i == attacker_id or not bool(alive.get(tid_i, false)):
+					continue
+				if not are_enemies(attacker_id, tid_i):
+					continue
+				var b: Node = players.get(tid_i)
+				if b == null or not is_instance_valid(b):
+					continue
+				var to_b: Vector3 = b.global_position - center_w
+				var dist := to_b.length()
+				if dist > radius:
+					continue
+				var dir := Vector3(to_b.x, 0.0, to_b.z)
+				if dir.length_squared() < 0.0001:
+					dir = Vector3(1.0, 0.0, 0.0)
+				else:
+					dir = dir.normalized()
+				var falloff := clampf(1.0 - dist / maxf(radius, 0.01), 0.25, 1.0)
+				var impulse: Vector3 = dir * (force * falloff) + Vector3.UP * (lift * falloff)
+				_deliver_push(tid_i, impulse, force + lift, lift * 1.5)
+				if not bool(_last_hit_by.has(tid_i)) or float(_last_hit_by[tid_i]["time"]) < now:
+					_last_hit_by[tid_i] = {"by": attacker_id, "time": Time.get_ticks_msec() / 1000.0}
+	_pending_ability_impacts = next
+
+
+func _ability_origin_valid(attacker_id: int, origin: Vector3) -> bool:
+	if is_nan(origin.x) or is_nan(origin.y) or is_nan(origin.z) \
+			or is_inf(origin.x) or is_inf(origin.y) or is_inf(origin.z):
+		return false
+	var attacker_node: Node = players.get(attacker_id)
+	if attacker_node == null or not is_instance_valid(attacker_node):
+		return false
+	var d2 := origin.distance_squared_to(attacker_node.global_position)
+	return d2 <= 64.0
+
+
+func _ability_radial_pull(attacker_id: int, center: Vector3, radius: float, force: float, lift: float) -> void:
+	var attacker: Node = players.get(attacker_id)
+	if attacker == null or not bool(alive.get(attacker_id, false)):
+		return
+	var center_w := Vector3(attacker.global_position.x, center.y, attacker.global_position.z)
+	for tid in players.keys():
+		var tid_i := int(tid)
+		if tid_i == attacker_id or not bool(alive.get(tid_i, false)):
+			continue
+		if not are_enemies(attacker_id, tid_i):
+			continue
+		var b: Node = players.get(tid_i)
+		if b == null or not is_instance_valid(b):
+			continue
+		var to_b: Vector3 = b.global_position - center_w
+		var dist := to_b.length()
+		if dist > radius:
+			continue
+		var dir := Vector3(center_w.x - b.global_position.x, 0.0, center_w.z - b.global_position.z)
+		if dir.length_squared() < 0.0001:
+			continue
+		dir = dir.normalized()
+		var falloff := clampf(1.0 - dist / maxf(radius, 0.01), 0.25, 1.0)
+		_deliver_push(tid_i, dir * (force * falloff) + Vector3.UP * (lift * falloff), force + lift, lift * 1.5)
+		if not bool(_last_hit_by.has(tid_i)):
+			_last_hit_by[tid_i] = {"by": attacker_id, "time": Time.get_ticks_msec() / 1000.0}
 
 
 # ---------------------------------------------------------------------------

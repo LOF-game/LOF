@@ -18,6 +18,7 @@ const MATCH_COLOR := 8
 const WIN_COLOR := 9
 const MATCH_COLOR_TARGET := 3
 const AccessoriesLib := preload("res://scripts/accessories.gd")
+const AbilitiesLib := preload("res://scripts/abilities.gd")
 const NAME_CHANGE_COST := 100          # coins for every name change after the first (free) one
 const CUSTOM_COLOR_COST := 1000        # one-time unlock for the free colour picker (detail/gaps colour)
 const DEFAULT_CUSTOM_DETAIL := Color(0.95, 0.30, 0.85)
@@ -110,6 +111,8 @@ var last_unlocked_colors: Array[int] = []
 var coins := 0
 var owned_hats: Array[String] = []
 var equipped_hat := ""
+var owned_abilities: Array[String] = []
+var equipped_actions: Array[String] = []
 var name_changes := 0                  # how many times the player has chosen a name (the first one is free)
 var last_coins_earned := 0
 var total_kos := 0
@@ -176,6 +179,8 @@ func _set_fresh_defaults() -> void:
 	coins = 0
 	owned_hats.clear()
 	equipped_hat = ""
+	owned_abilities.clear()
+	equipped_actions.assign(AbilitiesLib.default_equipped())
 	name_changes = 0
 	last_coins_earned = 0
 	total_kos = 0
@@ -340,6 +345,24 @@ func load_profile() -> void:
 		if hid != "" and owned_hats.has(hid) and not kept_hats.has(hid) and kept_hats.size() < 2:
 			kept_hats.append(hid)
 	equipped_hat = ",".join(kept_hats)
+	owned_abilities.clear()
+	for ability_id in str(cfg.get_value("wallet", "abilities", "")).split(",", false):
+		var aid := ability_id.strip_edges()
+		if AbilitiesLib.is_ability(aid) and not owned_abilities.has(aid):
+			owned_abilities.append(aid)
+	if cfg.has_section_key("wallet", "equipped_actions"):
+		equipped_actions.clear()
+		for action_value in str(cfg.get_value("wallet", "equipped_actions", "")).split(",", false):
+			var action_id := action_value.strip_edges()
+			if equipped_actions.size() >= AbilitiesLib.MAX_EQUIPPED:
+				break
+			if not AbilitiesLib.is_valid_action(action_id) or equipped_actions.has(action_id):
+				continue
+			if AbilitiesLib.is_ability(action_id) and not owned_abilities.has(action_id):
+				continue
+			equipped_actions.append(action_id)
+	else:
+		equipped_actions.assign(AbilitiesLib.default_equipped())
 	total_kos = maxi(0, int(cfg.get_value("stats", "kos", 0)))
 	rank_points = maxi(0, int(cfg.get_value("rank", "points", 0)))
 	classic_played = maxi(0, int(cfg.get_value("rank", "played", 0)))
@@ -404,6 +427,8 @@ func save_profile() -> void:
 	cfg.set_value("wallet", "name_changes", name_changes)
 	cfg.set_value("wallet", "hats", ",".join(owned_hats))
 	cfg.set_value("wallet", "equipped", equipped_hat)
+	cfg.set_value("wallet", "abilities", ",".join(owned_abilities))
+	cfg.set_value("wallet", "equipped_actions", ",".join(equipped_actions))
 	cfg.set_value("wallet", "custom_color_unlocked", custom_color_unlocked)
 	cfg.set_value("wallet", "custom_detail", custom_detail_color.to_html())
 	_ensure_mission_state()
@@ -906,6 +931,83 @@ func equipped_ids() -> Array:
 		if id != "" and not out.has(id):
 			out.append(id)
 	return out
+
+
+## Abilities are paid unlocks with the same error contract as hats. While
+## AbilitiesLib.TEST_FREE is on every price resolves to zero.
+func buy_ability(id: String) -> String:
+	if not AbilitiesLib.is_ability(id):
+		return "invalid"
+	if owned_abilities.has(id):
+		return "owned"
+	var price := AbilitiesLib.price_of(id)
+	if coins < price:
+		return "need_coins"
+	coins -= maxi(0, price)
+	owned_abilities.append(id)
+	save_profile()
+	return ""
+
+
+func owns_action(id: String) -> bool:
+	if AbilitiesLib.is_base(id):
+		return true
+	if AbilitiesLib.is_ability(id):
+		return owned_abilities.has(id)
+	return false
+
+
+func is_action_equipped(id: String) -> bool:
+	return equipped_actions.has(id)
+
+
+## Adds an owned action to the loadout (max four). Returns "equipped",
+## "invalid", "locked" (ability not owned) or "full".
+func equip_action(id: String) -> String:
+	if not AbilitiesLib.is_valid_action(id):
+		return "invalid"
+	if not owns_action(id):
+		return "locked"
+	if equipped_actions.has(id):
+		return "equipped"
+	if equipped_actions.size() >= AbilitiesLib.MAX_EQUIPPED:
+		return "full"
+	equipped_actions.append(id)
+	save_profile()
+	return "equipped"
+
+
+func unequip_action(id: String) -> String:
+	if not AbilitiesLib.is_valid_action(id):
+		return "invalid"
+	if not equipped_actions.has(id):
+		return "not_equipped"
+	equipped_actions.erase(id)
+	save_profile()
+	return "removed"
+
+
+## Convenience toggle used by the Abilities tab. Returns "equipped",
+## "removed", "invalid", "locked" or "full".
+func toggle_action(id: String) -> String:
+	if not AbilitiesLib.is_valid_action(id):
+		return "invalid"
+	if equipped_actions.has(id):
+		equipped_actions.erase(id)
+		save_profile()
+		return "removed"
+	if not owns_action(id):
+		return "locked"
+	if equipped_actions.size() >= AbilitiesLib.MAX_EQUIPPED:
+		return "full"
+	equipped_actions.append(id)
+	save_profile()
+	return "equipped"
+
+
+## Action id -> physical touch slot name for the current loadout.
+func action_slot_map() -> Dictionary:
+	return AbilitiesLib.resolve_slots(equipped_actions)
 
 
 ## Adds or removes one accessory while allowing TWO to be worn at once.

@@ -235,9 +235,14 @@ static func slider_row(text: String, min_value: float, max_value: float, step: f
 	var l := label(text, 20 if compact else 22, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
 	l.custom_minimum_size = Vector2(0 if compact else 260, 44)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Keep label text crisp: no outline/shadow ghosting that can read as doubled text.
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	l.add_theme_constant_override("outline_size", 0)
 	row.add_child(_with_icon(l, icon_name))
 	var value_label := label(_fmt(value, step, suffix), 18, Color(1, 1, 1, 0.8))
 	value_label.custom_minimum_size = Vector2(70, 44)
+	value_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	value_label.add_theme_constant_override("outline_size", 0)
 	var s := slider(min_value, max_value, step, value, func(v: float) -> void:
 		value_label.text = _fmt(v, step, suffix)
 		on_changed.call(v)

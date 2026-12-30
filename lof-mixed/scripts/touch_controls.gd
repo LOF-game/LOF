@@ -14,11 +14,13 @@ extends Control
 const MobileUX := preload("res://scripts/mobile_ux.gd")
 const Cartoon := preload("res://scripts/cartoon_ui.gd")
 const UIKit := preload("res://scripts/ui_kit.gd")
+const AbilitiesLib := preload("res://scripts/abilities.gd")
 const HUD_VIVID_SHADER := preload("res://assets/shaders/hud_vivid.gdshader")
 
 signal jump_pressed
 signal push_pressed
 signal dash_pressed
+signal ability_pressed(action_id: StringName)
 
 const DEAD_ZONE := 0.12
 const TOP_RESERVED := 0.14   # top strip reserved for the HUD's native buttons
@@ -82,6 +84,12 @@ var _dash_cd_frac := 0.0
 
 # Attack cooldown (shared for punch/grab)
 var _attack_cd_frac := 0.0
+# Ability cooldowns keyed by ability id (0 ready, 1 just used) and fly fuel.
+var _ability_cd_frac: Dictionary = {}
+var _ability_fuel := 1.0
+# Physical slot -> equipped action id ("" = empty slot). The four circles never
+# move when the player swaps actions in the Abilities tab.
+var _slot_actions: Dictionary = {"jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash"}
 
 # Visual state tracking for independent press/denied feedback.
 var _jump_pressed_visual := false
@@ -140,13 +148,15 @@ const BTN_JUMP_MULT := 1.2
 const BTN_ACTION_MULT := 1.0
 const BTN_DASH_MULT := 0.9
 const JOY_BASE_RADIUS := 76.0
-# Holder (base) radius is 3x the layout radius (the original design); the knob
-# is deliberately the heaviest element at 0.26 of the holder, because the old
-# thin disc read as a speck inside the ring. Finger travel keeps its absolute
-# distance (see _joy_travel_radius), so full deflection is unchanged.
-const JOY_SIZE_MULT := 3.0
-const JOY_KNOB_FRACTION := 0.30
-const JOY_TRAVEL_LAYOUT_MULT := 1.5
+# Holder (base) radius is 1.5x the layout radius (half the old 3x purple base).
+# The knob rect is 1.8x that holder radius; because the base halved, the cream
+# knob art now renders 3x its previous visible size (200% larger). The tightly
+# cropped joystick.png only fills ~37.8% of its canvas, not 92%. Finger travel
+# matches the smaller holder (see _joy_travel_radius), so full deflection still
+# lands at the same visual rim and compact touch tests stay unchanged.
+const JOY_SIZE_MULT := 1.5
+const JOY_KNOB_FRACTION := 0.9
+const JOY_TRAVEL_LAYOUT_MULT := 0.75
 const JOY_TRAVEL := 0.5          # how far the knob may travel, as a fraction of the base radius
 const SCALE_MIN := 0.4
 const SCALE_MAX := 2.0
@@ -167,19 +177,41 @@ func _ready() -> void:
 	_punch_tex = load("res://assets/ui/gameplay/punch.png")
 	_grab_tex = load("res://assets/ui/gameplay/grab.png")
 	_dash_tex = load("res://assets/ui/gameplay/dash.png")
+	reload_loadout()
+	if not SaveManager.profile_changed.is_connected(_on_profile_changed):
+		SaveManager.profile_changed.connect(_on_profile_changed)
 
 	resized.connect(_layout)
 	SettingsManager.settings_changed.connect(func(_k: String, _v: Variant) -> void: _layout())
 	call_deferred("_layout")
 
 
+func _on_profile_changed() -> void:
+	reload_loadout()
+
+
+## Reads the equipped action loadout from SaveManager and binds each action to
+## one physical slot. Empty slots stay empty; base actions keep their preferred
+## circle and abilities fill the lowest free circle.
+func reload_loadout() -> void:
+	for slot in AbilitiesLib.SLOT_NAMES:
+		_slot_actions[slot] = ""
+	var mapping: Dictionary = SaveManager.action_slot_map()
+	for action_value in mapping.keys():
+		var action_id := str(action_value)
+		var slot := str(mapping[action_value])
+		if _slot_actions.has(slot) and AbilitiesLib.is_valid_action(action_id):
+			_slot_actions[slot] = action_id
+	_release_all()
+
+
 func _process(delta: float) -> void:
 	# Charge each attack independently. Multi-touch must never make the two
 	# buttons behave like connected keys.
-	if _punch_down and _role_ui == 0:
+	if _punch_down and _role_ui == 0 and str(_slot_actions.get("punch", "")) == "punch":
 		_punch_charge_t += delta
 		queue_redraw()
-	if _grab_down and _role_ui == 0:
+	if _grab_down and _role_ui == 0 and str(_slot_actions.get("grab", "")) == "grab":
 		_grab_charge_t += delta
 		queue_redraw()
 	var feedback_active := false
@@ -225,7 +257,9 @@ func _layout() -> void:
 	_joy_home = _joy_center
 	var joy_diam := _joy_radius * 2.0
 	_joy_bg_rect = Rect2(_joy_center - Vector2(_joy_radius, _joy_radius), Vector2(joy_diam, joy_diam))
-	# V9 knob art is tightly cropped (visible disc = 92% of the picture).
+	# V9 knob art is tightly cropped (visible disc ~38% of the canvas); keep
+	# JOY_KNOB_FRACTION in sync with JOY_SIZE_MULT so the knob stays 3x larger
+	# than the old version while the purple base halves.
 	var knob_r := _joy_radius * JOY_KNOB_FRACTION
 	_joy_knob_rect = Rect2(Vector2(0, 0), Vector2(knob_r * 2.0, knob_r * 2.0))
 
@@ -631,6 +665,78 @@ func _hold_progress(control_name: String) -> float:
 
 
 # ---------------------------------------------------------------------------
+# Slot helpers (physical controls keep their positions; actions swap inside)
+
+func _slot_for_action(action_id: String) -> String:
+	for slot in AbilitiesLib.SLOT_NAMES:
+		if str(_slot_actions.get(slot, "")) == action_id:
+			return slot
+	return ""
+
+
+func slot_for_action(action_id: String) -> String:
+	return _slot_for_action(action_id)
+
+
+func _slot_touch_value(slot: String) -> int:
+	match slot:
+		"jump": return _jump_touch
+		"punch": return _punch_touch
+		"grab": return _grab_touch
+		"dash": return _dash_touch
+	return -1
+
+
+func _slot_down_value(slot: String) -> bool:
+	match slot:
+		"jump": return _jump_down
+		"punch": return _punch_down
+		"grab": return _grab_down
+		"dash": return _dash_down
+	return false
+
+
+func _slot_center_value(slot: String) -> Vector2:
+	match slot:
+		"jump": return _jump_center
+		"punch": return _punch_center
+		"grab": return _grab_center
+		"dash": return _dash_center
+	return Vector2.ZERO
+
+
+func _slot_texture(slot: String) -> Texture2D:
+	var action_id := str(_slot_actions.get(slot, ""))
+	match action_id:
+		"jump": return _jump_tex
+		"punch": return _punch_tex
+		"grab": return _grab_tex
+		"dash": return _dash_tex
+	if AbilitiesLib.is_ability(action_id):
+		return Cartoon.icon(AbilitiesLib.icon_of(action_id))
+	return null
+
+
+func _slot_accent(slot: String) -> Color:
+	var action_id := str(_slot_actions.get(slot, ""))
+	if action_id == "":
+		return Color(1, 1, 1, 1)
+	return AbilitiesLib.color_of(action_id)
+
+
+func _slot_cooldown(slot: String) -> float:
+	var action_id := str(_slot_actions.get(slot, ""))
+	match action_id:
+		"jump": return 0.0
+		"punch": return _attack_cd_frac if _arm_mode == 0 else 0.0
+		"grab": return _attack_cd_frac if _arm_mode == 1 else 0.0
+		"dash": return _dash_cd_frac
+	if AbilitiesLib.is_ability(action_id):
+		return float(_ability_cd_frac.get(action_id, 0.0))
+	return 0.0
+
+
+# ---------------------------------------------------------------------------
 # Public API used by player_controller.gd
 
 func get_move_vector() -> Vector2:
@@ -644,30 +750,79 @@ func is_jump_down() -> bool:
 
 
 func consume_jump() -> bool:
+	if str(_slot_actions.get("jump", "")) != "jump":
+		return false
 	var v := _jump_queued
 	_jump_queued = false
 	return v
 
 
 func consume_push() -> bool:
-	# Do not short-circuit: countdown/pause cleanup must drain BOTH queues.
-	# Otherwise a simultaneous Grab can survive behind a consumed Punch and fire
-	# on the first playable frame.
-	var punch := consume_punch()
-	var grab := consume_grab()
+	# Legacy combined drain: always empties both raw attack slot queues.
+	var punch := _punch_queued
+	var grab := _grab_queued
+	_punch_queued = false
+	_grab_queued = false
 	return punch or grab
 
 
 func consume_punch() -> bool:
+	if str(_slot_actions.get("punch", "")) != "punch":
+		return false
 	var value := _punch_queued
 	_punch_queued = false
 	return value
 
 
 func consume_grab() -> bool:
+	if str(_slot_actions.get("grab", "")) != "grab":
+		return false
 	var value := _grab_queued
 	_grab_queued = false
 	return value
+
+
+## Generic queued-press consumer for equipped abilities (and any bound action).
+func consume_action_press(action_id: String) -> bool:
+	var slot := _slot_for_action(action_id)
+	if slot == "":
+		return false
+	var value := false
+	match slot:
+		"jump":
+			value = _jump_queued
+			_jump_queued = false
+		"punch":
+			value = _punch_queued
+			_punch_queued = false
+		"grab":
+			value = _grab_queued
+			_grab_queued = false
+		"dash":
+			value = _dash_queued
+			_dash_queued = false
+	return value
+
+
+func is_action_down(action_id: String) -> bool:
+	var slot := _slot_for_action(action_id)
+	return slot != "" and _slot_down_value(slot)
+
+
+func get_action_hold(action_id: String) -> bool:
+	return is_action_down(action_id)
+
+
+func drain_all_inputs() -> void:
+	_jump_queued = false
+	_punch_queued = false
+	_grab_queued = false
+	_dash_queued = false
+	_punch_charge_release = 0.0
+	_grab_charge_release = 0.0
+	_charge_release = 0.0
+	_punch_charge_t = 0.0
+	_grab_charge_t = 0.0
 
 
 func consume_punch_charge() -> float:
@@ -711,6 +866,8 @@ func set_role_ui(role: int) -> void:
 
 
 func consume_dash() -> bool:
+	if str(_slot_actions.get("dash", "")) != "dash":
+		return false
 	var v := _dash_queued
 	_dash_queued = false
 	return v
@@ -735,10 +892,33 @@ func set_status(dash_frac: float, attack_frac: float, arm_mode: int, can_switch_
 		queue_redraw()
 
 
+## Per-ability cooldown fractions (0 ready .. 1 just triggered) and Fly fuel.
+func set_ability_status(cooldowns: Dictionary, fuel := 1.0) -> void:
+	var changed := absf(clampf(fuel, 0.0, 1.0) - _ability_fuel) > 0.005
+	_ability_fuel = clampf(fuel, 0.0, 1.0)
+	for key in cooldowns.keys():
+		var id := str(key)
+		var value := clampf(float(cooldowns[key]), 0.0, 1.0)
+		if not _ability_cd_frac.has(id) or absf(float(_ability_cd_frac[id]) - value) > 0.005:
+			_ability_cd_frac[id] = value
+			changed = true
+	for id in _ability_cd_frac.keys():
+		if not cooldowns.has(id):
+			if absf(float(_ability_cd_frac[id])) > 0.005:
+				_ability_cd_frac[id] = 0.0
+				changed = true
+	if changed:
+		queue_redraw()
+
+
 func flash_denied(which: String) -> void:
 	var target := which
 	if which == "attack":
 		target = _last_action_pressed if _last_action_pressed in ["punch", "grab"] else "punch"
+	elif not _denied_flash.has(target):
+		var slot := _slot_for_action(which)
+		if slot != "":
+			target = slot
 	if not _denied_flash.has(target):
 		return
 	_denied_flash[target] = DENIED_FLASH_SECONDS
@@ -822,23 +1002,23 @@ func _nearest_action_at(pos: Vector2) -> StringName:
 	var jump_r := _jump_r
 	var dash_r := _dash_r
 	var d := pos.distance_to(_jump_center)
-	if d <= jump_r * HIT_RADIUS_SCALE:
+	if str(_slot_actions.get("jump", "")) != "" and d <= jump_r * HIT_RADIUS_SCALE:
 		best = &"jump"
 		best_score = d / maxf(jump_r, 1.0)
 	if _role_ui != 1:
 		d = pos.distance_to(_punch_center)
 		var score := d / maxf(_punch_r, 1.0)
-		if d <= _punch_r * HIT_RADIUS_SCALE and score < best_score:
+		if str(_slot_actions.get("punch", "")) != "" and d <= _punch_r * HIT_RADIUS_SCALE and score < best_score:
 			best = &"punch"
 			best_score = score
 		d = pos.distance_to(_grab_center)
 		score = d / maxf(_grab_r, 1.0)
-		if d <= _grab_r * HIT_RADIUS_SCALE and score < best_score:
+		if str(_slot_actions.get("grab", "")) != "" and d <= _grab_r * HIT_RADIUS_SCALE and score < best_score:
 			best = &"grab"
 			best_score = score
 	d = pos.distance_to(_dash_center)
 	var dash_score := d / maxf(dash_r, 1.0)
-	if d <= dash_r * HIT_RADIUS_SCALE and dash_score < best_score:
+	if str(_slot_actions.get("dash", "")) != "" and d <= dash_r * HIT_RADIUS_SCALE and dash_score < best_score:
 		best = &"dash"
 	return best
 
@@ -854,6 +1034,7 @@ func _touch_began(idx: int, pos: Vector2) -> void:
 	if action != &"":
 		# One finger owns an action until release. A second finger on the same
 		# control is consumed but never steals ownership and leaves it stuck.
+		var bound_action := str(_slot_actions.get(str(action), ""))
 		match action:
 			&"jump":
 				if _jump_touch == -1:
@@ -862,29 +1043,38 @@ func _touch_began(idx: int, pos: Vector2) -> void:
 					_jump_down = true
 					_jump_queued = true
 					_jump_pressed_visual = true
-					jump_pressed.emit()
+					if bound_action == "jump":
+						jump_pressed.emit()
+					elif bound_action != "":
+						ability_pressed.emit(StringName(bound_action))
 					MobileUX.haptic_light()
 			&"punch":
 				if _punch_touch == -1:
 					_last_action_pressed = "punch"
 					_punch_touch = idx
 					_punch_down = true
-					_punch_queued = _role_ui == 2 # hide-and-seek catch is instant
+					_punch_queued = _role_ui == 2 if bound_action == "punch" else true
 					_punch_pressed_visual = true
 					_punch_charge_t = 0.0
 					_punch_charge_release = 0.0
-					push_pressed.emit()
+					if bound_action == "punch":
+						push_pressed.emit()
+					elif bound_action != "" and bound_action != "grab":
+						ability_pressed.emit(StringName(bound_action))
 					MobileUX.haptic_light()
 			&"grab":
 				if _grab_touch == -1:
 					_last_action_pressed = "grab"
 					_grab_touch = idx
 					_grab_down = true
-					_grab_queued = _role_ui == 2 # hide-and-seek catch is instant
+					_grab_queued = _role_ui == 2 if bound_action == "grab" else true
 					_grab_pressed_visual = true
 					_grab_charge_t = 0.0
 					_grab_charge_release = 0.0
-					push_pressed.emit()
+					if bound_action == "grab":
+						push_pressed.emit()
+					elif bound_action != "" and bound_action != "punch":
+						ability_pressed.emit(StringName(bound_action))
 					MobileUX.haptic_light()
 			&"dash":
 				if _dash_touch == -1:
@@ -893,6 +1083,8 @@ func _touch_began(idx: int, pos: Vector2) -> void:
 					_dash_down = true
 					_dash_queued = true
 					_dash_pressed_visual = true
+					if bound_action != "dash" and bound_action != "":
+						ability_pressed.emit(StringName(bound_action))
 					MobileUX.haptic_medium()
 		# Gameplay owns the touch until release but never turns it into a layout
 		# edit. Layout changes are explicit in Settings > Edit controls.
@@ -950,7 +1142,7 @@ func _touch_ended(idx: int) -> void:
 		_jump_pressed_visual = false
 	elif idx == _punch_touch:
 		_punch_touch = -1
-		if _punch_down and _role_ui == 0:
+		if _punch_down and _role_ui == 0 and str(_slot_actions.get("punch", "")) == "punch":
 			_punch_queued = true
 			_punch_charge_release = clampf(_punch_charge_t / 0.85, 0.0, 1.0)
 		_punch_down = false
@@ -958,7 +1150,7 @@ func _touch_ended(idx: int) -> void:
 		_punch_charge_t = 0.0
 	elif idx == _grab_touch:
 		_grab_touch = -1
-		if _grab_down and _role_ui == 0:
+		if _grab_down and _role_ui == 0 and str(_slot_actions.get("grab", "")) == "grab":
 			_grab_queued = true
 			_grab_charge_release = clampf(_grab_charge_t / 0.85, 0.0, 1.0)
 		_grab_down = false
@@ -1019,32 +1211,48 @@ func _draw() -> void:
 	if _joy_knob_tex != null:
 		draw_texture_rect(_joy_knob_tex, knob_rect, false, Color(1, 1, 1, op_j))
 
-	# Jump button
-	_draw_action_button("jump", _jump_rect, _jump_tex, _jump_pressed_visual, op_b)
+	# Jump slot (may hold Jump or an equipped ability)
+	var jump_action := str(_slot_actions.get("jump", ""))
+	if jump_action != "":
+		_draw_action_button("jump", _jump_rect, _slot_texture("jump"), _jump_pressed_visual, op_b,
+			_slot_cooldown("jump"), _slot_accent("jump"), AbilitiesLib.is_ability(jump_action))
 
 	# The four touch actions are always visible; Punch and Grab are distinct.
 	if _role_ui != 1:
-		_draw_action_button("punch", _punch_rect, _punch_tex, _punch_pressed_visual, op_b,
-			_attack_cd_frac if _arm_mode == 0 else 0.0)
-		if _punch_down and _role_ui == 0:
-			# Punch owns its charge ring; Grab cannot change it.
-			var f := clampf(_punch_charge_t / 0.85, 0.0, 1.0)
-			var ring_color := Color(1.0, 1.0 - 0.7 * f, 0.2, 0.95)
-			var action_r := _punch_r
-			draw_arc(_punch_center, action_r * 1.13, -PI * 0.5, -PI * 0.5 + TAU * f, 40, ring_color, 5.0, true)
+		var punch_action := str(_slot_actions.get("punch", ""))
+		if punch_action != "":
+			_draw_action_button("punch", _punch_rect, _slot_texture("punch"), _punch_pressed_visual, op_b,
+				_slot_cooldown("punch"), _slot_accent("punch"), AbilitiesLib.is_ability(punch_action))
+			if _punch_down and _role_ui == 0 and punch_action == "punch":
+				# Punch owns its charge ring; Grab cannot change it.
+				var f := clampf(_punch_charge_t / 0.85, 0.0, 1.0)
+				var ring_color := Color(1.0, 1.0 - 0.7 * f, 0.2, 0.95)
+				var action_r := _punch_r
+				draw_arc(_punch_center, action_r * 1.13, -PI * 0.5, -PI * 0.5 + TAU * f, 40, ring_color, 5.0, true)
 
-	if _role_ui != 1:
-		_draw_action_button("grab", _grab_rect, _grab_tex, _grab_pressed_visual, op_b,
-			_attack_cd_frac if _arm_mode == 1 else 0.0)
-		if _grab_down and _role_ui == 0:
-			var f := clampf(_grab_charge_t / 0.85, 0.0, 1.0)
-			var ring_color := Color(1.0, 1.0 - 0.7 * f, 0.2, 0.95)
-			var action_r := _grab_r
-			draw_arc(_grab_center, action_r * 1.13, -PI * 0.5, -PI * 0.5 + TAU * f, 40, ring_color, 5.0, true)
+		var grab_action := str(_slot_actions.get("grab", ""))
+		if grab_action != "":
+			_draw_action_button("grab", _grab_rect, _slot_texture("grab"), _grab_pressed_visual, op_b,
+				_slot_cooldown("grab"), _slot_accent("grab"), AbilitiesLib.is_ability(grab_action))
+			if _grab_down and _role_ui == 0 and grab_action == "grab":
+				var f := clampf(_grab_charge_t / 0.85, 0.0, 1.0)
+				var ring_color := Color(1.0, 1.0 - 0.7 * f, 0.2, 0.95)
+				var action_r := _grab_r
+				draw_arc(_grab_center, action_r * 1.13, -PI * 0.5, -PI * 0.5 + TAU * f, 40, ring_color, 5.0, true)
 
-	# Dash button
-	var dash_color := Color(1.0, 0.75, 0.15) if _dash_cd_frac <= 0.0 else Color(0.55, 0.5, 0.4)
-	_draw_action_button("dash", _dash_rect, _dash_tex, _dash_pressed_visual, op_b, _dash_cd_frac, dash_color)
+	# Dash slot
+	var dash_action := str(_slot_actions.get("dash", ""))
+	if dash_action != "":
+		_draw_action_button("dash", _dash_rect, _slot_texture("dash"), _dash_pressed_visual, op_b,
+			_slot_cooldown("dash"), _slot_accent("dash"), AbilitiesLib.is_ability(dash_action))
+
+	# Fly fuel ring on whichever slot holds Fly.
+	for slot in AbilitiesLib.SLOT_NAMES:
+		if str(_slot_actions.get(slot, "")) == "fly" and _ability_fuel < 0.995:
+			var c := _slot_center_value(slot)
+			var rr := _control_radius(slot) * 0.72
+			draw_arc(c, rr, -PI * 0.5, -PI * 0.5 + TAU * clampf(_ability_fuel, 0.0, 1.0), 32,
+				Color(0.55, 0.95, 1.0, 0.9), 3.0, true)
 	if edit_mode:
 		_draw_edit_overlay()
 
@@ -1077,13 +1285,14 @@ func _draw_reposition_feedback() -> void:
 		draw_arc(center, radius * (1.23 if dragging else 1.13), -PI * 0.5, -PI * 0.5 + TAU * progress, 48, ring_color, 5.0 if dragging else 3.0, true)
 
 
-func _draw_action_button(control_name: String, rect: Rect2, texture: Texture2D, down: bool, opacity: float, cooldown: float = 0.0, base_color: Color = Color(1, 1, 1, 1)) -> void:
+func _draw_action_button(control_name: String, rect: Rect2, texture: Texture2D, down: bool, opacity: float, cooldown: float = 0.0, base_color: Color = Color(1, 1, 1, 1), custom_accent := false) -> void:
 	var accent := base_color
-	match control_name:
-		"jump": accent = Color(0.12, 0.88, 0.92)
-		"punch": accent = Color(1.0, 0.27, 0.56)
-		"grab": accent = Color(1.0, 0.76, 0.18)
-		"dash": accent = Color(1.0, 0.68, 0.12)
+	if not custom_accent:
+		match control_name:
+			"jump": accent = Color(0.12, 0.88, 0.92)
+			"punch": accent = Color(1.0, 0.27, 0.56)
+			"grab": accent = Color(1.0, 0.76, 0.18)
+			"dash": accent = Color(1.0, 0.68, 0.12)
 	var radius := minf(rect.size.x, rect.size.y) * 0.5
 	var press_offset := Vector2(0.0, radius * PRESS_TRAVEL_FRACTION) if down else Vector2.ZERO
 	var draw_rect := _scaled_rect(rect, 0.94 if down else 1.0)

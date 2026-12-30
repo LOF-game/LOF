@@ -173,6 +173,8 @@ var _double_jump_flip_elapsed := 0.0
 const DOUBLE_JUMP_FLIP_DURATION := 0.62
 var _net_dash := false
 var _net_water := false
+var _ability_fx_state: Dictionary = {}
+var _vortex_spin_t := 0.0
 
 static var _recolor_shader: Shader
 static var _outline_material: ShaderMaterial
@@ -748,6 +750,50 @@ func play_jump(double_jump: bool) -> void:
 		animator.trigger_jump(double_jump)
 	if double_jump:
 		_start_double_jump_flip()
+
+
+## Ability pose/visual state entry point. `state` is one of:
+##   ground_hit: "start" (hop windup), "slam" (dive), "impact" (land crouch), "cancel"
+##   fly: "on"/"off" (extinguisher-hold pose)
+##   barrier: "on"/"off"/"break"
+##   vortex: "cast" (spin)
+##   surge: "on"/"off" (aura run)
+func play_ability(action_id: String, state_name: String) -> void:
+	if action_id == "":
+		return
+	_ability_fx_state[action_id] = state_name
+	if animator == null:
+		return
+	match action_id:
+		"ground_hit":
+			match state_name:
+				"start":
+					animator.trigger_ability(&"ground_hit_hop")
+				"slam":
+					animator.trigger_ability(&"ground_hit_slam")
+				"impact":
+					animator.trigger_ability(&"ground_hit_land")
+				_:
+					animator.clear_ability_action()
+		"fly":
+			if state_name == "on":
+				animator.in_ability_fly = true
+			else:
+				animator.in_ability_fly = false
+		"vortex":
+			if state_name == "cast":
+				_vortex_spin_t = 0.0
+				animator.trigger_ability(&"vortex_spin")
+			else:
+				animator.clear_ability_action()
+		"barrier":
+			# Pose handled by the shell mesh; nothing to trigger here.
+			pass
+		"surge":
+			# Pose handled by the ring mesh + speed; nothing to trigger here.
+			pass
+		_:
+			pass
 
 
 func _start_double_jump_flip() -> void:

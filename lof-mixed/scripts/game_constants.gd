@@ -136,6 +136,32 @@ const DASH_SPEED := 16.5
 const DASH_TIME := 0.18
 const DASH_COOLDOWN := 2.35
 
+## Equippable abilities. The host recomputes every impact from these values.
+const ABILITY_TAP_GRACE := 0.14
+const GROUND_HIT_HOP_VELOCITY := 8.4
+const GROUND_HIT_SLAM_SPEED := 30.0
+const GROUND_HIT_RADIUS := 4.2
+const GROUND_HIT_FORCE := 15.5
+const GROUND_HIT_LIFT := 5.8
+const GROUND_HIT_COOLDOWN := 3.0
+const GROUND_HIT_AIR_LOCK := 0.22
+const FLY_RISE_SPEED := 5.8
+const FLY_MAX_RISE_SPEED := 6.8
+const FLY_FUEL := 2.8
+const FLY_RECHARGE := 0.5
+const FLY_COOLDOWN := 1.4
+const BARRIER_DURATION := 7.0
+const BARRIER_COOLDOWN := 8.0
+const VORTEX_RADIUS := 4.8
+const VORTEX_PULL_FORCE := 10.5
+const VORTEX_COOLDOWN := 6.5
+const VORTEX_DURATION := 0.45
+const SURGE_DURATION := 4.5
+const SURGE_COOLDOWN := 9.0
+const SURGE_SPEED_MULT := 1.36
+const SURGE_JUMP_MULT := 1.16
+const ABILITY_MIN_REQUEST_INTERVAL := 0.18
+
 ## Host-authoritative shoulder/body contact. This is deliberately a light,
 ## mostly-horizontal reaction: readable enough to feel physical, but far below a
 ## punch and never a replacement for competitive arm combat.

@@ -59,6 +59,10 @@ var in_celebrating := false
 var in_alive := true
 var in_dash := false                 # explicit gameplay state; speed alone never selects Dash
 var in_water := false                # drives dedicated float/swim posing and flutter kicks
+var in_ability_fly := false          # fly hold: looking-down extinguisher pose
+var _ability_act: StringName = &""   # one-off ability animation action
+var _ability_act_t := 0.0
+var _ability_act_dur := 0.0
 
 # ---- outputs / debug ---------------------------------------------------------
 var state: StringName = &"idle"
@@ -244,6 +248,28 @@ func is_shoulder_contact_active() -> bool:
 	return Time.get_ticks_msec() < _shoulder_until_ms
 
 
+## One-shot ability animation (ground hit hop/slam/land, vortex spin).
+## Reuses the existing `_act` action slot so it never overlaps punches/grabs.
+func trigger_ability(st: StringName) -> void:
+	if st == &"":
+		return
+	_ability_act = st
+	_ability_act_t = 0.0
+	var dur := 0.55
+	match st:
+		&"ground_hit_hop": dur = 0.30
+		&"ground_hit_slam": dur = 0.45
+		&"ground_hit_land": dur = 0.25
+		&"vortex_spin": dur = 0.45
+	_ability_act_dur = dur
+
+
+func clear_ability_action() -> void:
+	_ability_act = &""
+	_ability_act_t = 0.0
+	_ability_act_dur = 0.0
+
+
 func on_grab_links(holding: int, held_by: int, phase: int) -> void:
 	if holding != in_holding or phase != in_phase:
 		_grab_phase_age = 0.0 if holding != 0 else -1.0
@@ -260,6 +286,10 @@ func on_grab_links(holding: int, held_by: int, phase: int) -> void:
 
 func reset() -> void:
 	_act = &""
+	_ability_act = &""
+	_ability_act_t = 0.0
+	_ability_act_dur = 0.0
+	in_ability_fly = false
 	throw_t = -1.0
 	follow_t = -1.0
 	lift_p = 0.0
@@ -383,6 +413,10 @@ func _land_hit_events(dt: float) -> void:
 		_act_t += dt
 		if _act_t >= _act_dur:
 			_act = &""
+	if _ability_act != &"":
+		_ability_act_t += dt
+		if _ability_act_t >= _ability_act_dur:
+			_ability_act = &""
 	if throw_t >= 0.0:
 		throw_t += dt
 		if in_holding == 0 and throw_t > 0.15:
@@ -786,6 +820,26 @@ func _compute_targets(dt: float) -> void:
 			_tg[C.H_NOD] = 0.04 + 0.08 * tug
 			_tg[C.TWIST] += clampf(toward.x * 0.04, -0.18, 0.18)
 			_k = 19.0
+		elif _ability_act != &"":
+			st = _ability_action_targets(st)
+		elif in_ability_fly:
+			# Fly hold: looking-down extinguisher pose. Torso leans forward,
+			# head looks down, arms sweep down as if gripping a canister.
+			st = &"fly"
+			var fly_phase := sin(_time * 6.0)
+			_tg[C.LEAN] = 0.45
+			_tg[C.CROUCH] = 0.15
+			_tg[C.H_NOD] = 0.30 + 0.08 * fly_phase
+			_tg[C.AL_FWD] = 0.30 + 0.15 * fly_phase
+			_tg[C.AR_FWD] = 0.30 - 0.15 * fly_phase
+			_tg[C.AL_DOWN] = 0.75
+			_tg[C.AR_DOWN] = 0.75
+			_tg[C.AL_OUT] = 0.10
+			_tg[C.AR_OUT] = 0.10
+			_tg[C.AL_ELB] = 0.9
+			_tg[C.AR_ELB] = 0.9
+			_tg[C.TWIST] = -0.10 * fly_phase
+			_k = 22.0
 		elif _act != &"" and not is_shoulder_contact_active():
 			st = _action_targets(st)
 
@@ -1001,6 +1055,56 @@ func _action_targets(st: StringName) -> StringName:
 			_tg[C.TWIST] = s * (0.12 * coil - 0.16 * r)
 			_tg[C.H_NOD] = 0.1 * r
 			_k = 18.0
+	return st
+
+
+## Pose targets for one-off ability animations.
+func _ability_action_targets(st: StringName) -> StringName:
+	var p := clampf(_ability_act_t / maxf(_ability_act_dur, 0.01), 0.0, 1.0)
+	match _ability_act:
+		&"ground_hit_hop":
+			st = &"ground_hit_hop"
+			var coil := smoothstep(0.0, 0.5, p)
+			_tg[C.CROUCH] = 0.45 * coil
+			_tg[C.LEAN] = 0.10 * coil
+			_tg[C.H_NOD] = -0.20 * coil
+			_tg[C.AL_DOWN] = 0.2 + 0.5 * coil
+			_tg[C.AR_DOWN] = 0.2 + 0.5 * coil
+			_tg[C.AL_FWD] = 0.6 * (1.0 - coil)
+			_tg[C.AR_FWD] = 0.6 * (1.0 - coil)
+			_k = 22.0
+		&"ground_hit_slam":
+			st = &"ground_hit_slam"
+			var drive := smoothstep(0.0, 0.3, p) * (1.0 - smoothstep(0.6, 1.0, p))
+			_tg[C.LEAN] = 0.55 * drive
+			_tg[C.CROUCH] = 0.05
+			_tg[C.H_NOD] = -0.45 * drive
+			_tg[C.AL_FWD] = 0.9 * drive
+			_tg[C.AR_FWD] = -0.9 * drive
+			_tg[C.AL_DOWN] = 0.1
+			_tg[C.AR_DOWN] = 0.1
+			_k = 26.0
+		&"ground_hit_land":
+			st = &"ground_hit_land"
+			var land := smoothstep(0.0, 0.4, p) * (1.0 - smoothstep(0.7, 1.0, p))
+			_tg[C.CROUCH] = 0.55 * land
+			_tg[C.LEAN] = 0.15 * land
+			_tg[C.H_NOD] = -0.25 * land
+			_tg[C.AL_OUT] = 0.7 * land
+			_tg[C.AR_OUT] = 0.7 * land
+			_tg[C.AL_ELB] = 0.9 * land
+			_tg[C.AR_ELB] = 0.9 * land
+			_k = 24.0
+		&"vortex_spin":
+			st = &"vortex_spin"
+			_tg[C.TWIST] = sin(_time * 20.0) * 0.6
+			_tg[C.LEAN] = 0.15
+			_tg[C.CROUCH] = 0.08
+			_tg[C.AL_OUT] = 0.6
+			_tg[C.AR_OUT] = 0.6
+			_tg[C.AL_ELB] = 0.5
+			_tg[C.AR_ELB] = 0.5
+			_k = 20.0
 	return st
 
 

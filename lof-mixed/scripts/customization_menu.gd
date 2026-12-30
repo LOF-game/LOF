@@ -12,7 +12,9 @@ const GameConstants := preload("res://scripts/game_constants.gd")
 const Scenery := preload("res://scripts/scenery.gd")
 const VisualsScript := preload("res://scripts/character/contender_visuals.gd")
 const AccessoriesLib := preload("res://scripts/accessories.gd")
+const AbilitiesLib := preload("res://scripts/abilities.gd")
 const CoinBadge := preload("res://scripts/coin_badge.gd")
+const Tokens := preload("res://scripts/ui_tokens.gd")
 
 const MIN_PANEL_SIZE := Vector2(760, 540)
 
@@ -189,11 +191,13 @@ func _build() -> void:
 	tab_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tab_scroll.add_child(tab_row)
 	var pages: Array[Control] = []
-	for i in 4:
+	for i in 5:
 		var page := UIKit.vbox(6)
 		page.name = "CustomizePage%d" % i
 		page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		page.visible = i == 0
+		# Top margin so tab contents don't butt against the tab strip.
+		page.add_theme_constant_override("margin_top", Tokens.SPACE_S)
 		right.add_child(page)
 		pages.append(page)
 
@@ -201,10 +205,11 @@ func _build() -> void:
 	var colors_page: VBoxContainer = pages[1]
 	var acc_page: VBoxContainer = pages[2]
 	var progress_page: VBoxContainer = pages[3]
+	var abilities_page: VBoxContainer = pages[4]
 
-	var tab_keys := ["custom_tab_profile", "custom_tab_colors", "custom_tab_accessories", "custom_tab_progress"]
+	var tab_keys := ["custom_tab_profile", "custom_tab_colors", "custom_tab_accessories", "custom_tab_abilities", "custom_tab_progress"]
 	var show_tab := func(index: int) -> void:
-		_preview_small = index == 2
+		_preview_small = index == 2 or index == 4
 		_apply_preview_size()
 		for i in pages.size():
 			pages[i].visible = i == index
@@ -212,14 +217,14 @@ func _build() -> void:
 			var b := tab_row.get_child(i) as Button
 			if b == null:
 				continue
-			Cartoon.apply_tab_style(b, i == index, 22)
+			Cartoon.apply_tab_style(b, i == index, 16)
 	_custom_show_tab = show_tab
 	for i in tab_keys.size():
-		var tab := Cartoon.flat_button(GameManager.t(tab_keys[i]), show_tab.bind(i), Cartoon.ROLE_GHOST, Vector2(0, 44))
+		var tab := Cartoon.flat_button(GameManager.t(tab_keys[i]), show_tab.bind(i), Cartoon.ROLE_GHOST, Vector2(0, 36))
 		tab.name = "CustomizeTab%d" % i
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		# Readable tab labels: taller pill, larger type, minimal inner padding.
-		Cartoon.apply_tab_style(tab, i == 0, 22)
+		# Compact tabs: shorter pill, smaller type so more tabs fit on a row.
+		Cartoon.apply_tab_style(tab, i == 0, 16)
 		tab_row.add_child(tab)
 
 	profile_page.add_child(Cartoon.icon_label(GameManager.t("your_name"), "edit", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
@@ -305,11 +310,94 @@ func _build() -> void:
 	progress_page.add_child(Cartoon.wrapped_label(wins_text, 14))
 	progress_page.add_child(Cartoon.wrapped_label(GameManager.t("progress_excludes_practice"), 13, Color(1, 1, 1, 0.7)))
 
+	# ---- Abilities tab: equip up to 4 action buttons (joystick stays fixed).
+	abilities_page.add_child(Cartoon.icon_label(GameManager.t("abilities"), "target", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
+	var ability_grid = GridContainer.new()
+	ability_grid.columns = 2 if get_viewport().get_visible_rect().size.x >= 700.0 else 1
+	ability_grid.add_theme_constant_override("h_separation", 10)
+	ability_grid.add_theme_constant_override("v_separation", 10)
+	abilities_page.add_child(ability_grid)
+	_refresh_abilities_tab(ability_grid)
+
+
+
 	# Save/Reset were moved to the widget footer above: keeping them outside
 	# the scrolling pages makes them reachable from the long Colors tab too.
 
 	add_child(UIKit.fullscreen_panel(panel))
 	UIKit.add_fade_in(panel)
+
+
+## Abilities tab: build/refresh the equip grid. Each card shows one ability
+## with its icon, name, owned/free badge and an action button (no description).
+func _refresh_abilities_tab(ability_grid: Control) -> void:
+	for child in ability_grid.get_children():
+		child.queue_free()
+	var equipped: Array[String] = SaveManager.equipped_actions
+	var owned: Array[String] = SaveManager.owned_abilities
+	var slot_map: Dictionary = SaveManager.action_slot_map()
+	for it in AbilitiesLib.ITEMS:
+		var id := str(it["id"])
+		var is_owned := owned.has(id)
+		var is_equipped := equipped.has(id)
+		var slot: String = str(slot_map.get(id, ""))
+		var can_buy: bool = AbilitiesLib.TEST_FREE or SaveManager.coins >= int(it.get("price", 0))
+		# Card: a cream-filled rounded tile with icon + name + badge + action.
+		var card := Cartoon.panel(Color(0.16, 0.14, 0.24, 0.9), Tokens.RADIUS_CARD, Tokens.SPACE_S, Tokens.PURPLE_DARK, 1, 0)
+		card.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+		card.custom_minimum_size = Vector2(0, 100)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var cbox := UIKit.hbox(10)
+		cbox.add_theme_constant_override("margin_left", Tokens.SPACE_S)
+		cbox.add_theme_constant_override("margin_right", Tokens.SPACE_S)
+		cbox.add_theme_constant_override("margin_top", Tokens.SPACE_XS)
+		cbox.add_theme_constant_override("margin_bottom", Tokens.SPACE_XS)
+		card.add_child(cbox)
+		# Icon glyph centered left.
+		var glyph := Cartoon.icon_rect(it.get("icon", "star"), 34, AbilitiesLib.color_of(id))
+		glyph.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		glyph.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		cbox.add_child(glyph)
+		# Name centered, expands.
+		var name_lbl := Cartoon.label(GameManager.t(str(it.get("key", id))), 16, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cbox.add_child(name_lbl)
+		# Badge: owned / equipped / free / price.
+		var badge_txt := ""
+		if is_equipped:
+			badge_txt = GameManager.t("ability_owned") + (" [" + slot + "]" if slot != "" else "")
+		elif is_owned:
+			badge_txt = GameManager.t("ability_owned")
+		else:
+			badge_txt = GameManager.t("ability_free") if AbilitiesLib.TEST_FREE else str(int(it.get("price", 0))) + " coins"
+		var badge := Cartoon.label(badge_txt, 12, Tokens.YELLOW if is_equipped else (Tokens.LILAC if is_owned else Tokens.CREAM), HORIZONTAL_ALIGNMENT_RIGHT)
+		badge.size_flags_horizontal = Control.SIZE_SHRINK_END
+		cbox.add_child(badge)
+		# Action button: Equip / Unequip / Unlock.
+		var action := Cartoon.button("", Callable(), Cartoon.STYLE_PRIMARY, Vector2(0, 40))
+		action.size_flags_horizontal = Control.SIZE_SHRINK_END
+		if is_equipped:
+			action.text = GameManager.t("unequip")
+			action.disabled = false
+		elif is_owned:
+			action.text = GameManager.t("equip")
+			action.disabled = len(equipped) >= AbilitiesLib.MAX_EQUIPPED
+		else:
+			action.text = GameManager.t("unlock")
+			action.disabled = not can_buy
+		action.pressed.connect(func():
+			var r: String = ""
+			if is_equipped:
+				r = SaveManager.unequip_action(id)
+			elif is_owned:
+				r = SaveManager.equip_action(id)
+			else:
+				r = SaveManager.buy_ability(id)
+			if r == "" or r == "equipped" or r == "unequipped" or r == "owned" or r == "full":
+				_refresh_abilities_tab(ability_grid)
+		)
+		cbox.add_child(action)
+		ability_grid.add_child(card)
 
 
 ## Save/Reset sit as a compact pair on the end edge (Save right-adjacent),
