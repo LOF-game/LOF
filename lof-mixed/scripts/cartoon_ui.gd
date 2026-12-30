@@ -1154,7 +1154,14 @@ static func _sync_centered_content(b: Button) -> void:
 		var icon_color: Color = b.get_theme_color(icon_state)
 		if icon_color.a <= 0.0:
 			icon_color = icon_colors.get(icon_state, icon_colors.get("icon_normal_color", Color.WHITE))
-		icon_rect.modulate = icon_color
+		if str(b.get_meta("cc_icon_name", "")) == "coin":
+			# The bundled coin is coloured artwork, not a white SVG glyph.
+			# Multiplying it by the button's dark icon tint turns it into a
+			# featureless black circle; preserve the artwork and only fade it
+			# when the button itself is disabled.
+			icon_rect.modulate = Color(1, 1, 1, icon_color.a)
+		else:
+			icon_rect.modulate = icon_color
 
 
 static func _button_icon_texture(icon_name: String, rtl: bool) -> Texture2D:
