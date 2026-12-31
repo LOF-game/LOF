@@ -36,6 +36,10 @@ check("customization preview layout supports compact stacking", "body.vertical =
 check("results screen uses compact typography and flexible width", "_is_compact" in results and "title.custom_minimum_size = Vector2(0, 0)" in results)
 check("map picker uses a responsive scrollable card grid with complete 16:9 thumbnails", all(x in read("scripts/map_picker.gd") for x in ["GridContainer.new()", "touch_scroll_container.gd", "func _apply_layout(", "func _refresh_highlight()", "THUMB_DIR", "Cartoon.STYLE_PRIMARY", "Cartoon.STYLE_NORMAL"]))
 check("customization content can scroll when stacked on short screens", 'var body_scroll := preload("res://scripts/touch_scroll_container.gd").new()' in custom and "body_scroll.add_child(body)" in custom)
+check("abilities tab offers an ability wiki overlay covering every equippable action", all(x in custom for x in ["AbilityWikiButton", "func _open_ability_wiki()", "_close_ability_wiki()", "AbilityWikiOverlay", "_wiki_card(", "AbilitiesLib.ITEMS", "AbilitiesLib.BASE_ACTIONS"]))
+locale = read("scripts/locale.gd")
+wiki_keys = ["ability_wiki", "ability_wiki_title", "ability_wiki_intro", "wiki_meta_tap_cd", "wiki_meta_hold_cd", "wiki_meta_tap", "wiki_meta_tap_hold", "core_jump_desc", "core_punch_desc", "core_grab_desc", "core_dash_desc"]
+check("ability wiki strings are localized in English and Arabic", all(locale.count(f'"{key}":') == 2 for key in wiki_keys))
 
 from invariant_test_utils import register_checks, run_checks
 

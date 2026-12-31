@@ -80,7 +80,7 @@ func _build() -> void:
 	# and the last settings row never sit on top of a pin.
 	Cartoon.set_panel_margins(
 		panel,
-		84.0 if compact else 92.0,
+		42.0 if compact else 46.0,
 		Tokens.SPACE_L if compact else 38.0,
 		68.0 if compact else 76.0,
 		Tokens.SPACE_L if compact else 38.0
@@ -105,7 +105,7 @@ func _build() -> void:
 		300.0,
 		1320.0 if two_column else Tokens.PLAY_PANEL_MAX_WIDTH
 	)
-	var box := UIKit.vbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S + 4)
+	var box := UIKit.vbox(Tokens.SPACE_S if not compact else 6)
 	panel.add_child(box)
 
 	var compact_header := view_width < 560.0
@@ -115,8 +115,15 @@ func _build() -> void:
 	# corner in English and Arabic while the labels manage their own direction.
 	var header := BoxContainer.new()
 	header.layout_direction = Control.LAYOUT_DIRECTION_LTR
-	header.add_theme_constant_override("separation", 8)
+	header.add_theme_constant_override("separation", 4)
 	var screen_title := Cartoon.title(GameManager.t("settings"), 26 if compact_header else (34 if narrow_header else 42))
+	# Strip the title label's outline/shadow padding so it sits flush with the
+	# header row instead of carrying extra visual margins.
+	screen_title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	screen_title.add_theme_constant_override("outline_size", 0)
+	screen_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	screen_title.add_theme_constant_override("shadow_offset_x", 0)
+	screen_title.add_theme_constant_override("shadow_offset_y", 0)
 	header.add_child(screen_title)
 	header.add_child(UIKit.spacer())
 	# Icon-only reset: the circular danger button carries the same "reset all"
@@ -142,32 +149,55 @@ func _build() -> void:
 	header.add_child(reset_button)
 	var back_button := Cartoon.back_button(_close)
 	back_button.name = "SettingsBack"
+	# Halve the internal content padding of the back/reset buttons so their
+	# glyphs sit tighter inside the header controls.
+	for header_btn: Button in [reset_button, back_button]:
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			var hsb: StyleBox = header_btn.get_theme_stylebox(state)
+			if hsb != null:
+				hsb.content_margin_left = floorf(hsb.content_margin_left * 0.5)
+				hsb.content_margin_right = floorf(hsb.content_margin_right * 0.5)
+				hsb.content_margin_top = floorf(hsb.content_margin_top * 0.5)
+				hsb.content_margin_bottom = floorf(hsb.content_margin_bottom * 0.5)
 	header.add_child(back_button)
 	box.add_child(header)
 
-	# Category shortcuts are real page tabs: one dedicated page per category
-	# instead of one giant scrolling catalogue.
-	var nav := GridContainer.new()
-	# Textured pills have a deliberately generous internal margin. Use fewer
-	# columns on tablet widths so long English/Arabic labels never spill outside.
-	# One column below 760 keeps the strip (and the panel) inside a 640px window.
-	nav.columns = 1 if view_width < 760.0 else (2 if view_width < 900.0 else 3)
-	nav.add_theme_constant_override("h_separation", 6)
-	nav.add_theme_constant_override("v_separation", 6)
+	# Thin separator under the header row so the title/back/reset group is
+	# visually split from the tabs and settings content below.
+	var header_line := ColorRect.new()
+	header_line.color = Color(1, 1, 1, 0.35)
+	header_line.custom_minimum_size = Vector2(0, 1)
+	header_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(header_line)
+
+	# Category tabs: single row, icons only. The active tab shows its icon +
+	# label; inactive tabs stay icon-only to save space.
+	var nav := UIKit.hbox(8)
+	nav.name = "SettingsNav"
 	var category_keys := ["graphics", "audio", "voice", "controls", "gameplay", "accessibility"]
 	for i in category_keys.size():
-		var rtl := GameManager.is_rtl()
-		var nav_button := Cartoon.button(GameManager.t(category_keys[i]), _jump_to_section.bind(i), Cartoon.STYLE_GHOST, Vector2(0, 46), str(SECTION_ICONS.get(category_keys[i], "")))
-		nav_button.set_meta("section_icon", str(SECTION_ICONS.get(category_keys[i], "")))
-		# Arabic category names are longer than the pill can hold at the
-		# default 20pt; the smaller face keeps the label inside the capsule.
-		nav_button.add_theme_font_size_override("font_size", 17 if rtl else 22)
-		nav_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var icon_name := str(SECTION_ICONS.get(category_keys[i], ""))
+		var nav_button := Cartoon.button("", _jump_to_section.bind(i), Cartoon.STYLE_GHOST, Vector2(0, 46), icon_name)
+		nav_button.set_meta("section_icon", icon_name)
+		nav_button.set_meta("section_key", category_keys[i])
+		nav_button.set_meta("nav_min_x", nav_button.custom_minimum_size.x)
+		nav_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		nav_button.clip_text = true
 		nav_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		nav_button.text = ""
+		Cartoon._sync_centered_content(nav_button)
 		nav.add_child(nav_button)
 		_nav_buttons.append(nav_button)
 	box.add_child(nav)
+
+	# Noticeable white rule under the tab strip separating it from the page.
+	var tabs_line := ColorRect.new()
+	tabs_line.color = Color(1, 1, 1, 0.85)
+	tabs_line.custom_minimum_size = Vector2(0, 2)
+	tabs_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(tabs_line)
 
 	for i in category_keys.size():
 		var page := _build_page(str(category_keys[i]), view_width)
@@ -511,16 +541,34 @@ func _set_active_section(index: int) -> void:
 		var b := _nav_buttons[i]
 		var active := i == index
 		Cartoon._style_button(b, Cartoon.STYLE_PRIMARY if active else Cartoon.STYLE_GHOST, true)
-		# Primary buttons use a display-size font; the nav is a compact strip.
-		# The active tab swaps its category icon for a CHECK so the label has
-		# enough room inside the hand-painted yellow pill. Arabic labels are
-		# longer, so the whole strip uses a smaller face to stay inside the pill.
-		var rtl := GameManager.is_rtl()
-		if rtl:
-			b.add_theme_font_size_override("font_size", 17 if active else 18)
+		# Tabs are icon-only by default; the active tab reveals its label next
+		# to the icon. Inactive tabs stay as plain icons to keep the strip compact.
+		if active:
+			b.text = GameManager.t(str(b.get_meta("section_key", "")))
+			b.add_theme_font_size_override("font_size", 16)
 		else:
-			b.add_theme_font_size_override("font_size", 20 if active else 22)
-		Cartoon.set_icon(b, "check" if active else str(b.get_meta("section_icon", "")))
+			b.text = ""
+			b.add_theme_font_size_override("font_size", 14)
+		Cartoon.set_icon(b, str(b.get_meta("section_icon", "")))
+		# Let the active tab grow to fit its icon + label instead of staying at
+		# the square icon-only minimum and clipping the text. Must be applied
+		# after set_icon(): first-time install resets clip_text to true.
+		b.clip_text = not active
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if not active else TextServer.OVERRUN_NO_TRIMMING
+		Cartoon._sync_centered_content(b)
+		var base_w := float(b.get_meta("nav_min_x", 56.0))
+		if active:
+			var font := b.get_theme_font("font")
+			var fs := b.get_theme_font_size("font_size")
+			var text_w := font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if font != null else 0.0
+			var icon_rect := b.get_meta("cc_icon_rect", null) as TextureRect
+			var icon_w := icon_rect.custom_minimum_size.x if icon_rect != null and is_instance_valid(icon_rect) else 0.0
+			var sep := float(b.get_theme_constant("h_separation"))
+			var pad_x := float(b.get_meta("cc_pad_x", 0))
+			b.custom_minimum_size.x = maxf(base_w, ceil(text_w + icon_w + sep + pad_x * 2.0 + 6.0))
+		else:
+			b.custom_minimum_size.x = base_w
+		b.reset_size()
 
 
 func _preset_description_key(preset: int) -> String:

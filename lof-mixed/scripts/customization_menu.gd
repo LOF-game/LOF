@@ -15,6 +15,7 @@ const AccessoriesLib := preload("res://scripts/accessories.gd")
 const AbilitiesLib := preload("res://scripts/abilities.gd")
 const CoinBadge := preload("res://scripts/coin_badge.gd")
 const Tokens := preload("res://scripts/ui_tokens.gd")
+const SHIELD_SHADER := preload("res://assets/shaders/shield_bubble.gdshader")
 
 const MIN_PANEL_SIZE := Vector2(760, 540)
 
@@ -53,6 +54,11 @@ var _color_picker_btn: ColorPickerButton
 var _actions_row: BoxContainer = null
 var _save_action: Button = null
 var _reset_action: Button = null
+var _preview_fx_root: Node3D = null
+var _preview_showcase_token := 0
+var _preview_showcase_active := false
+var _preview_showcase_tween: Tween = null
+var _wiki_overlay: Control = null
 
 
 func _ready() -> void:
@@ -72,8 +78,9 @@ func _build() -> void:
 	UIKit.dim_background(self)
 	var panel := Cartoon.panel(Cartoon.COLOR_PANEL, 22, 12)
 	# Painted corner pins: keep the header and the pinned Save/Reset row off
-	# the top and bottom decorations.
-	Cartoon.set_panel_margins(panel, 84, 34, 76, 34)
+	# the top and bottom decorations. Reduced top padding so the header sits
+	# closer to the panel edge (matching the settings panel treatment).
+	Cartoon.set_panel_margins(panel, 42, 34, 76, 34)
 	var view := get_viewport().get_visible_rect().size
 	if view.x >= 800.0 and view.y >= 560.0:
 		panel.custom_minimum_size = MIN_PANEL_SIZE
@@ -215,14 +222,18 @@ func _build() -> void:
 			var b := tab_row.get_child(i) as Button
 			if b == null:
 				continue
-			Cartoon.apply_tab_style(b, i == index, 16)
+			_apply_custom_tab_style(b, i == index, 16)
+		if index != 3:
+			_stop_preview_showcase()
+			_close_ability_wiki()
 	_custom_show_tab = show_tab
 	for i in tab_keys.size():
 		var tab := Cartoon.flat_button(GameManager.t(tab_keys[i]), show_tab.bind(i), Cartoon.ROLE_GHOST, Vector2(0, 36))
 		tab.name = "CustomizeTab%d" % i
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		# Compact tabs: shorter pill, smaller type so more tabs fit on a row.
-		Cartoon.apply_tab_style(tab, i == 0, 16)
+		# Painted image tabs: active uses the yellow button art, inactive tabs
+		# use the gray button art supplied in assets/ui/menu.
+		_apply_custom_tab_style(tab, i == 0, 16)
 		tab_row.add_child(tab)
 
 	profile_page.add_child(Cartoon.icon_label(GameManager.t("your_name"), "edit", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
@@ -316,7 +327,27 @@ func _build() -> void:
 	# ---- Abilities tab: equip up to 4 action buttons (joystick stays fixed).
 	# The loadout editor includes the four core actions as well as superpowers;
 	# otherwise a default full loadout leaves no UI way to free a slot.
-	abilities_page.add_child(Cartoon.icon_label(GameManager.t("abilities"), "target", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
+	var abilities_header := UIKit.hbox(8)
+	var abilities_label := Cartoon.icon_label(GameManager.t("abilities"), "target", 17, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
+	abilities_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	abilities_header.add_child(abilities_label)
+	# Icon-only book trigger: no pill or painted background, just the glyph.
+	var wiki_btn := Cartoon.flat_button("", _open_ability_wiki, Cartoon.ROLE_GHOST, Vector2(56, 56))
+	wiki_btn.name = "AbilityWikiButton"
+	wiki_btn.tooltip_text = GameManager.t("ability_wiki_title")
+	wiki_btn.accessibility_name = GameManager.t("ability_wiki_title")
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		wiki_btn.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	var wiki_glyph_layer := CenterContainer.new()
+	wiki_glyph_layer.name = "AbilityWikiGlyph"
+	wiki_glyph_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	wiki_glyph_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wiki_glyph_layer.add_child(Cartoon.icon_rect("book", 30, Cartoon.WHITE))
+	wiki_btn.add_child(wiki_glyph_layer)
+	wiki_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+	wiki_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	abilities_header.add_child(wiki_btn)
+	abilities_page.add_child(abilities_header)
 	_ability_loadout = UIKit.vbox(8)
 	_ability_loadout.name = "AbilityLoadout"
 	_ability_loadout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -460,19 +491,156 @@ func _add_ability_card(grid: GridContainer, id: String, equipped: Array[String],
 	Cartoon._install_centered_content(action, "", false, GameManager.is_rtl())
 	action.pressed.connect(func():
 		var r: String = ""
+		var equipped_now := false
 		if is_equipped:
 			r = SaveManager.unequip_action(id)
 		elif is_owned:
 			r = SaveManager.equip_action(id)
+			equipped_now = r == "equipped"
 		else:
 			r = SaveManager.buy_ability(id)
 		# unequip_action() returns "removed"; include every successful transition
 		# so badges, slots and disabled states never remain stale.
 		if r in ["", "equipped", "unequipped", "removed", "owned", "full"]:
 			_refresh_abilities_tab()
+			if equipped_now:
+				# Let the player see the ability in action on the preview model.
+				_play_ability_preview(id)
 	)
 	cbox.add_child(action)
 	grid.add_child(card)
+
+
+## Ability Wiki overlay: a scrollable reference sheet opened from the
+## Abilities tab. It lists every equippable action/superpower with its icon,
+## localized description and control/cooldown hint.
+func _open_ability_wiki() -> void:
+	if is_instance_valid(_wiki_overlay):
+		return
+	_wiki_overlay = Control.new()
+	_wiki_overlay.name = "AbilityWikiOverlay"
+	_wiki_overlay.layout_direction = Control.LAYOUT_DIRECTION_RTL if GameManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
+	_wiki_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_wiki_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_wiki_overlay)
+	UIKit.dim_background(_wiki_overlay, Color(0.03, 0.01, 0.08, 0.72))
+	var compact := get_viewport().get_visible_rect().size.x < 620.0
+	var panel := Cartoon.teach_panel(110.0 if compact else 150.0)
+	panel.name = "AbilityWikiPanel"
+	var slot := panel.get_node_or_null("TeachMargin") as MarginContainer
+	if slot != null and compact:
+		slot.add_theme_constant_override("margin_left", 26)
+		slot.add_theme_constant_override("margin_right", 26)
+		slot.add_theme_constant_override("margin_bottom", 24)
+	var root := UIKit.vbox(8)
+	var header := UIKit.hbox(8)
+	header.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	header.add_child(UIKit.spacer())
+	var close_btn := Cartoon.back_button(_close_ability_wiki, "close")
+	header.add_child(close_btn)
+	root.add_child(header)
+	var scroll := preload("res://scripts/touch_scroll_container.gd").new()
+	scroll.name = "AbilityWikiScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.add_child(scroll)
+	var body := UIKit.vbox(8)
+	body.name = "AbilityWikiBody"
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(body)
+	body.add_child(Cartoon.wrapped_label(
+		GameManager.t("ability_wiki_intro"),
+		15 if compact else 17,
+		Tokens.INK_SOFT
+	))
+	body.add_child(Cartoon.icon_label(GameManager.t("superpowers"), "target", 17 if compact else 19, Tokens.PURPLE_DARK, HORIZONTAL_ALIGNMENT_LEFT))
+	for it in AbilitiesLib.ITEMS:
+		var id := str(it["id"])
+		var cd := AbilitiesLib.cooldown_of(id)
+		var cd_text := str(int(round(cd))) if is_equal_approx(cd, roundf(cd)) else "%.1f" % cd
+		var meta_key := "wiki_meta_hold_cd" if AbilitiesLib.hold_of(id) else "wiki_meta_tap_cd"
+		body.add_child(_wiki_card(id, AbilitiesLib.desc_key_of(id), GameManager.t(meta_key) % cd_text))
+	body.add_child(Cartoon.icon_label(GameManager.t("core_actions"), "gamepad", 17 if compact else 19, Tokens.PURPLE_DARK, HORIZONTAL_ALIGNMENT_LEFT))
+	var core_desc := {
+		"jump": "core_jump_desc",
+		"punch": "core_punch_desc",
+		"grab": "core_grab_desc",
+		"dash": "core_dash_desc",
+	}
+	for action_def in AbilitiesLib.BASE_ACTIONS:
+		var id := str(action_def["id"])
+		var meta_key := "wiki_meta_tap_hold" if id in ["punch", "grab"] else "wiki_meta_tap"
+		body.add_child(_wiki_card(id, str(core_desc.get(id, "")), GameManager.t(meta_key)))
+	if slot != null:
+		slot.add_child(root)
+	else:
+		panel.add_child(root)
+	# Place the title inside the painted ribbon banner at the top of the
+	# teaching panel, independent of the body margins and scroll content.
+	# Ribbon is 20% taller and title is 20% larger per polish pass.
+	var ribbon_title := Cartoon.title(GameManager.t("ability_wiki_title"), 31 if compact else 41)
+	ribbon_title.name = "AbilityWikiTitle"
+	ribbon_title.add_theme_color_override("font_color", Tokens.PURPLE_DARK)
+	ribbon_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ribbon_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	ribbon_title.anchor_left = 0.0
+	ribbon_title.anchor_right = 1.0
+	ribbon_title.anchor_top = 0.011
+	ribbon_title.anchor_bottom = 0.239
+	ribbon_title.offset_left = 0.0
+	ribbon_title.offset_top = 0.0
+	ribbon_title.offset_right = 0.0
+	ribbon_title.offset_bottom = 0.0
+	ribbon_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(ribbon_title)
+	_wiki_overlay.add_child(UIKit.fullscreen_panel(panel))
+	UIKit.add_fade_in(_wiki_overlay)
+
+
+func _close_ability_wiki() -> void:
+	if not is_instance_valid(_wiki_overlay):
+		_wiki_overlay = null
+		return
+	var overlay := _wiki_overlay
+	_wiki_overlay = null
+	UIKit.dismiss_overlay(overlay)
+
+
+func _wiki_card(id: String, desc_key: String, meta: String) -> PanelContainer:
+	var card := Cartoon.panel(Color(1, 1, 1, 0.66), 14, 9, Tokens.PURPLE.darkened(0.2), 2, 0)
+	card.name = "WikiCard_" + id
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row := UIKit.hbox(10)
+	card.add_child(row)
+	var icon_bg: Color = AbilitiesLib.color_of(id).darkened(0.08)
+	var badge := PanelContainer.new()
+	badge.name = "WikiIcon"
+	badge.custom_minimum_size = Vector2(38, 38)
+	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_theme_stylebox_override("panel", Cartoon.stylebox(icon_bg, 12, Tokens.PURPLE_DARK, 2, 4))
+	var glyph := Cartoon.icon_rect(AbilitiesLib.icon_of(id), 24, Color.WHITE)
+	badge.add_child(glyph)
+	row.add_child(badge)
+	var col := UIKit.vbox(2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	var name_lbl := Cartoon.label(GameManager.t(AbilitiesLib.key_of(id)), 17, Tokens.PURPLE_DARK, HORIZONTAL_ALIGNMENT_LEFT)
+	name_lbl.name = "WikiName"
+	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(name_lbl)
+	if desc_key != "":
+		var desc_lbl := Cartoon.wrapped_label(GameManager.t(desc_key), 14, Tokens.INK)
+		desc_lbl.name = "WikiDesc"
+		col.add_child(desc_lbl)
+	if meta != "":
+		var meta_lbl := Cartoon.wrapped_label(meta, 12, Tokens.INK_SOFT)
+		meta_lbl.name = "WikiMeta"
+		col.add_child(meta_lbl)
+	return card
 
 
 ## Save/Reset sit as a compact pair on the end edge (Save right-adjacent),
@@ -654,6 +822,13 @@ func _build_preview_world(viewport: SubViewport) -> void:
 	# NOTE: never scale the character here. _frame_preview_camera() measures the
 	# real bounds, so a scaled-down model would make the camera sit far too close.
 	_preview_char.scale = Vector3.ONE
+	# Ability showcase effects live under their own root (outside the character
+	# bounds used for camera framing) and rotate with the character to face the
+	# camera, so local -Z points toward the viewer just like the model.
+	_preview_fx_root = Node3D.new()
+	_preview_fx_root.name = "PreviewFxRoot"
+	_preview_fx_root.rotation.y = PI
+	world.add_child(_preview_fx_root)
 	_frame_preview_camera()
 
 
@@ -944,6 +1119,8 @@ func _save() -> void:
 
 
 func _reset() -> void:
+	_close_ability_wiki()
+	_stop_preview_showcase()
 	SaveManager.reset_defaults()
 	_selected_color = SaveManager.color_index
 	_selected_detail = SaveManager.detail_color_index
@@ -957,6 +1134,8 @@ func _reset() -> void:
 
 
 func _close() -> void:
+	_close_ability_wiki()
+	_stop_preview_showcase(false)
 	closed.emit()
 
 
@@ -1004,6 +1183,23 @@ func _color_swatch(color: Color, selected: bool, on_pressed: Callable, size: flo
 
 
 
+## Customize tabs use the painted button artwork from assets/ui/menu:
+## yellow for the active tab, gray for inactive tabs. Font and clipping stay
+## compact so all five labels fit on one row.
+func _apply_custom_tab_style(b: Button, active: bool, font_size := 16) -> void:
+	Cartoon._style_button(b, Cartoon.STYLE_PRIMARY if active else Cartoon.STYLE_NORMAL, false)
+	b.add_theme_font_size_override("font_size", font_size)
+	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	b.add_theme_constant_override("outline_size", 0)
+	b.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	b.add_theme_constant_override("shadow_offset_x", 0)
+	b.add_theme_constant_override("shadow_offset_y", 0)
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.custom_minimum_size.x = minf(b.custom_minimum_size.x, 72.0)
+	Cartoon._cap_button_font(b)
+
+
 ## Measures the real character bounds and places the camera so the WHOLE model
 ## (feet, body, head, hat and antenna) fits inside the preview with margin.
 ## Called after every build / hat change, because a big hat makes it taller.
@@ -1019,7 +1215,7 @@ func _frame_preview_camera() -> void:
 	# If the meshes are not registered yet (or the model is still loading), use a
 	# safe default framing instead of guessing a tiny distance.
 	if aabb.size.y <= 0.5:
-		_preview_cam.position = Vector3(0.0, 1.55, 5.4)
+		_preview_cam.position = Vector3(0.0, 1.55, 7.0)
 		_preview_cam.look_at_from_position(_preview_cam.position, Vector3(0.0, 1.05, 0.0), Vector3.UP)
 		return
 
@@ -1036,7 +1232,9 @@ func _frame_preview_camera() -> void:
 	if _preview_container != null and _preview_container.size.y > 1.0:
 		aspect = maxf(0.4, _preview_container.size.x / _preview_container.size.y)
 	var want_w := (aabb.size.x * 0.5) / maxf(0.05, tan(half_fov) * aspect)
-	var dist := maxf(maxf(want_h, want_w) * 1.08, 3.2)   # never closer than 3.2 m
+	# Pull the camera well back so the full model (including tall accessories)
+	# is always visible inside the preview frame.
+	var dist := maxf(maxf(want_h, want_w) * 1.7, 4.8)
 
 	_preview_cam.position = Vector3(0.0, centre_y + height * 0.18, dist)
 	_preview_cam.look_at_from_position(
@@ -1061,6 +1259,362 @@ func _character_aabb() -> AABB:
 		else:
 			result = result.merge(box)
 	return result
+
+# --- Ability preview showcase -------------------------------------------------
+# Equipping an action in the Abilities tab plays it once on the preview model
+# (pose + readable effect) before the turntable starts spinning again. All
+# sequencing uses SceneTreeTimer callbacks bound to this menu, so closing or
+# switching tabs cleanly cancels any pending steps.
+
+func _play_ability_preview(action_id: String) -> void:
+	if _preview_char == null or not is_instance_valid(_preview_char):
+		return
+	if not AbilitiesLib.action_ids().has(action_id):
+		return
+	_stop_preview_showcase(false)
+	_preview_showcase_active = true
+	_spin_resume = 0.0
+	# Face the camera while the ability plays so the pose is readable.
+	_preview_char.demo_spin = false
+	_preview_char.rotation.y = PI
+	_preview_char.position = Vector3.ZERO
+	_preview_showcase_token += 1
+	var token := _preview_showcase_token
+	match action_id:
+		"ground_hit":
+			_preview_ground_hit_action(token)
+		"fly":
+			_preview_fly_action(token)
+		"barrier":
+			_preview_barrier_action(token)
+		"vortex":
+			_preview_vortex_action(token)
+		"surge":
+			_preview_surge_action(token)
+		"jump":
+			_preview_jump_action(token)
+		"punch":
+			_preview_punch_action(token)
+		"grab":
+			_preview_grab_action(token)
+		"dash":
+			_preview_dash_action(token)
+		_:
+			_stop_preview_showcase()
+
+
+func _stop_preview_showcase(resume_spin := true) -> void:
+	_preview_showcase_token += 1
+	var was_active := _preview_showcase_active
+	_preview_showcase_active = false
+	_clear_preview_fx()
+	if _preview_char != null and is_instance_valid(_preview_char):
+		_preview_char.position = Vector3.ZERO
+		if was_active:
+			_reset_preview_pose()
+		if resume_spin and not _preview_dragging:
+			_spin_resume = 0.6
+
+
+func _finish_preview_showcase(token: int) -> void:
+	if token != _preview_showcase_token or not _preview_showcase_active:
+		return
+	_preview_showcase_active = false
+	_clear_preview_fx()
+	if _preview_char != null and is_instance_valid(_preview_char):
+		_preview_char.position = Vector3.ZERO
+		_reset_preview_pose()
+		if not _preview_dragging:
+			_spin_resume = 0.6
+
+
+func _reset_preview_pose() -> void:
+	if _preview_char == null or not is_instance_valid(_preview_char):
+		return
+	if _preview_char.has_method("play_ability"):
+		_preview_char.call("play_ability", "fly", "off")
+		_preview_char.call("play_ability", "barrier", "off")
+		_preview_char.call("play_ability", "surge", "off")
+		_preview_char.call("play_ability", "ground_hit", "cancel")
+		_preview_char.call("play_ability", "vortex", "")
+	var anim = _preview_char.get("animator")
+	if anim != null:
+		anim.set("in_dash", false)
+		anim.set("in_ability_fly", false)
+		if anim.has_method("clear_ability_action"):
+			anim.call("clear_ability_action")
+
+
+func _clear_preview_fx() -> void:
+	if _preview_showcase_tween != null and _preview_showcase_tween.is_valid():
+		_preview_showcase_tween.kill()
+	_preview_showcase_tween = null
+	if _preview_fx_root != null and is_instance_valid(_preview_fx_root):
+		for child in _preview_fx_root.get_children():
+			_preview_fx_root.remove_child(child)
+			child.queue_free()
+
+
+func _new_preview_tween() -> Tween:
+	if _preview_showcase_tween != null and _preview_showcase_tween.is_valid():
+		_preview_showcase_tween.kill()
+	_preview_showcase_tween = create_tween()
+	return _preview_showcase_tween
+
+
+func _run_preview_sequence(token: int, steps: Array, index := 0) -> void:
+	if token != _preview_showcase_token or not _preview_showcase_active:
+		return
+	if index >= steps.size():
+		_finish_preview_showcase(token)
+		return
+	var delay: float = float(steps[index][0])
+	var action: Callable = steps[index][1]
+	if delay <= 0.0:
+		action.call()
+		_run_preview_sequence(token, steps, index + 1)
+		return
+	var timer := get_tree().create_timer(delay)
+	timer.timeout.connect(_on_preview_sequence_step.bind(token, steps, index + 1, action))
+
+
+func _on_preview_sequence_step(token: int, steps: Array, next_index: int, action: Callable) -> void:
+	if token != _preview_showcase_token or not _preview_showcase_active:
+		return
+	action.call()
+	_run_preview_sequence(token, steps, next_index)
+
+
+func _preview_fx_material(color: Color, alpha := 1.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(color.r, color.g, color.b, alpha)
+	m.roughness = 0.4
+	m.metallic = 0.0
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if alpha < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
+
+
+func _spawn_preview_ring(color: Color, radius: float, y: float, duration: float,
+		start_scale := 0.25, alpha := 0.85, thickness := 0.16) -> MeshInstance3D:
+	if _preview_fx_root == null or not is_instance_valid(_preview_fx_root):
+		return null
+	var inner := maxf(0.05, radius - thickness)
+	var mat := _preview_fx_material(color, alpha)
+	var mi := Scenery.mesh_instance(Scenery.torus(inner, radius, 36, 6), mat, Vector3(0.0, y, 0.0), false)
+	mi.scale = Vector3.ONE * start_scale
+	_preview_fx_root.add_child(mi)
+	var tw := mi.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(mi, "scale", Vector3.ONE, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(mat, "albedo_color:a", 0.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(mi.queue_free)
+	return mi
+
+
+func _spawn_preview_spin_ring(color: Color, radius: float, y: float, tilt: float,
+		spin_time: float, direction := 1.0) -> MeshInstance3D:
+	if _preview_fx_root == null or not is_instance_valid(_preview_fx_root):
+		return null
+	var mat := _preview_fx_material(color, 0.85)
+	var mi := Scenery.mesh_instance(Scenery.torus(radius * 0.78, radius, 36, 6), mat, Vector3(0.0, y, 0.0), false)
+	mi.rotation = Vector3(tilt, 0.0, tilt * 0.6)
+	_preview_fx_root.add_child(mi)
+	var tw := mi.create_tween().set_loops()
+	tw.tween_property(mi, "rotation:y", TAU * direction, maxf(0.05, spin_time)).as_relative()
+	return mi
+
+
+func _spawn_preview_surge_ring(color: Color) -> MeshInstance3D:
+	if _preview_fx_root == null or not is_instance_valid(_preview_fx_root):
+		return null
+	var mat := _preview_fx_material(color, 0.72)
+	var mi := Scenery.mesh_instance(Scenery.torus(0.52, 0.76, 28, 6), mat, Vector3(0.0, 1.0, 0.0), false)
+	mi.rotation.x = 0.35
+	_preview_fx_root.add_child(mi)
+	var tw := mi.create_tween().set_loops()
+	tw.tween_property(mi, "rotation:y", TAU, 0.55).as_relative()
+	var pulse := mi.create_tween().set_loops(3)
+	pulse.tween_property(mi, "scale", Vector3.ONE * 1.06, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pulse.tween_property(mi, "scale", Vector3.ONE, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return mi
+
+
+func _spawn_preview_shield(color: Color) -> MeshInstance3D:
+	if _preview_fx_root == null or not is_instance_valid(_preview_fx_root):
+		return null
+	var shell := CapsuleMesh.new()
+	shell.radius = 0.52
+	shell.height = 1.90
+	shell.radial_segments = 20
+	shell.rings = 10
+	var mat := ShaderMaterial.new()
+	mat.shader = SHIELD_SHADER
+	mat.set_shader_parameter("glow_color", Color(color.r, color.g, color.b, 0.55))
+	mat.set_shader_parameter("pulse_speed", 5.0)
+	mat.set_shader_parameter("pulse_amount", 0.35)
+	mat.set_shader_parameter("rim_power", 5.0)
+	mat.set_shader_parameter("emission_strength", 4.0)
+	var mi := MeshInstance3D.new()
+	mi.name = "PreviewBarrierShell"
+	mi.mesh = shell
+	mi.material_override = mat
+	mi.position = Vector3(0.0, 0.96, 0.0)
+	var full := Vector3(1.22, 1.04, 0.86)
+	mi.scale = full * 0.4
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_preview_fx_root.add_child(mi)
+	var tw := mi.create_tween()
+	tw.tween_property(mi, "scale", full, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	return mi
+
+
+func _spawn_preview_fly_prop() -> Node3D:
+	if _preview_fx_root == null or not is_instance_valid(_preview_fx_root):
+		return null
+	var prop := Node3D.new()
+	prop.name = "PreviewFlyExtinguisher"
+	var red := _preview_fx_material(Color(0.9, 0.16, 0.14))
+	var metal := _preview_fx_material(Color(0.68, 0.71, 0.76))
+	var dark := _preview_fx_material(Color(0.12, 0.12, 0.16))
+	prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.105, 0.12, 0.42, 10), red, Vector3.ZERO, false))
+	prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.115, 0.115, 0.08, 10), metal, Vector3(0, 0.02, 0), false))
+	prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.035, 0.06, 0.12, 8), metal, Vector3(0, 0.27, 0), false))
+	prop.add_child(Scenery.mesh_instance(Scenery.box(Vector3(0.16, 0.045, 0.07)), dark, Vector3(0, 0.22, 0.08), false))
+	prop.add_child(Scenery.mesh_instance(Scenery.cylinder(0.022, 0.07, 0.18, 8), dark, Vector3(0, -0.29, 0), false))
+	var jet := Scenery.mesh_instance(Scenery.cylinder(0.035, 0.18, 0.55, 12),
+		_preview_fx_material(Color(0.65, 0.92, 1.0), 0.55), Vector3(0, -0.68, 0), false)
+	prop.add_child(jet)
+	var jet_tw := jet.create_tween().set_loops()
+	jet_tw.tween_property(jet, "scale", Vector3(1.25, 0.86, 1.25), 0.20).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	jet_tw.tween_property(jet, "scale", Vector3(0.88, 1.12, 0.88), 0.20).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# Extinguisher 50% further out so it clears the character body.
+	prop.position = Vector3(0.0, 1.06, -0.51)
+	prop.rotation = Vector3(-0.10, 0.0, 0.0)
+	_preview_fx_root.add_child(prop)
+	return prop
+
+
+func _preview_ground_hit_action(token: int) -> void:
+	var v := _preview_char
+	var col := AbilitiesLib.color_of("ground_hit")
+	v.call("play_ability", "ground_hit", "start")
+	_spawn_preview_ring(col, 0.95, 0.06, 0.30, 0.35, 0.75, 0.12)
+	var tw := _new_preview_tween()
+	tw.tween_property(v, "position:y", 0.85, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(v, "position:y", 0.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var on_slam := func() -> void:
+		v.call("play_ability", "ground_hit", "slam")
+	var on_impact := func() -> void:
+		v.call("play_ability", "ground_hit", "impact")
+		_spawn_preview_ring(col, 2.2, 0.08, 0.55, 0.20, 0.90, 0.22)
+		_spawn_preview_ring(Color(1.0, 0.58, 0.28), 1.6, 0.12, 0.42, 0.25, 0.85, 0.14)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[0.32, on_slam], [0.14, on_impact], [0.68, hold]])
+
+
+func _preview_fly_action(token: int) -> void:
+	var v := _preview_char
+	v.call("play_ability", "fly", "on")
+	var prop := _spawn_preview_fly_prop()
+	const LIFT := 0.55
+	var tw := _new_preview_tween()
+	tw.set_parallel(true)
+	tw.tween_property(v, "position:y", LIFT, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if prop != null:
+		tw.tween_property(prop, "position:y", 1.06 + LIFT, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		var sway := prop.create_tween().set_loops()
+		sway.tween_property(prop, "rotation:z", 0.10, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		sway.tween_property(prop, "rotation:z", -0.10, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var on_land := func() -> void:
+		v.call("play_ability", "fly", "off")
+		var back := _new_preview_tween()
+		back.set_parallel(true)
+		back.tween_property(v, "position:y", 0.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		if prop != null and is_instance_valid(prop):
+			back.tween_property(prop, "position:y", 1.06, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[1.25, on_land], [0.28, hold]])
+
+
+func _preview_barrier_action(token: int) -> void:
+	var v := _preview_char
+	var col := AbilitiesLib.color_of("barrier")
+	v.call("play_ability", "barrier", "on")
+	var shell := _spawn_preview_shield(col)
+	_spawn_preview_ring(col, 1.15, 0.10, 0.35, 0.45, 0.75, 0.12)
+	var on_break := func() -> void:
+		v.call("play_ability", "barrier", "break")
+		if shell != null and is_instance_valid(shell):
+			shell.visible = false
+		_spawn_preview_ring(Color(0.75, 1.0, 0.9), 1.55, 0.10, 0.38, 0.35, 0.90, 0.12)
+		_spawn_preview_ring(col, 1.25, 0.75, 0.32, 0.30, 0.70, 0.10)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[1.45, on_break], [0.42, hold]])
+
+
+func _preview_vortex_action(token: int) -> void:
+	var v := _preview_char
+	var col := AbilitiesLib.color_of("vortex")
+	v.call("play_ability", "vortex", "cast")
+	_spawn_preview_ring(col, 2.0, 0.08, 0.5, 0.20, 0.80, 0.18)
+	_spawn_preview_spin_ring(col, 0.95, 0.72, 0.22, 0.50, 1.0)
+	_spawn_preview_spin_ring(col.lightened(0.18), 0.76, 1.08, 0.26, 0.45, -1.0)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[0.95, hold]])
+
+
+func _preview_surge_action(token: int) -> void:
+	var v := _preview_char
+	var col := AbilitiesLib.color_of("surge")
+	v.call("play_ability", "surge", "on")
+	_spawn_preview_ring(col, 1.85, 0.08, 0.45, 0.30, 0.75, 0.16)
+	_spawn_preview_surge_ring(col)
+	var on_end := func() -> void:
+		v.call("play_ability", "surge", "off")
+		_spawn_preview_ring(col, 1.45, 0.75, 0.32, 0.30, 0.70, 0.12)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[1.25, on_end], [0.36, hold]])
+
+
+func _preview_jump_action(token: int) -> void:
+	var v := _preview_char
+	v.call("play_jump", false)
+	var tw := _new_preview_tween()
+	tw.tween_property(v, "position:y", 0.55, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(v, "position:y", 0.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[0.55, hold]])
+
+
+func _preview_punch_action(token: int) -> void:
+	_preview_char.call("play_punch")
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[0.55, hold]])
+
+
+func _preview_grab_action(token: int) -> void:
+	_preview_char.call("play_grab")
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[0.60, hold]])
+
+
+func _preview_dash_action(token: int) -> void:
+	var v := _preview_char
+	var anim = v.get("animator")
+	if anim != null:
+		anim.set("in_dash", true)
+	var tw := _new_preview_tween()
+	tw.tween_property(v, "position:z", 0.85, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var on_back := func() -> void:
+		if anim != null:
+			anim.set("in_dash", false)
+		var back := _new_preview_tween()
+		back.tween_property(v, "position:z", 0.0, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	var hold := func() -> void: pass
+	_run_preview_sequence(token, [[0.20, on_back], [0.24, hold]])
+
 
 ## The player can spin the preview character with touch or mouse drag.
 ## The auto-spin pauses while dragging and resumes 1.5s after the last touch.
@@ -1091,7 +1645,7 @@ func _on_preview_gui_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	if _preview_char == null or _preview_dragging:
+	if _preview_char == null or _preview_dragging or _preview_showcase_active:
 		return
 	if _spin_resume > 0.0:
 		_spin_resume -= delta

@@ -22,6 +22,10 @@ const L1_ARM := 0.2727
 const GLOVE_LOCAL := Vector3(0.0, 0.177, 0.0)
 const TORSO_Y := 0.9318
 const RUN_SPEED := 7.5
+## Visual-only global animation range multiplier. Every authored pose target
+## and gait sweep is exaggerated by 30%, while gameplay movement, physics,
+## collision and attack reach stay exactly as configured.
+const ANIM_RANGE_SCALE := 1.3
 const LIFT_TIME := GameConstants.GRAB_LIFT_TIME
 const THROW_PREP := GameConstants.THROW_PREP_TIME
 const THROW_TOTAL := GameConstants.THROW_TOTAL_TIME   # shared with RoundManager.THROW_RELEASE_DELAY
@@ -498,7 +502,7 @@ func _compute_targets(dt: float) -> void:
 		for i in 2:
 			var m := _to_m * _foot_w[i]
 			var rel := Vector3(m.x, 0.0, m.z) - Vector3((0.22 if i == 0 else -0.22), 0.0, 0.05)
-			fp[i] = clampf(rel.dot(_dir_m) / maxf(0.25 + 0.3 * sn, 0.01), -1.0, 1.0)
+			fp[i] = clampf(rel.dot(_dir_m) / maxf((0.25 + 0.3 * sn) * ANIM_RANGE_SCALE, 0.01), -1.0, 1.0)
 		phase_lr = (fp[0] - fp[1]) * 0.5
 	var amp := lerpf(0.0, 0.95, clampf(spd / 3.0, 0.0, 1.0))
 	amp = lerpf(amp, 1.15, sn * sn)
@@ -843,8 +847,26 @@ func _compute_targets(dt: float) -> void:
 		elif _act != &"" and not is_shoulder_contact_active():
 			st = _action_targets(st)
 
+	_apply_animation_range_scale()
 	_tg[C.SHIFT_X] += 0.0
 	state = st
+
+
+## Global +30% animation range. Authored pose channels scale away from the
+## neutral resting pose; physical reach stays capped separately by _smax.
+func _apply_animation_range_scale() -> void:
+	for i in [C.AL_DOWN, C.AR_DOWN]:
+		_tg[i] = 0.92 + (_tg[i] - 0.92) * ANIM_RANGE_SCALE
+	for i in [C.AL_FWD, C.AR_FWD]:
+		_tg[i] = 0.02 + (_tg[i] - 0.02) * ANIM_RANGE_SCALE
+	for i in [C.AL_OUT, C.AR_OUT]:
+		_tg[i] = 0.26 + (_tg[i] - 0.26) * ANIM_RANGE_SCALE
+	for i in [C.AL_ELB, C.AR_ELB]:
+		_tg[i] = 0.2 + (_tg[i] - 0.2) * ANIM_RANGE_SCALE
+	for i in [C.CROUCH, C.LEAN, C.TWIST, C.ROLL, C.SHIFT_X, C.SHIFT_Z, C.H_NOD, C.H_YAW, C.H_ROLL]:
+		_tg[i] *= ANIM_RANGE_SCALE
+	for i in [C.REACH_L, C.REACH_R, C.GRIP_L, C.GRIP_R]:
+		_tg[i] = clampf(_tg[i] * ANIM_RANGE_SCALE, 0.0, 1.0)
 
 
 var _holder_state: StringName = &"carry"
@@ -1133,13 +1155,14 @@ func _ideal_m(i: int, sn: float) -> Vector3:
 
 func _swing_target(i: int, sn: float, dur: float) -> Vector3:
 	var extra := Vector3(_vel_m.x, 0.0, _vel_m.z) * dur * 0.5
-	if extra.length() > 0.18:
-		extra = extra.normalized() * 0.18
+	if extra.length() > 0.18 * ANIM_RANGE_SCALE:
+		extra = extra.normalized() * 0.18 * ANIM_RANGE_SCALE
 	var t := _ideal_m(i, sn) + extra
 	var hip := Vector2(_leg_o[i].x, _leg_o[i].z)
 	var d := Vector2(t.x, t.z) - hip
-	if d.length() > 0.52:
-		d = d.normalized() * 0.52
+	# Allow the wider +30% stride while staying within the short leg IK reach.
+	if d.length() > 0.56:
+		d = d.normalized() * 0.56
 		t.x = hip.x + d.x
 		t.z = hip.y + d.y
 	return t
@@ -1158,9 +1181,9 @@ func _gait(dt: float) -> void:
 			_sw_t[i] = 0.0
 		_gait_ready = in_grounded and not _tumbling
 		return
-	var thr := lerpf(0.20, 0.34, sn)
+	var thr := lerpf(0.20, 0.34, sn) * ANIM_RANGE_SCALE
 	var dur := lerpf(0.30, 0.13, sn)
-	var lift := lerpf(0.07, 0.24, sn)
+	var lift := lerpf(0.07, 0.24, sn) * ANIM_RANGE_SCALE
 	for i in 2:
 		_foot_w[i] += in_platform_vel * dt
 	var best := -1
@@ -1223,8 +1246,8 @@ func _gait(dt: float) -> void:
 		need = maxf(need, (TORSO_Y + _leg_o[i].y) - hip_allowed)
 	_tg[C.CROUCH] = maxf(_tg[C.CROUCH], need)
 	# pelvis vault + weight transfer over the stance foot
-	_tg[C.CROUCH] -= 0.035 * swing_sum * (0.4 + sn)
-	_tg[C.SHIFT_X] += -swing_side * (0.035 + 0.02 * sn) * swing_sum
+	_tg[C.CROUCH] -= 0.035 * swing_sum * (0.4 + sn) * ANIM_RANGE_SCALE
+	_tg[C.SHIFT_X] += -swing_side * (0.035 + 0.02 * sn) * swing_sum * ANIM_RANGE_SCALE
 	_cu[C.CROUCH] = lerpf(_cu[C.CROUCH], _tg[C.CROUCH], 1.0 - exp(-14.0 * dt))
 	_cu[C.SHIFT_X] = lerpf(_cu[C.SHIFT_X], _tg[C.SHIFT_X], 1.0 - exp(-14.0 * dt))
 
@@ -1313,7 +1336,7 @@ func _write_pose() -> void:
 		var desired := Vector3(sx * _cu[o + 2], -_cu[o], _cu[o + 1]).normalized()
 		var up_dir := tb * desired
 		var fore := tb * desired.rotated(Vector3.RIGHT, -_cu[o + 3]).normalized()
-		var sway := Vector3(sin(_time * 3.1 + i * 1.7) * 0.25, 0.0, cos(_time * 2.3 + i) * 0.25)
+		var sway := Vector3(sin(_time * 3.1 + i * 1.7) * 0.25, 0.0, cos(_time * 2.3 + i) * 0.25) * ANIM_RANGE_SCALE
 		if dang > 0.001:
 			var dd := (down + Vector3(sx * 0.12, 0.0, 0.0) + sway).normalized()
 			up_dir = up_dir.lerp(dd, dang).normalized()
@@ -1359,11 +1382,11 @@ func _write_pose() -> void:
 			if in_water:
 				# Alternating hip-driven flutter kick; each leg is half a cycle apart.
 				var kick := sin(_time * (12.0 if in_dash else 9.0) + i * PI)
-				adir = tb * Vector3(sx * 0.12, -0.48 + kick * 0.22, 0.86).normalized()
-				reach = 0.56 + kick * 0.035
+				adir = tb * Vector3(sx * 0.12, -0.48 + kick * 0.22 * ANIM_RANGE_SCALE, 0.86).normalized()
+				reach = 0.56 + kick * 0.035 * ANIM_RANGE_SCALE
 			elif in_dash:
 				# Stable trailing legs for the shoulder lunge. No cyclic running pose.
-				adir = tb * Vector3(sx * 0.16, -0.72, -0.34 + (0.08 if i == 0 else -0.08)).normalized()
+				adir = tb * Vector3(sx * 0.16, -0.72, -0.34 + (0.08 if i == 0 else -0.08) * ANIM_RANGE_SCALE).normalized()
 				reach = 0.55 if i == 0 else 0.51
 			else:
 				var rise := clampf(maxf(in_vy, 0.0) / 9.4, 0.0, 1.0)
@@ -1371,13 +1394,13 @@ func _write_pose() -> void:
 				var apex_tuck := 1.0 - clampf(absf(in_vy) / 4.0, 0.0, 1.0)
 				var double_tuck := clampf(_double_jump_pulse / 0.42, 0.0, 1.0) * 0.55
 				var tuck := maxf(maxf(rise * 0.62, apex_tuck * 0.48), double_tuck)
-				var toe := 0.18 * sx * sin(_time * 6.0 + i * 2.0)
+				var toe := 0.18 * sx * sin(_time * 6.0 + i * 2.0) * ANIM_RANGE_SCALE
 				adir = tb * Vector3(
 					sx * 0.10,
-					-1.0 + 0.34 * tuck,
-					toe + 0.36 * tuck + 0.10 * descent
+					-1.0 + 0.34 * tuck * ANIM_RANGE_SCALE,
+					toe + (0.36 * tuck + 0.10 * descent) * ANIM_RANGE_SCALE
 				).normalized()
-				reach = clampf(0.60 - 0.09 * tuck + 0.04 * descent, 0.48, 0.64)
+				reach = clampf(0.60 + (-0.09 * tuck + 0.04 * descent) * ANIM_RANGE_SCALE, 0.44, 0.68)
 			if dang > 0.001:
 				adir = adir.lerp((down + Vector3(sx * 0.1, 0.0, 0.0) + sway * 0.8).normalized(), dang).normalized()
 			tgt = foot_m.lerp(hip + adir * reach, air)

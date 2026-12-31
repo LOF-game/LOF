@@ -71,6 +71,12 @@ check("body recoloring preserves atlas shading and is instance-local",
       and ("shade" in visuals or "luminance" in visuals) and "neutral" in visuals)
 check("customization panel and swatches use compact dimensions",
       "Vector2(760, 540)" in custom and "52.0)" in custom)
+check("animation range is globally scaled by 30 percent without touching gameplay",
+      "const ANIM_RANGE_SCALE := 1.3" in animator
+      and "_apply_animation_range_scale()" in animator
+      and "var thr := lerpf(0.20, 0.34, sn) * ANIM_RANGE_SCALE" in animator
+      and "var lift := lerpf(0.07, 0.24, sn) * ANIM_RANGE_SCALE" in animator
+      and "ANIM_RANGE_SCALE" not in controller and "ANIM_RANGE_SCALE" not in round_manager)
 check("active ragdoll uses stronger, damped motors and tighter head limits",
       '"Head":' in ragdoll and 'JOINT_LIMITS' in ragdoll
       and '"Head":' in ragdoll.split('BODY_ANGULAR_DAMP')[1] if 'BODY_ANGULAR_DAMP' in ragdoll else False

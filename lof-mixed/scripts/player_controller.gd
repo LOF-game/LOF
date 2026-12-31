@@ -1673,7 +1673,8 @@ func _animate_ability_visuals(delta: float) -> void:
 		_fly_prop.visible = _fly_visual_active
 		if _fly_visual_active:
 			_fly_used += delta
-			_fly_prop.position = Vector3(0.0, 1.06 + sin(_fly_used * 11.0) * 0.025, -0.34)
+			# Extinguisher 50% further out so it clears the character body.
+			_fly_prop.position = Vector3(0.0, 1.06 + sin(_fly_used * 11.0) * 0.025, -0.51)
 			_fly_prop.rotation = Vector3(-0.10, 0.0, sin(_fly_used * 7.0) * 0.06)
 			if _fly_particles != null and is_instance_valid(_fly_particles):
 				_fly_particles.emitting = bool(SettingsManager.get_setting("effects"))

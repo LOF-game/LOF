@@ -64,6 +64,38 @@ func run_test() -> void:
 	SaveManager.equipped_actions.assign(original_equipped)
 	SaveManager.save_profile()
 	custom._refresh_abilities_tab()
+	# The Abilities tab Wiki button opens a scrollable panel introducing every
+	# equippable action and core move in the active language.
+	var wiki_btn := custom.find_child("AbilityWikiButton", true, false) as Button
+	check(wiki_btn != null and wiki_btn.text.is_empty() and wiki_btn.accessibility_name == GameManager.t("ability_wiki_title") and wiki_btn.tooltip_text == GameManager.t("ability_wiki_title") and wiki_btn.get_theme_stylebox("normal") is StyleBoxEmpty, "ability wiki button is an icon-only unbacked localized control")
+	if wiki_btn != null:
+		wiki_btn.pressed.emit()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var wiki := custom.find_child("AbilityWikiOverlay", true, false) as Control
+		check(wiki != null and wiki.visible and wiki.layout_direction == Control.LAYOUT_DIRECTION_RTL, "ability wiki opens in RTL on narrow viewport")
+		if wiki != null:
+			var wiki_panel := custom.find_child("AbilityWikiPanel", true, false) as Control
+			check(wiki_panel != null and wiki_panel.get_global_rect().end.x <= 480.5 and wiki_panel.get_global_rect().end.y <= 400.5, "ability wiki panel fits narrow viewport")
+			var expected_ids: Array[String] = []
+			for it in AbilitiesLib.ITEMS:
+				expected_ids.append(str(it["id"]))
+			for it in AbilitiesLib.BASE_ACTIONS:
+				expected_ids.append(str(it["id"]))
+			var all_listed := true
+			for id in expected_ids:
+				var card: Node = custom.find_child("WikiCard_" + id, true, false)
+				var name_lbl: Label = card.find_child("WikiName", true, false) if card != null else null
+				var desc_lbl: Label = card.find_child("WikiDesc", true, false) if card != null else null
+				if card == null or name_lbl == null or name_lbl.text != GameManager.t(AbilitiesLib.key_of(id)) or desc_lbl == null or desc_lbl.text.is_empty():
+					all_listed = false
+			check(all_listed and expected_ids.size() == 9, "ability wiki introduces every ability and core action")
+			var close_btn := wiki.find_child("CloseButton", true, false) as Button
+			check(close_btn != null, "ability wiki has a close button")
+			if close_btn != null:
+				close_btn.pressed.emit()
+				await get_tree().create_timer(0.25).timeout
+			check(custom._wiki_overlay == null and not is_instance_valid(wiki), "ability wiki closes cleanly")
 	var scrolls: Array[Node] = custom.find_children("*", "ScrollContainer", true, false)
 	check(not scrolls.is_empty() and scrolls[0].get_v_scroll_bar().max_value > scrolls[0].get_v_scroll_bar().page, "customization content scrolls on short viewport")
 	custom._on_name_changed("")
