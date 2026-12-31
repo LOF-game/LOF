@@ -32,6 +32,12 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
 [AR-UI] PASS equipped core action offers Unequip
 [AR-UI] PASS Unequip removes a core action through the UI
 [AR-UI] PASS ability card refreshes after Unequip
+[AR-UI] PASS ability wiki button is an icon-only unbacked localized control
+[AR-UI] PASS ability wiki opens in RTL on narrow viewport
+[AR-UI] PASS ability wiki panel fits narrow viewport
+[AR-UI] PASS ability wiki introduces every ability and core action
+[AR-UI] PASS ability wiki has a close button
+[AR-UI] PASS ability wiki closes cleanly
 [AR-UI] PASS customization content scrolls on short viewport
 [AR-UI] PASS empty name hint translated
 [AR-UI] PASS original colors translated
