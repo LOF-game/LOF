@@ -1,593 +1,593 @@
-[QA 49ms] === PASS 1280x720 EN ===
-[QA 3921ms] CAPTURE en_1280_01_main_menu 1280x720 err=0
-[QA 3924ms] AUDIT en_1280_main_menu controls=170 buttons=10 issues=0
-[QA 3924ms] MENU_CLICK how_to_play
-[QA 4745ms] CAPTURE en_1280_menu_how_to_play 1280x720 err=0
-[QA 4749ms] AUDIT en_1280_menu_how_to_play controls=209 buttons=11 issues=0
-[QA 4842ms] MENU_CLICK rewards
-[QA 7004ms] CAPTURE en_1280_menu_rewards 1280x720 err=0
-[QA 7007ms] AUDIT en_1280_menu_rewards controls=363 buttons=16 issues=0
-[QA 7128ms] MENU_CLICK credits
-[QA 8131ms] CAPTURE en_1280_menu_credits 1280x720 err=0
-[QA 8134ms] AUDIT en_1280_menu_credits controls=194 buttons=11 issues=0
-[QA 8243ms] MENU_CLICK play
-[QA 9350ms] CAPTURE en_1280_menu_play 1280x720 err=0
-[QA 9354ms] AUDIT en_1280_menu_play controls=297 buttons=13 issues=0
-[QA 9459ms] MAIN_MENU_DONE en_1280
-[QA 10634ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
-[QA 10637ms] AUDIT en_1280_settings_graphics controls=411 buttons=15 issues=0
-[QA 10638ms] SETTINGS_NAV_CLICK graphics GRAPHICS
-[QA 11114ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
-[QA 11118ms] AUDIT en_1280_settings_graphics controls=411 buttons=15 issues=0
-[QA 11118ms]   SETTINGS_CLICK[graphics] text= name=@Button@639
-[QA 11149ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@656
-[QA 11261ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@657
-[QA 11386ms]   SETTINGS_CLICK[graphics] text=High name=@Button@658
-[QA 11511ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@659
-[QA 11636ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 11766ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 11890ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 12162ms] CAPTURE en_1280_02_settings_graphics_after 1280x720 err=0
-[QA 12456ms] CAPTURE en_1280_02_settings_graphics_scrolled 1280x720 err=0
-[QA 12492ms] SETTINGS_NAV_CLICK audio AUDIO
-[QA 13090ms] CAPTURE en_1280_02_settings_audio 1280x720 err=0
-[QA 13094ms] AUDIT en_1280_settings_audio controls=411 buttons=12 issues=0
-[QA 13095ms]   SETTINGS_CLICK[audio] text= name=@Button@639
-[QA 13122ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 13252ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 13378ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 13505ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 13776ms] CAPTURE en_1280_02_settings_audio_after 1280x720 err=0
-[QA 14055ms] CAPTURE en_1280_02_settings_audio_scrolled 1280x720 err=0
-[QA 14102ms] SETTINGS_NAV_CLICK voice VOICE
-[QA 14690ms] CAPTURE en_1280_02_settings_voice 1280x720 err=0
-[QA 14693ms] AUDIT en_1280_settings_voice controls=411 buttons=11 issues=0
-[QA 14694ms]   SETTINGS_CLICK[voice] text= name=@Button@639
-[QA 14723ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 14855ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 14981ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@779
-[QA 15270ms] CAPTURE en_1280_02_settings_voice_after 1280x720 err=0
-[QA 15552ms] CAPTURE en_1280_02_settings_voice_scrolled 1280x720 err=0
-[QA 15585ms] SETTINGS_NAV_CLICK controls CONTROLS
-[QA 16181ms] CAPTURE en_1280_02_settings_controls 1280x720 err=0
-[QA 16184ms] AUDIT en_1280_settings_controls controls=411 buttons=10 issues=0
-[QA 16185ms]   SETTINGS_CLICK[controls] text= name=@Button@639
-[QA 16215ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@827
-[QA 16555ms]   SETTINGS_CLICK[controls] text= name=Toggle
-[QA 16845ms] CAPTURE en_1280_02_settings_controls_after 1280x720 err=0
-[QA 17131ms] CAPTURE en_1280_02_settings_controls_scrolled 1280x720 err=0
-[QA 17179ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
-[QA 17810ms] CAPTURE en_1280_02_settings_gameplay 1280x720 err=0
-[QA 17813ms] AUDIT en_1280_settings_gameplay controls=411 buttons=15 issues=0
-[QA 17814ms]   SETTINGS_CLICK[gameplay] text= name=@Button@639
-[QA 17818ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 17936ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 18072ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 18204ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 18336ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 18468ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 18598ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
-[QA 18930ms] CAPTURE en_1280_02_settings_gameplay_after 1280x720 err=0
-[QA 19241ms] CAPTURE en_1280_02_settings_gameplay_scrolled 1280x720 err=0
-[QA 19266ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
-[QA 19891ms] CAPTURE en_1280_02_settings_accessibility 1280x720 err=0
-[QA 19895ms] AUDIT en_1280_settings_accessibility controls=411 buttons=14 issues=0
-[QA 19895ms]   SETTINGS_CLICK[accessibility] text= name=@Button@639
-[QA 19900ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 20036ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 20169ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 20302ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 20609ms] CAPTURE en_1280_02_settings_accessibility_after 1280x720 err=0
-[QA 20900ms] CAPTURE en_1280_02_settings_accessibility_scrolled 1280x720 err=0
-[QA 21418ms] CAPTURE en_1280_02_settings_reset_confirm 1280x720 err=0
-[QA 21421ms] AUDIT en_1280_settings_reset_confirm controls=430 buttons=16 issues=0
-[QA 21422ms] SETTINGS_DONE en_1280
-[QA 23397ms] CAPTURE en_1280_03_custom_profile 1280x720 err=0
-[QA 23399ms] AUDIT en_1280_custom_profile controls=273 buttons=8 issues=0
-[QA 23742ms] CAPTURE en_1280_03_custom_profile_scrolled 1280x720 err=0
-[QA 23744ms] AUDIT en_1280_custom_profile_scrolled controls=273 buttons=8 issues=0
-[QA 24503ms] CAPTURE en_1280_03_custom_colors 1280x720 err=0
-[QA 24506ms] AUDIT en_1280_custom_colors controls=273 buttons=31 issues=0
-[QA 24877ms] CAPTURE en_1280_03_custom_colors_scrolled 1280x720 err=0
-[QA 24880ms] AUDIT en_1280_custom_colors_scrolled controls=273 buttons=31 issues=0
-[QA 25605ms] CAPTURE en_1280_03_custom_accessories 1280x720 err=0
-[QA 25608ms] AUDIT en_1280_custom_accessories controls=273 buttons=17 issues=0
-[QA 25938ms] CAPTURE en_1280_03_custom_accessories_scrolled 1280x720 err=0
-[QA 25941ms] AUDIT en_1280_custom_accessories_scrolled controls=273 buttons=17 issues=0
-[QA 26694ms] CAPTURE en_1280_03_custom_abilities 1280x720 err=0
-[QA 26698ms] AUDIT en_1280_custom_abilities controls=273 buttons=17 issues=0
-[QA 27034ms] CAPTURE en_1280_03_custom_abilities_scrolled 1280x720 err=0
-[QA 27038ms] AUDIT en_1280_custom_abilities_scrolled controls=273 buttons=17 issues=0
-[QA 27806ms] CAPTURE en_1280_03_custom_progress 1280x720 err=0
-[QA 27808ms] AUDIT en_1280_custom_progress controls=273 buttons=8 issues=0
-[QA 28149ms] CAPTURE en_1280_03_custom_progress_scrolled 1280x720 err=0
-[QA 28151ms] AUDIT en_1280_custom_progress_scrolled controls=273 buttons=8 issues=0
-[QA 28571ms] ABILITIES_PAGE CustomizePage3:<VBoxContainer#371028133805>
-[QA 28572ms] ABILITIES_INIT owned=[] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
-[QA 28833ms] CAPTURE en_1280_03_abilities_initial 1280x720 err=0
-[QA 28836ms] AUDIT en_1280_abilities_initial controls=273 buttons=17 issues=0
-[QA 28837ms] ABILITY_CARDS initial count=9
-[QA 28837ms]   CARD 0 action='Unlock' disabled=false labels=["Ground Hit", "Loadout full — unequip an action first", "Unlock"]
-[QA 28837ms]   CARD 1 action='Unlock' disabled=false labels=["Fly", "Loadout full — unequip an action first", "Unlock"]
-[QA 28837ms]   CARD 2 action='Unlock' disabled=false labels=["Barrier", "Loadout full — unequip an action first", "Unlock"]
-[QA 28837ms]   CARD 3 action='Unlock' disabled=false labels=["Vortex", "Loadout full — unequip an action first", "Unlock"]
-[QA 28837ms]   CARD 4 action='Unlock' disabled=false labels=["Surge", "Loadout full — unequip an action first", "Unlock"]
-[QA 28837ms]   CARD 5 action='Unequip' disabled=false labels=["JUMP", "Owned [jump]", "Unequip"]
-[QA 28837ms]   CARD 6 action='Unequip' disabled=false labels=["PUNCH", "Owned [punch]", "Unequip"]
-[QA 28837ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 28837ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 28837ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
-[QA 28837ms] ABILITY_CLICK unlock step=0 disabled=false
-[QA 29010ms] ABILITY_CLICK unlock step=1 disabled=false
-[QA 29330ms] ABILITY_CLICK unlock step=2 disabled=false
-[QA 29652ms] ABILITY_CLICK unlock step=3 disabled=false
-[QA 29976ms] ABILITY_CLICK unlock step=4 disabled=false
-[QA 30863ms] CAPTURE en_1280_03_abilities_unlocked 1280x720 err=0
-[QA 30867ms] AUDIT en_1280_abilities_unlocked controls=273 buttons=17 issues=0
-[QA 30867ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
-[QA 30867ms] ABILITY_CARDS unlocked count=9
-[QA 30867ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned", "Equip"]
-[QA 30867ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned", "Equip"]
-[QA 30867ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 30867ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 30867ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 30867ms]   CARD 5 action='Unequip' disabled=false labels=["JUMP", "Owned [jump]", "Unequip"]
-[QA 30867ms]   CARD 6 action='Unequip' disabled=false labels=["PUNCH", "Owned [punch]", "Unequip"]
-[QA 30867ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 30867ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 30867ms] ABILITY_CLICK unequip step=0
-[QA 31041ms] ABILITY_CLICK unequip step=1
-[QA 31617ms] CAPTURE en_1280_03_abilities_unequipped 1280x720 err=0
-[QA 31617ms] ABILITIES_AFTER_UNEQUIP equipped=["grab", "dash"] slots={ "grab": "grab", "dash": "dash" }
-[QA 31618ms] ABILITY_CARDS unequipped count=9
-[QA 31618ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned", "Equip"]
-[QA 31618ms]   CARD 1 action='Equip' disabled=false labels=["Fly", "Owned", "Equip"]
-[QA 31618ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned", "Equip"]
-[QA 31618ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned", "Equip"]
-[QA 31618ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned", "Equip"]
-[QA 31618ms]   CARD 5 action='Equip' disabled=false labels=["JUMP", "Always available", "Equip"]
-[QA 31618ms]   CARD 6 action='Equip' disabled=false labels=["PUNCH", "Always available", "Equip"]
-[QA 31618ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 31618ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 31618ms] ABILITY_CLICK equip step=0 disabled=false equipped=["grab", "dash"]
-[QA 31787ms] ABILITY_CLICK equip step=1 disabled=false equipped=["grab", "dash", "ground_hit"]
-[QA 32104ms] ABILITY_CLICK equip step=2 disabled=true equipped=["grab", "dash", "ground_hit", "fly"]
-[QA 32104ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["grab", "dash", "ground_hit", "fly"]
-[QA 32661ms] CAPTURE en_1280_03_abilities_equipped 1280x720 err=0
-[QA 32665ms] AUDIT en_1280_abilities_equipped controls=273 buttons=17 issues=0
-[QA 32665ms] ABILITIES_EQUIPPED equipped=["grab", "dash", "ground_hit", "fly"] slots={ "grab": "grab", "dash": "dash", "ground_hit": "jump", "fly": "punch" }
-[QA 32666ms] ABILITY_CARDS equipped count=9
-[QA 32666ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [jump]", "Unequip"]
-[QA 32666ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [punch]", "Unequip"]
-[QA 32666ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 32666ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 32666ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 32666ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
-[QA 32666ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
-[QA 32666ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 32666ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 32666ms] ABILITY_CLICK unequip_final text=Unequip
-[QA 33097ms] CAPTURE en_1280_03_abilities_unequipped_one 1280x720 err=0
-[QA 33097ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["grab", "dash", "fly"]
-[QA 33097ms] ABILITY_CLICK re_equip
-[QA 33532ms] CAPTURE en_1280_03_abilities_final 1280x720 err=0
-[QA 33532ms] ABILITIES_FINAL equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
-[QA 33532ms] ABILITY_CARDS final count=9
-[QA 33532ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
-[QA 33532ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
-[QA 33532ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 33532ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 33532ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 33532ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
-[QA 33532ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
-[QA 33532ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 33532ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 33905ms] CAPTURE en_1280_03_abilities_scrolled 1280x720 err=0
-[QA 33909ms] AUDIT en_1280_abilities_scrolled controls=273 buttons=17 issues=0
-[QA 33910ms] CUSTOMIZATION_DONE en_1280
-[QA 35171ms] CAPTURE en_1280_04_shop 1280x720 err=0
-[QA 35173ms] AUDIT en_1280_shop controls=94 buttons=10 issues=0
-[QA 35173ms] MISC_DONE shop
-[QA 36690ms] CAPTURE en_1280_04_results 1280x720 err=0
-[QA 36692ms] AUDIT en_1280_results controls=122 buttons=5 issues=0
-[QA 37153ms] CAPTURE en_1280_04_results_leaderboard 1280x720 err=0
-[QA 37156ms] AUDIT en_1280_results_leaderboard controls=122 buttons=5 issues=0
-[QA 37724ms] CAPTURE en_1280_04_results_rewards 1280x720 err=0
-[QA 37728ms] AUDIT en_1280_results_rewards controls=315 buttons=11 issues=0
-[QA 37728ms] MISC_DONE results
-[QA 38933ms] CAPTURE en_1280_04_lobby 1280x720 err=0
-[QA 38936ms] AUDIT en_1280_lobby controls=133 buttons=7 issues=0
-[QA 39233ms] CAPTURE en_1280_04_lobby_scrolled 1280x720 err=0
-[QA 39235ms] AUDIT en_1280_lobby_scrolled controls=133 buttons=7 issues=0
-[QA 39260ms] MISC_DONE lobby
-[QA 41977ms] CAPTURE en_1280_04_tutorial 1280x720 err=0
-[QA 41979ms] AUDIT en_1280_tutorial controls=29 buttons=3 issues=0
-[QA 41979ms] MISC_DONE tutorial
-[QA 43076ms] CAPTURE en_1280_04_quality 1280x720 err=0
-[QA 43077ms] AUDIT en_1280_quality controls=11 buttons=4 issues=0
-[QA 43077ms] MISC_DONE quality
-[QA 44250ms] CAPTURE en_1280_04_loading 1280x720 err=0
-[QA 44250ms] AUDIT en_1280_loading controls=15 buttons=0 issues=0
-[QA 44250ms] MISC_DONE loading
-[QA 50218ms] CAPTURE en_1280_05_arena_hud 1280x720 err=0
-[QA 50220ms] AUDIT en_1280_arena_hud controls=94 buttons=0 issues=0
-[QA 50220ms] GAME_ROOM rm=RoundManager:<Node#517291905105> player=P1:<CharacterBody3D#533481917996>
-[QA 50220ms] TOUCH_SLOTS action->slot { "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
-[QA 50220ms] TOUCH_TRIGGER slot=grab action=grab center=(1217.832, 557.832)
-[QA 50979ms] CAPTURE en_1280_05_touch_grab 1280x720 err=0
-[QA 51057ms] TOUCH_TRIGGER slot=dash action=dash center=(1117.832, 569.832)
-[QA 51969ms] CAPTURE en_1280_05_touch_dash 1280x720 err=0
-[QA 52048ms] TOUCH_TRIGGER slot=jump action=fly center=(1217.832, 657.832)
-[QA 52985ms] CAPTURE en_1280_05_touch_fly 1280x720 err=0
-[QA 53067ms] TOUCH_TRIGGER slot=punch action=ground_hit center=(1117.832, 657.832)
-[QA 53960ms] CAPTURE en_1280_05_touch_ground_hit 1280x720 err=0
-[QA 54173ms] ABILITY_TRY ground_hit equipped=true
-[QA 55615ms] CAPTURE en_1280_05_ability_ground_hit 1280x720 err=0
-[QA 55615ms] ABILITY_CD ground_hit { "fly": 0.0, "ground_hit": 1.10866666666667 }
-[QA 55615ms] ABILITY_TRY fly equipped=true
-[QA 56948ms] CAPTURE en_1280_05_ability_fly 1280x720 err=0
-[QA 56948ms] ABILITY_CD fly { "fly": 0.25, "ground_hit": 0.0 }
-[QA 56948ms] ABILITY_TRY barrier equipped=false
-[QA 58251ms] CAPTURE en_1280_05_ability_barrier 1280x720 err=0
-[QA 58251ms] ABILITY_CD barrier { "fly": 0.0, "ground_hit": 0.0, "barrier": 6.86666666666667 }
-[QA 58251ms] ABILITY_TRY vortex equipped=false
-[QA 59558ms] CAPTURE en_1280_05_ability_vortex 1280x720 err=0
-[QA 59558ms] ABILITY_CD vortex { "fly": 0.0, "ground_hit": 0.0, "barrier": 5.73333333333334, "vortex": 5.36666666666667 }
-[QA 59558ms] ABILITY_TRY surge equipped=false
-[QA 60902ms] CAPTURE en_1280_05_ability_surge 1280x720 err=0
-[QA 60903ms] ABILITY_CD surge { "fly": 0.0, "ground_hit": 0.0, "barrier": 4.58333333333335, "vortex": 4.21666666666667, "surge": 7.84999999999995 }
-[QA 60904ms] AUDIT en_1280_arena_after_abilities controls=94 buttons=0 issues=0
-[QA 61595ms] CAPTURE en_1280_05_pause_menu 1280x720 err=0
-[QA 61597ms] AUDIT en_1280_pause_menu controls=94 buttons=3 issues=0
-[QA 62189ms] CAPTURE en_1280_05_pause_audio 1280x720 err=0
-[QA 62191ms] AUDIT en_1280_pause_audio controls=94 buttons=4 issues=0
-[QA 62191ms] GAMEPLAY_DONE en_1280
-[QA 62257ms] === PASS 412x915 AR ===
-[QA 63892ms] CAPTURE ar_412_01_main_menu 412x915 err=0
-[QA 63894ms] AUDIT ar_412_main_menu controls=76 buttons=10 issues=0
-[QA 63894ms] MENU_CLICK how_to_play
-[QA 64469ms] CAPTURE ar_412_menu_how_to_play 412x915 err=0
-[QA 64472ms] AUDIT ar_412_menu_how_to_play controls=111 buttons=11 issues=0
-[QA 64632ms] MENU_CLICK rewards
-[QA 65337ms] CAPTURE ar_412_menu_rewards 412x915 err=0
-[QA 65340ms] AUDIT ar_412_menu_rewards controls=269 buttons=16 issues=0
-[QA 65460ms] MENU_CLICK credits
-[QA 66107ms] CAPTURE ar_412_menu_credits 412x915 err=0
-[QA 66109ms] AUDIT ar_412_menu_credits controls=100 buttons=11 issues=0
-[QA 66263ms] MENU_CLICK play
-[QA 66951ms] CAPTURE ar_412_menu_play 412x915 err=0
-[QA 66954ms] AUDIT ar_412_menu_play controls=205 buttons=13 issues=0
-[QA 67076ms] MAIN_MENU_DONE ar_412
-[QA 68202ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
-[QA 68206ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=0
-[QA 68206ms] SETTINGS_NAV_CLICK graphics الرسوميات
-[QA 68695ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
-[QA 68699ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=0
-[QA 68699ms]   SETTINGS_CLICK[graphics] text= name=@Button@2777
-[QA 68749ms]   SETTINGS_CLICK[graphics] text=منخفضة name=@Button@2794
-[QA 68881ms]   SETTINGS_CLICK[graphics] text=متوسطة name=@Button@2795
-[QA 69013ms]   SETTINGS_CLICK[graphics] text=عالية name=@Button@2796
-[QA 69143ms]   SETTINGS_CLICK[graphics] text=اقتصادية name=@Button@2797
-[QA 69273ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 69405ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 69534ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 69767ms] CAPTURE ar_412_02_settings_graphics_after 412x915 err=0
-[QA 70042ms] CAPTURE ar_412_02_settings_graphics_scrolled 412x915 err=0
-[QA 70130ms] SETTINGS_NAV_CLICK audio الصوت
-[QA 70689ms] CAPTURE ar_412_02_settings_audio 412x915 err=0
-[QA 70693ms] AUDIT ar_412_settings_audio controls=411 buttons=12 issues=0
-[QA 70694ms]   SETTINGS_CLICK[audio] text= name=@Button@2777
-[QA 70742ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 70863ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 70996ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 71127ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 71360ms] CAPTURE ar_412_02_settings_audio_after 412x915 err=0
-[QA 71647ms] CAPTURE ar_412_02_settings_audio_scrolled 412x915 err=0
-[QA 71736ms] SETTINGS_NAV_CLICK voice المحادثة الصوتية
-[QA 72298ms] CAPTURE ar_412_02_settings_voice 412x915 err=0
-[QA 72302ms] AUDIT ar_412_settings_voice controls=411 buttons=11 issues=0
-[QA 72302ms]   SETTINGS_CLICK[voice] text= name=@Button@2777
-[QA 72351ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 72472ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 72603ms]   SETTINGS_CLICK[voice] text=اختبار المايك name=@Button@2917
-[QA 72848ms] CAPTURE ar_412_02_settings_voice_after 412x915 err=0
-[QA 73137ms] CAPTURE ar_412_02_settings_voice_scrolled 412x915 err=0
-[QA 73222ms] SETTINGS_NAV_CLICK controls التحكم
-[QA 73782ms] CAPTURE ar_412_02_settings_controls 412x915 err=0
-[QA 73786ms] AUDIT ar_412_settings_controls controls=411 buttons=10 issues=0
-[QA 73786ms]   SETTINGS_CLICK[controls] text= name=@Button@2777
-[QA 73855ms]   SETTINGS_CLICK[controls] text=تخصيص الأزرار name=@Button@2965
-[QA 73980ms]   SETTINGS_CLICK[controls] text= name=Toggle
-[QA 74224ms] CAPTURE ar_412_02_settings_controls_after 412x915 err=0
-[QA 74523ms] CAPTURE ar_412_02_settings_controls_scrolled 412x915 err=0
-[QA 74598ms] SETTINGS_NAV_CLICK gameplay اللعب
-[QA 75184ms] CAPTURE ar_412_02_settings_gameplay 412x915 err=0
-[QA 75187ms] AUDIT ar_412_settings_gameplay controls=411 buttons=15 issues=0
-[QA 75188ms]   SETTINGS_CLICK[gameplay] text= name=@Button@2777
-[QA 75249ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 75370ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 75492ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 75634ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 75775ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 75918ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 76060ms]   SETTINGS_CLICK[gameplay] text=ساحة المحيط name=MenuMapButton
-[QA 76312ms] CAPTURE ar_412_02_settings_gameplay_after 412x915 err=0
-[QA 76634ms] CAPTURE ar_412_02_settings_gameplay_scrolled 412x915 err=0
-[QA 76710ms] SETTINGS_NAV_CLICK accessibility إمكانية الوصول
-[QA 77285ms] CAPTURE ar_412_02_settings_accessibility 412x915 err=0
-[QA 77289ms] AUDIT ar_412_settings_accessibility controls=411 buttons=14 issues=0
-[QA 77289ms]   SETTINGS_CLICK[accessibility] text= name=@Button@2777
-[QA 77351ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 77479ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 77601ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 77722ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 77968ms] CAPTURE ar_412_02_settings_accessibility_after 412x915 err=0
-[QA 78267ms] CAPTURE ar_412_02_settings_accessibility_scrolled 412x915 err=0
-[QA 78798ms] CAPTURE ar_412_02_settings_reset_confirm 412x915 err=0
-[QA 78801ms] AUDIT ar_412_settings_reset_confirm controls=430 buttons=16 issues=0
-[QA 78801ms] SETTINGS_DONE ar_412
-[QA 80632ms] CAPTURE ar_412_03_custom_profile 412x915 err=0
-[QA 80634ms] AUDIT ar_412_custom_profile controls=273 buttons=8 issues=0
-[QA 80921ms] CAPTURE ar_412_03_custom_profile_scrolled 412x915 err=0
-[QA 80922ms] AUDIT ar_412_custom_profile_scrolled controls=273 buttons=8 issues=0
-[QA 81602ms] CAPTURE ar_412_03_custom_colors 412x915 err=0
-[QA 81605ms] AUDIT ar_412_custom_colors controls=273 buttons=31 issues=0
-[QA 81880ms] CAPTURE ar_412_03_custom_colors_scrolled 412x915 err=0
-[QA 81882ms] AUDIT ar_412_custom_colors_scrolled controls=273 buttons=31 issues=0
-[QA 82577ms] CAPTURE ar_412_03_custom_accessories 412x915 err=0
-[QA 82580ms] AUDIT ar_412_custom_accessories controls=273 buttons=17 issues=0
-[QA 82846ms] CAPTURE ar_412_03_custom_accessories_scrolled 412x915 err=0
-[QA 82849ms] AUDIT ar_412_custom_accessories_scrolled controls=273 buttons=17 issues=0
-[QA 83553ms] CAPTURE ar_412_03_custom_abilities 412x915 err=0
-[QA 83557ms] AUDIT ar_412_custom_abilities controls=273 buttons=17 issues=0
-[QA 83815ms] CAPTURE ar_412_03_custom_abilities_scrolled 412x915 err=0
-[QA 83818ms] AUDIT ar_412_custom_abilities_scrolled controls=273 buttons=17 issues=0
-[QA 84514ms] CAPTURE ar_412_03_custom_progress 412x915 err=0
-[QA 84516ms] AUDIT ar_412_custom_progress controls=273 buttons=8 issues=0
-[QA 84804ms] CAPTURE ar_412_03_custom_progress_scrolled 412x915 err=0
-[QA 84806ms] AUDIT ar_412_custom_progress_scrolled controls=273 buttons=8 issues=0
-[QA 85274ms] ABILITIES_PAGE CustomizePage3:<VBoxContainer#636863123062>
-[QA 85274ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
-[QA 85422ms] CAPTURE ar_412_03_abilities_initial 412x915 err=0
-[QA 85425ms] AUDIT ar_412_abilities_initial controls=273 buttons=17 issues=0
-[QA 85425ms] ABILITY_CARDS initial count=9
-[QA 85425ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [punch]", "إزالة"]
-[QA 85425ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [jump]", "إزالة"]
-[QA 85425ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
-[QA 85425ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
-[QA 85425ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
-[QA 85425ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
-[QA 85425ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
-[QA 85425ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
-[QA 85425ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
-[QA 85425ms] ABILITY_LABELS equip=تجهيز unequip=إزالة unlock=إلغاء القفل
-[QA 85790ms] CAPTURE ar_412_03_abilities_unlocked 412x915 err=0
-[QA 85793ms] AUDIT ar_412_abilities_unlocked controls=273 buttons=17 issues=0
-[QA 85793ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"]
-[QA 85793ms] ABILITY_CARDS unlocked count=9
-[QA 85793ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [punch]", "إزالة"]
-[QA 85793ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [jump]", "إزالة"]
-[QA 85793ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
-[QA 85793ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
-[QA 85793ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
-[QA 85793ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
-[QA 85793ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
-[QA 85793ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
-[QA 85793ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
-[QA 85793ms] ABILITY_CLICK unequip step=0
-[QA 86023ms] ABILITY_CLICK unequip step=1
-[QA 86476ms] CAPTURE ar_412_03_abilities_unequipped 412x915 err=0
-[QA 86476ms] ABILITIES_AFTER_UNEQUIP equipped=["grab", "dash"] slots={ "grab": "grab", "dash": "dash" }
-[QA 86476ms] ABILITY_CARDS unequipped count=9
-[QA 86476ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة", "تجهيز"]
-[QA 86476ms]   CARD 1 action='تجهيز' disabled=false labels=["طيران", "مملوكة", "تجهيز"]
-[QA 86476ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة", "تجهيز"]
-[QA 86476ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة", "تجهيز"]
-[QA 86476ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة", "تجهيز"]
-[QA 86476ms]   CARD 5 action='تجهيز' disabled=false labels=["قفز", "متاح دائمًا", "تجهيز"]
-[QA 86476ms]   CARD 6 action='تجهيز' disabled=false labels=["لكمة", "متاح دائمًا", "تجهيز"]
-[QA 86476ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
-[QA 86476ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
-[QA 86476ms] ABILITY_CLICK equip step=0 disabled=false equipped=["grab", "dash"]
-[QA 86708ms] ABILITY_CLICK equip step=1 disabled=false equipped=["grab", "dash", "ground_hit"]
-[QA 87029ms] ABILITY_CLICK equip step=2 disabled=true equipped=["grab", "dash", "ground_hit", "fly"]
-[QA 87029ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["grab", "dash", "ground_hit", "fly"]
-[QA 87483ms] CAPTURE ar_412_03_abilities_equipped 412x915 err=0
-[QA 87486ms] AUDIT ar_412_abilities_equipped controls=273 buttons=17 issues=0
-[QA 87487ms] ABILITIES_EQUIPPED equipped=["grab", "dash", "ground_hit", "fly"] slots={ "grab": "grab", "dash": "dash", "ground_hit": "jump", "fly": "punch" }
-[QA 87487ms] ABILITY_CARDS equipped count=9
-[QA 87487ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [jump]", "إزالة"]
-[QA 87487ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [punch]", "إزالة"]
-[QA 87487ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
-[QA 87487ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
-[QA 87487ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
-[QA 87487ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
-[QA 87487ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
-[QA 87487ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
-[QA 87487ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
-[QA 87487ms] ABILITY_CLICK unequip_final text=إزالة
-[QA 87866ms] CAPTURE ar_412_03_abilities_unequipped_one 412x915 err=0
-[QA 87866ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["grab", "dash", "fly"]
-[QA 87866ms] ABILITY_CLICK re_equip
-[QA 88252ms] CAPTURE ar_412_03_abilities_final 412x915 err=0
-[QA 88253ms] ABILITIES_FINAL equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
-[QA 88253ms] ABILITY_CARDS final count=9
-[QA 88253ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [punch]", "إزالة"]
-[QA 88253ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [jump]", "إزالة"]
-[QA 88253ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
-[QA 88253ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
-[QA 88253ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
-[QA 88253ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
-[QA 88253ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
-[QA 88253ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
-[QA 88253ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
-[QA 88578ms] CAPTURE ar_412_03_abilities_scrolled 412x915 err=0
-[QA 88581ms] AUDIT ar_412_abilities_scrolled controls=273 buttons=17 issues=0
-[QA 88581ms] CUSTOMIZATION_DONE ar_412
-[QA 88720ms] === PASS 800x600 EN ===
-[QA 89898ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
-[QA 89902ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=0
-[QA 89902ms] SETTINGS_NAV_CLICK graphics GRAPHICS
-[QA 90403ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
-[QA 90407ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=0
-[QA 90407ms]   SETTINGS_CLICK[graphics] text= name=@Button@3768
-[QA 90444ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@3785
-[QA 90574ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@3786
-[QA 90699ms]   SETTINGS_CLICK[graphics] text=High name=@Button@3787
-[QA 90824ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@3788
-[QA 90948ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 91073ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 91196ms]   SETTINGS_CLICK[graphics] text= name=Toggle
-[QA 91464ms] CAPTURE en_800_02_settings_graphics_after 800x600 err=0
-[QA 91791ms] CAPTURE en_800_02_settings_graphics_scrolled 800x600 err=0
-[QA 91844ms] SETTINGS_NAV_CLICK audio AUDIO
-[QA 92458ms] CAPTURE en_800_02_settings_audio 800x600 err=0
-[QA 92462ms] AUDIT en_800_settings_audio controls=411 buttons=12 issues=0
-[QA 92462ms]   SETTINGS_CLICK[audio] text= name=@Button@3768
-[QA 92499ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 92630ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 92757ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 92884ms]   SETTINGS_CLICK[audio] text= name=Toggle
-[QA 93157ms] CAPTURE en_800_02_settings_audio_after 800x600 err=0
-[QA 93457ms] CAPTURE en_800_02_settings_audio_scrolled 800x600 err=0
-[QA 93536ms] SETTINGS_NAV_CLICK voice VOICE
-[QA 94126ms] CAPTURE en_800_02_settings_voice 800x600 err=0
-[QA 94129ms] AUDIT en_800_settings_voice controls=411 buttons=11 issues=0
-[QA 94129ms]   SETTINGS_CLICK[voice] text= name=@Button@3768
-[QA 94166ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 94294ms]   SETTINGS_CLICK[voice] text= name=Toggle
-[QA 94419ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@3908
-[QA 94730ms] CAPTURE en_800_02_settings_voice_after 800x600 err=0
-[QA 95032ms] CAPTURE en_800_02_settings_voice_scrolled 800x600 err=0
-[QA 95110ms] SETTINGS_NAV_CLICK controls CONTROLS
-[QA 95723ms] CAPTURE en_800_02_settings_controls 800x600 err=0
-[QA 95727ms] AUDIT en_800_settings_controls controls=411 buttons=10 issues=0
-[QA 95727ms]   SETTINGS_CLICK[controls] text= name=@Button@3768
-[QA 95763ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@3956
-[QA 95898ms]   SETTINGS_CLICK[controls] text= name=Toggle
-[QA 96200ms] CAPTURE en_800_02_settings_controls_after 800x600 err=0
-[QA 96536ms] CAPTURE en_800_02_settings_controls_scrolled 800x600 err=0
-[QA 96606ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
-[QA 97247ms] CAPTURE en_800_02_settings_gameplay 800x600 err=0
-[QA 97250ms] AUDIT en_800_settings_gameplay controls=411 buttons=15 issues=0
-[QA 97251ms]   SETTINGS_CLICK[gameplay] text= name=@Button@3768
-[QA 97296ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 97432ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 97566ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 97700ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 97832ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 97963ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
-[QA 98096ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
-[QA 98412ms] CAPTURE en_800_02_settings_gameplay_after 800x600 err=0
-[QA 98755ms] CAPTURE en_800_02_settings_gameplay_scrolled 800x600 err=0
-[QA 98825ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
-[QA 99470ms] CAPTURE en_800_02_settings_accessibility 800x600 err=0
-[QA 99474ms] AUDIT en_800_settings_accessibility controls=411 buttons=14 issues=0
-[QA 99474ms]   SETTINGS_CLICK[accessibility] text= name=@Button@3768
-[QA 99519ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 99657ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 99792ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 99927ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
-[QA 100231ms] CAPTURE en_800_02_settings_accessibility_after 800x600 err=0
-[QA 100565ms] CAPTURE en_800_02_settings_accessibility_scrolled 800x600 err=0
-[QA 101146ms] CAPTURE en_800_02_settings_reset_confirm 800x600 err=0
-[QA 101150ms] AUDIT en_800_settings_reset_confirm controls=430 buttons=16 issues=0
-[QA 101150ms] SETTINGS_DONE en_800
-[QA 103046ms] CAPTURE en_800_03_custom_profile 800x600 err=0
-[QA 103048ms] AUDIT en_800_custom_profile controls=273 buttons=8 issues=0
-[QA 103328ms] CAPTURE en_800_03_custom_profile_scrolled 800x600 err=0
-[QA 103330ms] AUDIT en_800_custom_profile_scrolled controls=273 buttons=8 issues=0
-[QA 104065ms] CAPTURE en_800_03_custom_colors 800x600 err=0
-[QA 104068ms] AUDIT en_800_custom_colors controls=273 buttons=31 issues=0
-[QA 104341ms] CAPTURE en_800_03_custom_colors_scrolled 800x600 err=0
-[QA 104344ms] AUDIT en_800_custom_colors_scrolled controls=273 buttons=31 issues=0
-[QA 105053ms] CAPTURE en_800_03_custom_accessories 800x600 err=0
-[QA 105055ms] AUDIT en_800_custom_accessories controls=273 buttons=17 issues=0
-[QA 105350ms] CAPTURE en_800_03_custom_accessories_scrolled 800x600 err=0
-[QA 105353ms] AUDIT en_800_custom_accessories_scrolled controls=273 buttons=17 issues=0
-[QA 106093ms] CAPTURE en_800_03_custom_abilities 800x600 err=0
-[QA 106097ms] AUDIT en_800_custom_abilities controls=273 buttons=17 issues=0
-[QA 106394ms] CAPTURE en_800_03_custom_abilities_scrolled 800x600 err=0
-[QA 106397ms] AUDIT en_800_custom_abilities_scrolled controls=273 buttons=17 issues=0
-[QA 107130ms] CAPTURE en_800_03_custom_progress 800x600 err=0
-[QA 107132ms] AUDIT en_800_custom_progress controls=273 buttons=8 issues=0
-[QA 107411ms] CAPTURE en_800_03_custom_progress_scrolled 800x600 err=0
-[QA 107413ms] AUDIT en_800_custom_progress_scrolled controls=273 buttons=8 issues=0
-[QA 107887ms] ABILITIES_PAGE CustomizePage3:<VBoxContainer#751954824972>
-[QA 107887ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
-[QA 108082ms] CAPTURE en_800_03_abilities_initial 800x600 err=0
-[QA 108085ms] AUDIT en_800_abilities_initial controls=273 buttons=17 issues=0
-[QA 108086ms] ABILITY_CARDS initial count=9
-[QA 108086ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
-[QA 108086ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
-[QA 108086ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 108086ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 108086ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 108086ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
-[QA 108086ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
-[QA 108086ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 108086ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 108086ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
-[QA 108478ms] CAPTURE en_800_03_abilities_unlocked 800x600 err=0
-[QA 108482ms] AUDIT en_800_abilities_unlocked controls=273 buttons=17 issues=0
-[QA 108482ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"]
-[QA 108482ms] ABILITY_CARDS unlocked count=9
-[QA 108482ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
-[QA 108482ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
-[QA 108482ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 108482ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 108482ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 108482ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
-[QA 108482ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
-[QA 108482ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 108482ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 108482ms] ABILITY_CLICK unequip step=0
-[QA 108689ms] ABILITY_CLICK unequip step=1
-[QA 109201ms] CAPTURE en_800_03_abilities_unequipped 800x600 err=0
-[QA 109201ms] ABILITIES_AFTER_UNEQUIP equipped=["grab", "dash"] slots={ "grab": "grab", "dash": "dash" }
-[QA 109201ms] ABILITY_CARDS unequipped count=9
-[QA 109201ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned", "Equip"]
-[QA 109201ms]   CARD 1 action='Equip' disabled=false labels=["Fly", "Owned", "Equip"]
-[QA 109201ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned", "Equip"]
-[QA 109201ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned", "Equip"]
-[QA 109201ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned", "Equip"]
-[QA 109201ms]   CARD 5 action='Equip' disabled=false labels=["JUMP", "Always available", "Equip"]
-[QA 109201ms]   CARD 6 action='Equip' disabled=false labels=["PUNCH", "Always available", "Equip"]
-[QA 109201ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 109201ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 109201ms] ABILITY_CLICK equip step=0 disabled=false equipped=["grab", "dash"]
-[QA 109410ms] ABILITY_CLICK equip step=1 disabled=false equipped=["grab", "dash", "ground_hit"]
-[QA 109740ms] ABILITY_CLICK equip step=2 disabled=true equipped=["grab", "dash", "ground_hit", "fly"]
-[QA 109740ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["grab", "dash", "ground_hit", "fly"]
-[QA 110251ms] CAPTURE en_800_03_abilities_equipped 800x600 err=0
-[QA 110254ms] AUDIT en_800_abilities_equipped controls=273 buttons=17 issues=0
-[QA 110255ms] ABILITIES_EQUIPPED equipped=["grab", "dash", "ground_hit", "fly"] slots={ "grab": "grab", "dash": "dash", "ground_hit": "jump", "fly": "punch" }
-[QA 110255ms] ABILITY_CARDS equipped count=9
-[QA 110255ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [jump]", "Unequip"]
-[QA 110255ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [punch]", "Unequip"]
-[QA 110255ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 110255ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 110255ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 110255ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
-[QA 110255ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
-[QA 110255ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 110255ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 110255ms] ABILITY_CLICK unequip_final text=Unequip
-[QA 110659ms] CAPTURE en_800_03_abilities_unequipped_one 800x600 err=0
-[QA 110660ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["grab", "dash", "fly"]
-[QA 110660ms] ABILITY_CLICK re_equip
-[QA 111039ms] CAPTURE en_800_03_abilities_final 800x600 err=0
-[QA 111040ms] ABILITIES_FINAL equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
-[QA 111040ms] ABILITY_CARDS final count=9
-[QA 111040ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
-[QA 111040ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
-[QA 111040ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
-[QA 111040ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
-[QA 111040ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
-[QA 111040ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
-[QA 111040ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
-[QA 111040ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
-[QA 111040ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
-[QA 111377ms] CAPTURE en_800_03_abilities_scrolled 800x600 err=0
-[QA 111381ms] AUDIT en_800_abilities_scrolled controls=273 buttons=17 issues=0
-[QA 111381ms] CUSTOMIZATION_DONE en_800
+[QA 54ms] === PASS 1280x720 EN ===
+[QA 3861ms] CAPTURE en_1280_01_main_menu 1280x720 err=0
+[QA 3863ms] AUDIT en_1280_main_menu controls=170 buttons=10 issues=0
+[QA 3863ms] MENU_CLICK how_to_play
+[QA 5183ms] CAPTURE en_1280_menu_how_to_play 1280x720 err=0
+[QA 5186ms] AUDIT en_1280_menu_how_to_play controls=209 buttons=11 issues=0
+[QA 5290ms] MENU_CLICK rewards
+[QA 7186ms] CAPTURE en_1280_menu_rewards 1280x720 err=0
+[QA 7189ms] AUDIT en_1280_menu_rewards controls=363 buttons=16 issues=0
+[QA 7305ms] MENU_CLICK credits
+[QA 8790ms] CAPTURE en_1280_menu_credits 1280x720 err=0
+[QA 8793ms] AUDIT en_1280_menu_credits controls=194 buttons=11 issues=0
+[QA 8929ms] MENU_CLICK play
+[QA 10397ms] CAPTURE en_1280_menu_play 1280x720 err=0
+[QA 10401ms] AUDIT en_1280_menu_play controls=297 buttons=13 issues=0
+[QA 10533ms] MAIN_MENU_DONE en_1280
+[QA 11716ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
+[QA 11720ms] AUDIT en_1280_settings_graphics controls=411 buttons=15 issues=0
+[QA 11720ms] SETTINGS_NAV_CLICK graphics GRAPHICS
+[QA 12213ms] CAPTURE en_1280_02_settings_graphics 1280x720 err=0
+[QA 12216ms] AUDIT en_1280_settings_graphics controls=411 buttons=15 issues=0
+[QA 12216ms]   SETTINGS_CLICK[graphics] text= name=@Button@634
+[QA 12223ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@651
+[QA 12346ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@652
+[QA 12466ms]   SETTINGS_CLICK[graphics] text=High name=@Button@653
+[QA 12609ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@654
+[QA 12736ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 12880ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 13013ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 13316ms] CAPTURE en_1280_02_settings_graphics_after 1280x720 err=0
+[QA 13597ms] CAPTURE en_1280_02_settings_graphics_scrolled 1280x720 err=0
+[QA 13630ms] SETTINGS_NAV_CLICK audio AUDIO
+[QA 14242ms] CAPTURE en_1280_02_settings_audio 1280x720 err=0
+[QA 14246ms] AUDIT en_1280_settings_audio controls=411 buttons=12 issues=0
+[QA 14247ms]   SETTINGS_CLICK[audio] text= name=@Button@634
+[QA 14251ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 14365ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 14490ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 14614ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 14906ms] CAPTURE en_1280_02_settings_audio_after 1280x720 err=0
+[QA 15189ms] CAPTURE en_1280_02_settings_audio_scrolled 1280x720 err=0
+[QA 15221ms] SETTINGS_NAV_CLICK voice VOICE
+[QA 15830ms] CAPTURE en_1280_02_settings_voice 1280x720 err=0
+[QA 15833ms] AUDIT en_1280_settings_voice controls=411 buttons=11 issues=0
+[QA 15833ms]   SETTINGS_CLICK[voice] text= name=@Button@634
+[QA 15837ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 15951ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 16074ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@774
+[QA 16382ms] CAPTURE en_1280_02_settings_voice_after 1280x720 err=0
+[QA 16666ms] CAPTURE en_1280_02_settings_voice_scrolled 1280x720 err=0
+[QA 16700ms] SETTINGS_NAV_CLICK controls CONTROLS
+[QA 17316ms] CAPTURE en_1280_02_settings_controls 1280x720 err=0
+[QA 17320ms] AUDIT en_1280_settings_controls controls=411 buttons=10 issues=0
+[QA 17320ms]   SETTINGS_CLICK[controls] text= name=@Button@634
+[QA 17325ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@822
+[QA 17725ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 18027ms] CAPTURE en_1280_02_settings_controls_after 1280x720 err=0
+[QA 18330ms] CAPTURE en_1280_02_settings_controls_scrolled 1280x720 err=0
+[QA 18355ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
+[QA 19000ms] CAPTURE en_1280_02_settings_gameplay 1280x720 err=0
+[QA 19003ms] AUDIT en_1280_settings_gameplay controls=411 buttons=15 issues=0
+[QA 19004ms]   SETTINGS_CLICK[gameplay] text= name=@Button@634
+[QA 19008ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19126ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19266ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19405ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19544ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19681ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 19822ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
+[QA 20175ms] CAPTURE en_1280_02_settings_gameplay_after 1280x720 err=0
+[QA 20478ms] CAPTURE en_1280_02_settings_gameplay_scrolled 1280x720 err=0
+[QA 20502ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
+[QA 21151ms] CAPTURE en_1280_02_settings_accessibility 1280x720 err=0
+[QA 21155ms] AUDIT en_1280_settings_accessibility controls=411 buttons=14 issues=0
+[QA 21155ms]   SETTINGS_CLICK[accessibility] text= name=@Button@634
+[QA 21160ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 21278ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 21397ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 21539ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 21866ms] CAPTURE en_1280_02_settings_accessibility_after 1280x720 err=0
+[QA 22180ms] CAPTURE en_1280_02_settings_accessibility_scrolled 1280x720 err=0
+[QA 22736ms] CAPTURE en_1280_02_settings_reset_confirm 1280x720 err=0
+[QA 22739ms] AUDIT en_1280_settings_reset_confirm controls=430 buttons=16 issues=0
+[QA 22739ms] SETTINGS_DONE en_1280
+[QA 24738ms] CAPTURE en_1280_03_custom_profile 1280x720 err=0
+[QA 24741ms] AUDIT en_1280_custom_profile controls=273 buttons=8 issues=0
+[QA 25104ms] CAPTURE en_1280_03_custom_profile_scrolled 1280x720 err=0
+[QA 25106ms] AUDIT en_1280_custom_profile_scrolled controls=273 buttons=8 issues=0
+[QA 25899ms] CAPTURE en_1280_03_custom_colors 1280x720 err=0
+[QA 25901ms] AUDIT en_1280_custom_colors controls=273 buttons=31 issues=0
+[QA 26304ms] CAPTURE en_1280_03_custom_colors_scrolled 1280x720 err=0
+[QA 26306ms] AUDIT en_1280_custom_colors_scrolled controls=273 buttons=31 issues=0
+[QA 27067ms] CAPTURE en_1280_03_custom_accessories 1280x720 err=0
+[QA 27070ms] AUDIT en_1280_custom_accessories controls=273 buttons=17 issues=0
+[QA 27417ms] CAPTURE en_1280_03_custom_accessories_scrolled 1280x720 err=0
+[QA 27420ms] AUDIT en_1280_custom_accessories_scrolled controls=273 buttons=17 issues=0
+[QA 28184ms] CAPTURE en_1280_03_custom_abilities 1280x720 err=0
+[QA 28188ms] AUDIT en_1280_custom_abilities controls=273 buttons=17 issues=0
+[QA 28535ms] CAPTURE en_1280_03_custom_abilities_scrolled 1280x720 err=0
+[QA 28538ms] AUDIT en_1280_custom_abilities_scrolled controls=273 buttons=17 issues=0
+[QA 29314ms] CAPTURE en_1280_03_custom_progress 1280x720 err=0
+[QA 29316ms] AUDIT en_1280_custom_progress controls=273 buttons=8 issues=0
+[QA 29673ms] CAPTURE en_1280_03_custom_progress_scrolled 1280x720 err=0
+[QA 29675ms] AUDIT en_1280_custom_progress_scrolled controls=273 buttons=8 issues=0
+[QA 30125ms] ABILITIES_PAGE CustomizePage3:<VBoxContainer#371212683181>
+[QA 30125ms] ABILITIES_INIT owned=[] equipped=["jump", "punch", "grab", "dash"] slots={ "jump": "jump", "punch": "punch", "grab": "grab", "dash": "dash" }
+[QA 30408ms] CAPTURE en_1280_03_abilities_initial 1280x720 err=0
+[QA 30412ms] AUDIT en_1280_abilities_initial controls=273 buttons=17 issues=0
+[QA 30412ms] ABILITY_CARDS initial count=9
+[QA 30412ms]   CARD 0 action='Unlock' disabled=false labels=["Ground Hit", "Loadout full — unequip an action first", "Unlock"]
+[QA 30412ms]   CARD 1 action='Unlock' disabled=false labels=["Fly", "Loadout full — unequip an action first", "Unlock"]
+[QA 30412ms]   CARD 2 action='Unlock' disabled=false labels=["Barrier", "Loadout full — unequip an action first", "Unlock"]
+[QA 30412ms]   CARD 3 action='Unlock' disabled=false labels=["Vortex", "Loadout full — unequip an action first", "Unlock"]
+[QA 30412ms]   CARD 4 action='Unlock' disabled=false labels=["Surge", "Loadout full — unequip an action first", "Unlock"]
+[QA 30412ms]   CARD 5 action='Unequip' disabled=false labels=["JUMP", "Owned [jump]", "Unequip"]
+[QA 30412ms]   CARD 6 action='Unequip' disabled=false labels=["PUNCH", "Owned [punch]", "Unequip"]
+[QA 30412ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 30412ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 30412ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
+[QA 30412ms] ABILITY_CLICK unlock step=0 disabled=false
+[QA 30594ms] ABILITY_CLICK unlock step=1 disabled=false
+[QA 30897ms] ABILITY_CLICK unlock step=2 disabled=false
+[QA 31246ms] ABILITY_CLICK unlock step=3 disabled=false
+[QA 31550ms] ABILITY_CLICK unlock step=4 disabled=false
+[QA 32467ms] CAPTURE en_1280_03_abilities_unlocked 1280x720 err=0
+[QA 32471ms] AUDIT en_1280_abilities_unlocked controls=273 buttons=17 issues=0
+[QA 32471ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["jump", "punch", "grab", "dash"]
+[QA 32471ms] ABILITY_CARDS unlocked count=9
+[QA 32471ms]   CARD 0 action='Equip' disabled=true labels=["Ground Hit", "Owned", "Equip"]
+[QA 32471ms]   CARD 1 action='Equip' disabled=true labels=["Fly", "Owned", "Equip"]
+[QA 32471ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 32471ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 32471ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 32471ms]   CARD 5 action='Unequip' disabled=false labels=["JUMP", "Owned [jump]", "Unequip"]
+[QA 32471ms]   CARD 6 action='Unequip' disabled=false labels=["PUNCH", "Owned [punch]", "Unequip"]
+[QA 32471ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 32471ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 32471ms] ABILITY_CLICK unequip step=0
+[QA 32649ms] ABILITY_CLICK unequip step=1
+[QA 33253ms] CAPTURE en_1280_03_abilities_unequipped 1280x720 err=0
+[QA 33253ms] ABILITIES_AFTER_UNEQUIP equipped=["grab", "dash"] slots={ "grab": "grab", "dash": "dash" }
+[QA 33253ms] ABILITY_CARDS unequipped count=9
+[QA 33253ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned", "Equip"]
+[QA 33253ms]   CARD 1 action='Equip' disabled=false labels=["Fly", "Owned", "Equip"]
+[QA 33253ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned", "Equip"]
+[QA 33253ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned", "Equip"]
+[QA 33254ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned", "Equip"]
+[QA 33254ms]   CARD 5 action='Equip' disabled=false labels=["JUMP", "Always available", "Equip"]
+[QA 33254ms]   CARD 6 action='Equip' disabled=false labels=["PUNCH", "Always available", "Equip"]
+[QA 33254ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 33254ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 33254ms] ABILITY_CLICK equip step=0 disabled=false equipped=["grab", "dash"]
+[QA 33435ms] ABILITY_CLICK equip step=1 disabled=false equipped=["grab", "dash", "ground_hit"]
+[QA 33733ms] ABILITY_CLICK equip step=2 disabled=true equipped=["grab", "dash", "ground_hit", "fly"]
+[QA 33733ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["grab", "dash", "ground_hit", "fly"]
+[QA 34328ms] CAPTURE en_1280_03_abilities_equipped 1280x720 err=0
+[QA 34331ms] AUDIT en_1280_abilities_equipped controls=273 buttons=17 issues=0
+[QA 34332ms] ABILITIES_EQUIPPED equipped=["grab", "dash", "ground_hit", "fly"] slots={ "grab": "grab", "dash": "dash", "ground_hit": "jump", "fly": "punch" }
+[QA 34332ms] ABILITY_CARDS equipped count=9
+[QA 34332ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [jump]", "Unequip"]
+[QA 34332ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [punch]", "Unequip"]
+[QA 34332ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 34332ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 34332ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 34332ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
+[QA 34332ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
+[QA 34332ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 34332ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 34332ms] ABILITY_CLICK unequip_final text=Unequip
+[QA 34776ms] CAPTURE en_1280_03_abilities_unequipped_one 1280x720 err=0
+[QA 34776ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["grab", "dash", "fly"]
+[QA 34776ms] ABILITY_CLICK re_equip
+[QA 35225ms] CAPTURE en_1280_03_abilities_final 1280x720 err=0
+[QA 35225ms] ABILITIES_FINAL equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
+[QA 35225ms] ABILITY_CARDS final count=9
+[QA 35225ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
+[QA 35225ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
+[QA 35225ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 35225ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 35225ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 35225ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
+[QA 35225ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
+[QA 35225ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 35225ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 35624ms] CAPTURE en_1280_03_abilities_scrolled 1280x720 err=0
+[QA 35628ms] AUDIT en_1280_abilities_scrolled controls=273 buttons=17 issues=0
+[QA 35628ms] CUSTOMIZATION_DONE en_1280
+[QA 36933ms] CAPTURE en_1280_04_shop 1280x720 err=0
+[QA 36935ms] AUDIT en_1280_shop controls=94 buttons=10 issues=0
+[QA 36935ms] MISC_DONE shop
+[QA 38502ms] CAPTURE en_1280_04_results 1280x720 err=0
+[QA 38503ms] AUDIT en_1280_results controls=122 buttons=5 issues=0
+[QA 38957ms] CAPTURE en_1280_04_results_leaderboard 1280x720 err=0
+[QA 38959ms] AUDIT en_1280_results_leaderboard controls=122 buttons=5 issues=0
+[QA 39532ms] CAPTURE en_1280_04_results_rewards 1280x720 err=0
+[QA 39536ms] AUDIT en_1280_results_rewards controls=315 buttons=11 issues=0
+[QA 39536ms] MISC_DONE results
+[QA 40726ms] CAPTURE en_1280_04_lobby 1280x720 err=0
+[QA 40728ms] AUDIT en_1280_lobby controls=133 buttons=7 issues=0
+[QA 41046ms] CAPTURE en_1280_04_lobby_scrolled 1280x720 err=0
+[QA 41048ms] AUDIT en_1280_lobby_scrolled controls=133 buttons=7 issues=0
+[QA 41075ms] MISC_DONE lobby
+[QA 44162ms] CAPTURE en_1280_04_tutorial 1280x720 err=0
+[QA 44163ms] AUDIT en_1280_tutorial controls=29 buttons=3 issues=0
+[QA 44163ms] MISC_DONE tutorial
+[QA 45277ms] CAPTURE en_1280_04_quality 1280x720 err=0
+[QA 45278ms] AUDIT en_1280_quality controls=11 buttons=4 issues=0
+[QA 45278ms] MISC_DONE quality
+[QA 46469ms] CAPTURE en_1280_04_loading 1280x720 err=0
+[QA 46469ms] AUDIT en_1280_loading controls=15 buttons=0 issues=0
+[QA 46469ms] MISC_DONE loading
+[QA 52764ms] CAPTURE en_1280_05_arena_hud 1280x720 err=0
+[QA 52765ms] AUDIT en_1280_arena_hud controls=94 buttons=0 issues=0
+[QA 52765ms] GAME_ROOM rm=RoundManager:<Node#517006690736> player=P1:<CharacterBody3D#533330922679>
+[QA 52766ms] TOUCH_SLOTS action->slot { "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
+[QA 52766ms] TOUCH_TRIGGER slot=grab action=grab center=(1217.832, 557.832)
+[QA 53580ms] CAPTURE en_1280_05_touch_grab 1280x720 err=0
+[QA 53661ms] TOUCH_TRIGGER slot=dash action=dash center=(1117.832, 569.832)
+[QA 54589ms] CAPTURE en_1280_05_touch_dash 1280x720 err=0
+[QA 54681ms] TOUCH_TRIGGER slot=jump action=fly center=(1217.832, 657.832)
+[QA 55534ms] CAPTURE en_1280_05_touch_fly 1280x720 err=0
+[QA 55608ms] TOUCH_TRIGGER slot=punch action=ground_hit center=(1117.832, 657.832)
+[QA 56476ms] CAPTURE en_1280_05_touch_ground_hit 1280x720 err=0
+[QA 56550ms] ABILITY_TRY ground_hit equipped=true
+[QA 58090ms] CAPTURE en_1280_05_ability_ground_hit 1280x720 err=0
+[QA 58090ms] ABILITY_CD ground_hit { "fly": 0.0, "ground_hit": 1.03333333333334 }
+[QA 58090ms] ABILITY_TRY fly equipped=true
+[QA 59430ms] CAPTURE en_1280_05_ability_fly 1280x720 err=0
+[QA 59430ms] ABILITY_CD fly { "fly": 0.25, "ground_hit": 0.0 }
+[QA 59430ms] ABILITY_TRY barrier equipped=false
+[QA 60850ms] CAPTURE en_1280_05_ability_barrier 1280x720 err=0
+[QA 60850ms] ABILITY_CD barrier { "fly": 0.0, "ground_hit": 0.0, "barrier": 6.76666666666667 }
+[QA 60850ms] ABILITY_TRY vortex equipped=false
+[QA 62260ms] CAPTURE en_1280_05_ability_vortex 1280x720 err=0
+[QA 62260ms] ABILITY_CD vortex { "fly": 0.0, "ground_hit": 0.0, "barrier": 5.53333333333334, "vortex": 5.26666666666667 }
+[QA 62260ms] ABILITY_TRY surge equipped=false
+[QA 63653ms] CAPTURE en_1280_05_ability_surge 1280x720 err=0
+[QA 63653ms] ABILITY_CD surge { "fly": 0.0, "ground_hit": 0.0, "barrier": 4.33333333333335, "vortex": 4.06666666666668, "surge": 7.79999999999995 }
+[QA 63655ms] AUDIT en_1280_arena_after_abilities controls=94 buttons=0 issues=0
+[QA 64978ms] CAPTURE en_1280_05_pause_menu 1280x720 err=0
+[QA 64980ms] AUDIT en_1280_pause_menu controls=94 buttons=3 issues=0
+[QA 66024ms] CAPTURE en_1280_05_pause_audio 1280x720 err=0
+[QA 66026ms] AUDIT en_1280_pause_audio controls=94 buttons=4 issues=0
+[QA 66026ms] GAMEPLAY_DONE en_1280
+[QA 66083ms] === PASS 412x915 AR ===
+[QA 67726ms] CAPTURE ar_412_01_main_menu 412x915 err=0
+[QA 67728ms] AUDIT ar_412_main_menu controls=76 buttons=10 issues=0
+[QA 67728ms] MENU_CLICK how_to_play
+[QA 68311ms] CAPTURE ar_412_menu_how_to_play 412x915 err=0
+[QA 68313ms] AUDIT ar_412_menu_how_to_play controls=111 buttons=11 issues=0
+[QA 68466ms] MENU_CLICK rewards
+[QA 69191ms] CAPTURE ar_412_menu_rewards 412x915 err=0
+[QA 69194ms] AUDIT ar_412_menu_rewards controls=269 buttons=16 issues=0
+[QA 69301ms] MENU_CLICK credits
+[QA 69979ms] CAPTURE ar_412_menu_credits 412x915 err=0
+[QA 69981ms] AUDIT ar_412_menu_credits controls=100 buttons=11 issues=0
+[QA 70113ms] MENU_CLICK play
+[QA 70809ms] CAPTURE ar_412_menu_play 412x915 err=0
+[QA 70812ms] AUDIT ar_412_menu_play controls=205 buttons=13 issues=0
+[QA 70940ms] MAIN_MENU_DONE ar_412
+[QA 72067ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
+[QA 72071ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=0
+[QA 72071ms] SETTINGS_NAV_CLICK graphics الرسوميات
+[QA 72554ms] CAPTURE ar_412_02_settings_graphics 412x915 err=0
+[QA 72557ms] AUDIT ar_412_settings_graphics controls=411 buttons=15 issues=0
+[QA 72557ms]   SETTINGS_CLICK[graphics] text= name=@Button@2772
+[QA 72610ms]   SETTINGS_CLICK[graphics] text=منخفضة name=@Button@2789
+[QA 72751ms]   SETTINGS_CLICK[graphics] text=متوسطة name=@Button@2790
+[QA 72893ms]   SETTINGS_CLICK[graphics] text=عالية name=@Button@2791
+[QA 73014ms]   SETTINGS_CLICK[graphics] text=اقتصادية name=@Button@2792
+[QA 73136ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 73261ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 73388ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 73621ms] CAPTURE ar_412_02_settings_graphics_after 412x915 err=0
+[QA 73914ms] CAPTURE ar_412_02_settings_graphics_scrolled 412x915 err=0
+[QA 74007ms] SETTINGS_NAV_CLICK audio الصوت
+[QA 74568ms] CAPTURE ar_412_02_settings_audio 412x915 err=0
+[QA 74572ms] AUDIT ar_412_settings_audio controls=411 buttons=12 issues=0
+[QA 74572ms]   SETTINGS_CLICK[audio] text= name=@Button@2772
+[QA 74622ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 74749ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 74876ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 75006ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 75250ms] CAPTURE ar_412_02_settings_audio_after 412x915 err=0
+[QA 75531ms] CAPTURE ar_412_02_settings_audio_scrolled 412x915 err=0
+[QA 75625ms] SETTINGS_NAV_CLICK voice المحادثة الصوتية
+[QA 76198ms] CAPTURE ar_412_02_settings_voice 412x915 err=0
+[QA 76201ms] AUDIT ar_412_settings_voice controls=411 buttons=11 issues=0
+[QA 76202ms]   SETTINGS_CLICK[voice] text= name=@Button@2772
+[QA 76253ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 76384ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 76512ms]   SETTINGS_CLICK[voice] text=اختبار المايك name=@Button@2912
+[QA 76771ms] CAPTURE ar_412_02_settings_voice_after 412x915 err=0
+[QA 77064ms] CAPTURE ar_412_02_settings_voice_scrolled 412x915 err=0
+[QA 77156ms] SETTINGS_NAV_CLICK controls التحكم
+[QA 77714ms] CAPTURE ar_412_02_settings_controls 412x915 err=0
+[QA 77718ms] AUDIT ar_412_settings_controls controls=411 buttons=10 issues=0
+[QA 77719ms]   SETTINGS_CLICK[controls] text= name=@Button@2772
+[QA 77768ms]   SETTINGS_CLICK[controls] text=تخصيص الأزرار name=@Button@2960
+[QA 77903ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 78166ms] CAPTURE ar_412_02_settings_controls_after 412x915 err=0
+[QA 78484ms] CAPTURE ar_412_02_settings_controls_scrolled 412x915 err=0
+[QA 78563ms] SETTINGS_NAV_CLICK gameplay اللعب
+[QA 79173ms] CAPTURE ar_412_02_settings_gameplay 412x915 err=0
+[QA 79176ms] AUDIT ar_412_settings_gameplay controls=411 buttons=15 issues=0
+[QA 79177ms]   SETTINGS_CLICK[gameplay] text= name=@Button@2772
+[QA 79212ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79347ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79476ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79604ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79731ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79860ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 79989ms]   SETTINGS_CLICK[gameplay] text=ساحة المحيط name=MenuMapButton
+[QA 80252ms] CAPTURE ar_412_02_settings_gameplay_after 412x915 err=0
+[QA 80551ms] CAPTURE ar_412_02_settings_gameplay_scrolled 412x915 err=0
+[QA 80629ms] SETTINGS_NAV_CLICK accessibility إمكانية الوصول
+[QA 81219ms] CAPTURE ar_412_02_settings_accessibility 412x915 err=0
+[QA 81222ms] AUDIT ar_412_settings_accessibility controls=411 buttons=14 issues=0
+[QA 81223ms]   SETTINGS_CLICK[accessibility] text= name=@Button@2772
+[QA 81259ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81395ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81526ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81656ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 81921ms] CAPTURE ar_412_02_settings_accessibility_after 412x915 err=0
+[QA 82218ms] CAPTURE ar_412_02_settings_accessibility_scrolled 412x915 err=0
+[QA 82809ms] CAPTURE ar_412_02_settings_reset_confirm 412x915 err=0
+[QA 82812ms] AUDIT ar_412_settings_reset_confirm controls=430 buttons=16 issues=0
+[QA 82812ms] SETTINGS_DONE ar_412
+[QA 84674ms] CAPTURE ar_412_03_custom_profile 412x915 err=0
+[QA 84676ms] AUDIT ar_412_custom_profile controls=273 buttons=8 issues=0
+[QA 84942ms] CAPTURE ar_412_03_custom_profile_scrolled 412x915 err=0
+[QA 84944ms] AUDIT ar_412_custom_profile_scrolled controls=273 buttons=8 issues=0
+[QA 85643ms] CAPTURE ar_412_03_custom_colors 412x915 err=0
+[QA 85645ms] AUDIT ar_412_custom_colors controls=273 buttons=31 issues=0
+[QA 85937ms] CAPTURE ar_412_03_custom_colors_scrolled 412x915 err=0
+[QA 85940ms] AUDIT ar_412_custom_colors_scrolled controls=273 buttons=31 issues=0
+[QA 86619ms] CAPTURE ar_412_03_custom_accessories 412x915 err=0
+[QA 86622ms] AUDIT ar_412_custom_accessories controls=273 buttons=17 issues=0
+[QA 86909ms] CAPTURE ar_412_03_custom_accessories_scrolled 412x915 err=0
+[QA 86912ms] AUDIT ar_412_custom_accessories_scrolled controls=273 buttons=17 issues=0
+[QA 87609ms] CAPTURE ar_412_03_custom_abilities 412x915 err=0
+[QA 87613ms] AUDIT ar_412_custom_abilities controls=273 buttons=17 issues=0
+[QA 87895ms] CAPTURE ar_412_03_custom_abilities_scrolled 412x915 err=0
+[QA 87898ms] AUDIT ar_412_custom_abilities_scrolled controls=273 buttons=17 issues=0
+[QA 88589ms] CAPTURE ar_412_03_custom_progress 412x915 err=0
+[QA 88591ms] AUDIT ar_412_custom_progress controls=273 buttons=8 issues=0
+[QA 88894ms] CAPTURE ar_412_03_custom_progress_scrolled 412x915 err=0
+[QA 88896ms] AUDIT ar_412_custom_progress_scrolled controls=273 buttons=8 issues=0
+[QA 89369ms] ABILITIES_PAGE CustomizePage3:<VBoxContainer#640084347748>
+[QA 89370ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
+[QA 89529ms] CAPTURE ar_412_03_abilities_initial 412x915 err=0
+[QA 89532ms] AUDIT ar_412_abilities_initial controls=273 buttons=17 issues=0
+[QA 89532ms] ABILITY_CARDS initial count=9
+[QA 89532ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [punch]", "إزالة"]
+[QA 89532ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [jump]", "إزالة"]
+[QA 89532ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
+[QA 89532ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
+[QA 89532ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
+[QA 89532ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
+[QA 89532ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
+[QA 89532ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
+[QA 89532ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
+[QA 89532ms] ABILITY_LABELS equip=تجهيز unequip=إزالة unlock=إلغاء القفل
+[QA 89924ms] CAPTURE ar_412_03_abilities_unlocked 412x915 err=0
+[QA 89927ms] AUDIT ar_412_abilities_unlocked controls=273 buttons=17 issues=0
+[QA 89927ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"]
+[QA 89928ms] ABILITY_CARDS unlocked count=9
+[QA 89928ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [punch]", "إزالة"]
+[QA 89928ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [jump]", "إزالة"]
+[QA 89928ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
+[QA 89928ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
+[QA 89928ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
+[QA 89928ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
+[QA 89928ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
+[QA 89928ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
+[QA 89928ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
+[QA 89928ms] ABILITY_CLICK unequip step=0
+[QA 90143ms] ABILITY_CLICK unequip step=1
+[QA 90607ms] CAPTURE ar_412_03_abilities_unequipped 412x915 err=0
+[QA 90607ms] ABILITIES_AFTER_UNEQUIP equipped=["grab", "dash"] slots={ "grab": "grab", "dash": "dash" }
+[QA 90607ms] ABILITY_CARDS unequipped count=9
+[QA 90607ms]   CARD 0 action='تجهيز' disabled=false labels=["ضربة أرضية", "مملوكة", "تجهيز"]
+[QA 90607ms]   CARD 1 action='تجهيز' disabled=false labels=["طيران", "مملوكة", "تجهيز"]
+[QA 90607ms]   CARD 2 action='تجهيز' disabled=false labels=["درع", "مملوكة", "تجهيز"]
+[QA 90607ms]   CARD 3 action='تجهيز' disabled=false labels=["عاصفة", "مملوكة", "تجهيز"]
+[QA 90607ms]   CARD 4 action='تجهيز' disabled=false labels=["اندفاع", "مملوكة", "تجهيز"]
+[QA 90607ms]   CARD 5 action='تجهيز' disabled=false labels=["قفز", "متاح دائمًا", "تجهيز"]
+[QA 90608ms]   CARD 6 action='تجهيز' disabled=false labels=["لكمة", "متاح دائمًا", "تجهيز"]
+[QA 90608ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
+[QA 90608ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
+[QA 90608ms] ABILITY_CLICK equip step=0 disabled=false equipped=["grab", "dash"]
+[QA 90823ms] ABILITY_CLICK equip step=1 disabled=false equipped=["grab", "dash", "ground_hit"]
+[QA 91139ms] ABILITY_CLICK equip step=2 disabled=true equipped=["grab", "dash", "ground_hit", "fly"]
+[QA 91139ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["grab", "dash", "ground_hit", "fly"]
+[QA 91595ms] CAPTURE ar_412_03_abilities_equipped 412x915 err=0
+[QA 91598ms] AUDIT ar_412_abilities_equipped controls=273 buttons=17 issues=0
+[QA 91598ms] ABILITIES_EQUIPPED equipped=["grab", "dash", "ground_hit", "fly"] slots={ "grab": "grab", "dash": "dash", "ground_hit": "jump", "fly": "punch" }
+[QA 91598ms] ABILITY_CARDS equipped count=9
+[QA 91598ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [jump]", "إزالة"]
+[QA 91598ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [punch]", "إزالة"]
+[QA 91598ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
+[QA 91599ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
+[QA 91599ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
+[QA 91599ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
+[QA 91599ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
+[QA 91599ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
+[QA 91599ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
+[QA 91599ms] ABILITY_CLICK unequip_final text=إزالة
+[QA 91969ms] CAPTURE ar_412_03_abilities_unequipped_one 412x915 err=0
+[QA 91969ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["grab", "dash", "fly"]
+[QA 91969ms] ABILITY_CLICK re_equip
+[QA 92348ms] CAPTURE ar_412_03_abilities_final 412x915 err=0
+[QA 92348ms] ABILITIES_FINAL equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
+[QA 92348ms] ABILITY_CARDS final count=9
+[QA 92348ms]   CARD 0 action='إزالة' disabled=false labels=["ضربة أرضية", "مملوكة [punch]", "إزالة"]
+[QA 92348ms]   CARD 1 action='إزالة' disabled=false labels=["طيران", "مملوكة [jump]", "إزالة"]
+[QA 92348ms]   CARD 2 action='تجهيز' disabled=true labels=["درع", "مملوكة", "تجهيز"]
+[QA 92348ms]   CARD 3 action='تجهيز' disabled=true labels=["عاصفة", "مملوكة", "تجهيز"]
+[QA 92348ms]   CARD 4 action='تجهيز' disabled=true labels=["اندفاع", "مملوكة", "تجهيز"]
+[QA 92348ms]   CARD 5 action='تجهيز' disabled=true labels=["قفز", "متاح دائمًا", "تجهيز"]
+[QA 92348ms]   CARD 6 action='تجهيز' disabled=true labels=["لكمة", "متاح دائمًا", "تجهيز"]
+[QA 92348ms]   CARD 7 action='إزالة' disabled=false labels=["إمساك", "مملوكة [grab]", "إزالة"]
+[QA 92348ms]   CARD 8 action='إزالة' disabled=false labels=["اندفاع", "مملوكة [dash]", "إزالة"]
+[QA 92664ms] CAPTURE ar_412_03_abilities_scrolled 412x915 err=0
+[QA 92667ms] AUDIT ar_412_abilities_scrolled controls=273 buttons=17 issues=0
+[QA 92667ms] CUSTOMIZATION_DONE ar_412
+[QA 92791ms] === PASS 800x600 EN ===
+[QA 93992ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
+[QA 93995ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=0
+[QA 93996ms] SETTINGS_NAV_CLICK graphics GRAPHICS
+[QA 94505ms] CAPTURE en_800_02_settings_graphics 800x600 err=0
+[QA 94508ms] AUDIT en_800_settings_graphics controls=411 buttons=15 issues=0
+[QA 94509ms]   SETTINGS_CLICK[graphics] text= name=@Button@3763
+[QA 94547ms]   SETTINGS_CLICK[graphics] text=Low name=@Button@3780
+[QA 94686ms]   SETTINGS_CLICK[graphics] text=Medium name=@Button@3781
+[QA 94821ms]   SETTINGS_CLICK[graphics] text=High name=@Button@3782
+[QA 94956ms]   SETTINGS_CLICK[graphics] text=POTATO name=@Button@3783
+[QA 95090ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 95225ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 95363ms]   SETTINGS_CLICK[graphics] text= name=Toggle
+[QA 95652ms] CAPTURE en_800_02_settings_graphics_after 800x600 err=0
+[QA 95971ms] CAPTURE en_800_02_settings_graphics_scrolled 800x600 err=0
+[QA 96028ms] SETTINGS_NAV_CLICK audio AUDIO
+[QA 96640ms] CAPTURE en_800_02_settings_audio 800x600 err=0
+[QA 96643ms] AUDIT en_800_settings_audio controls=411 buttons=12 issues=0
+[QA 96644ms]   SETTINGS_CLICK[audio] text= name=@Button@3763
+[QA 96685ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 96797ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 96937ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 97077ms]   SETTINGS_CLICK[audio] text= name=Toggle
+[QA 97374ms] CAPTURE en_800_02_settings_audio_after 800x600 err=0
+[QA 97698ms] CAPTURE en_800_02_settings_audio_scrolled 800x600 err=0
+[QA 97754ms] SETTINGS_NAV_CLICK voice VOICE
+[QA 98375ms] CAPTURE en_800_02_settings_voice 800x600 err=0
+[QA 98378ms] AUDIT en_800_settings_voice controls=411 buttons=11 issues=0
+[QA 98379ms]   SETTINGS_CLICK[voice] text= name=@Button@3763
+[QA 98418ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 98558ms]   SETTINGS_CLICK[voice] text= name=Toggle
+[QA 98701ms]   SETTINGS_CLICK[voice] text=MICROPHONE TEST name=@Button@3903
+[QA 99005ms] CAPTURE en_800_02_settings_voice_after 800x600 err=0
+[QA 99300ms] CAPTURE en_800_02_settings_voice_scrolled 800x600 err=0
+[QA 99357ms] SETTINGS_NAV_CLICK controls CONTROLS
+[QA 99976ms] CAPTURE en_800_02_settings_controls 800x600 err=0
+[QA 99979ms] AUDIT en_800_settings_controls controls=411 buttons=10 issues=0
+[QA 99980ms]   SETTINGS_CLICK[controls] text= name=@Button@3763
+[QA 100019ms]   SETTINGS_CLICK[controls] text=Customize buttons name=@Button@3951
+[QA 100166ms]   SETTINGS_CLICK[controls] text= name=Toggle
+[QA 100488ms] CAPTURE en_800_02_settings_controls_after 800x600 err=0
+[QA 100853ms] CAPTURE en_800_02_settings_controls_scrolled 800x600 err=0
+[QA 100891ms] SETTINGS_NAV_CLICK gameplay GAMEPLAY
+[QA 101550ms] CAPTURE en_800_02_settings_gameplay 800x600 err=0
+[QA 101554ms] AUDIT en_800_settings_gameplay controls=411 buttons=15 issues=0
+[QA 101554ms]   SETTINGS_CLICK[gameplay] text= name=@Button@3763
+[QA 101602ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 101748ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 101898ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 102042ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 102186ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 102354ms]   SETTINGS_CLICK[gameplay] text= name=Toggle
+[QA 102483ms]   SETTINGS_CLICK[gameplay] text=Ocean Arena name=MenuMapButton
+[QA 102811ms] CAPTURE en_800_02_settings_gameplay_after 800x600 err=0
+[QA 103188ms] CAPTURE en_800_02_settings_gameplay_scrolled 800x600 err=0
+[QA 103233ms] SETTINGS_NAV_CLICK accessibility ACCESSIBILITY
+[QA 103912ms] CAPTURE en_800_02_settings_accessibility 800x600 err=0
+[QA 103917ms] AUDIT en_800_settings_accessibility controls=411 buttons=14 issues=0
+[QA 103918ms]   SETTINGS_CLICK[accessibility] text= name=@Button@3763
+[QA 103966ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 104108ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 104251ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 104392ms]   SETTINGS_CLICK[accessibility] text= name=Toggle
+[QA 104708ms] CAPTURE en_800_02_settings_accessibility_after 800x600 err=0
+[QA 105066ms] CAPTURE en_800_02_settings_accessibility_scrolled 800x600 err=0
+[QA 105678ms] CAPTURE en_800_02_settings_reset_confirm 800x600 err=0
+[QA 105681ms] AUDIT en_800_settings_reset_confirm controls=430 buttons=16 issues=0
+[QA 105681ms] SETTINGS_DONE en_800
+[QA 107577ms] CAPTURE en_800_03_custom_profile 800x600 err=0
+[QA 107579ms] AUDIT en_800_custom_profile controls=273 buttons=8 issues=0
+[QA 107872ms] CAPTURE en_800_03_custom_profile_scrolled 800x600 err=0
+[QA 107874ms] AUDIT en_800_custom_profile_scrolled controls=273 buttons=8 issues=0
+[QA 108617ms] CAPTURE en_800_03_custom_colors 800x600 err=0
+[QA 108619ms] AUDIT en_800_custom_colors controls=273 buttons=31 issues=0
+[QA 108904ms] CAPTURE en_800_03_custom_colors_scrolled 800x600 err=0
+[QA 108906ms] AUDIT en_800_custom_colors_scrolled controls=273 buttons=31 issues=0
+[QA 109619ms] CAPTURE en_800_03_custom_accessories 800x600 err=0
+[QA 109622ms] AUDIT en_800_custom_accessories controls=273 buttons=17 issues=0
+[QA 109897ms] CAPTURE en_800_03_custom_accessories_scrolled 800x600 err=0
+[QA 109900ms] AUDIT en_800_custom_accessories_scrolled controls=273 buttons=17 issues=0
+[QA 110608ms] CAPTURE en_800_03_custom_abilities 800x600 err=0
+[QA 110612ms] AUDIT en_800_custom_abilities controls=273 buttons=17 issues=0
+[QA 110884ms] CAPTURE en_800_03_custom_abilities_scrolled 800x600 err=0
+[QA 110888ms] AUDIT en_800_custom_abilities_scrolled controls=273 buttons=17 issues=0
+[QA 111666ms] CAPTURE en_800_03_custom_progress 800x600 err=0
+[QA 111668ms] AUDIT en_800_custom_progress controls=273 buttons=8 issues=0
+[QA 111965ms] CAPTURE en_800_03_custom_progress_scrolled 800x600 err=0
+[QA 111967ms] AUDIT en_800_custom_progress_scrolled controls=273 buttons=8 issues=0
+[QA 112434ms] ABILITIES_PAGE CustomizePage3:<VBoxContainer#755176050430>
+[QA 112434ms] ABILITIES_INIT owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
+[QA 112639ms] CAPTURE en_800_03_abilities_initial 800x600 err=0
+[QA 112642ms] AUDIT en_800_abilities_initial controls=273 buttons=17 issues=0
+[QA 112642ms] ABILITY_CARDS initial count=9
+[QA 112642ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
+[QA 112642ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
+[QA 112642ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 112642ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 112642ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 112642ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
+[QA 112642ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
+[QA 112642ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 112642ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 112642ms] ABILITY_LABELS equip=Equip unequip=Unequip unlock=Unlock
+[QA 113059ms] CAPTURE en_800_03_abilities_unlocked 800x600 err=0
+[QA 113062ms] AUDIT en_800_abilities_unlocked controls=273 buttons=17 issues=0
+[QA 113062ms] ABILITIES_AFTER_UNLOCK owned=["ground_hit", "fly", "barrier", "vortex", "surge"] equipped=["grab", "dash", "fly", "ground_hit"]
+[QA 113062ms] ABILITY_CARDS unlocked count=9
+[QA 113063ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
+[QA 113063ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
+[QA 113063ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 113063ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 113063ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 113063ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
+[QA 113063ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
+[QA 113063ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 113063ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 113063ms] ABILITY_CLICK unequip step=0
+[QA 113242ms] ABILITY_CLICK unequip step=1
+[QA 113772ms] CAPTURE en_800_03_abilities_unequipped 800x600 err=0
+[QA 113772ms] ABILITIES_AFTER_UNEQUIP equipped=["grab", "dash"] slots={ "grab": "grab", "dash": "dash" }
+[QA 113773ms] ABILITY_CARDS unequipped count=9
+[QA 113773ms]   CARD 0 action='Equip' disabled=false labels=["Ground Hit", "Owned", "Equip"]
+[QA 113773ms]   CARD 1 action='Equip' disabled=false labels=["Fly", "Owned", "Equip"]
+[QA 113773ms]   CARD 2 action='Equip' disabled=false labels=["Barrier", "Owned", "Equip"]
+[QA 113773ms]   CARD 3 action='Equip' disabled=false labels=["Vortex", "Owned", "Equip"]
+[QA 113773ms]   CARD 4 action='Equip' disabled=false labels=["Surge", "Owned", "Equip"]
+[QA 113773ms]   CARD 5 action='Equip' disabled=false labels=["JUMP", "Always available", "Equip"]
+[QA 113773ms]   CARD 6 action='Equip' disabled=false labels=["PUNCH", "Always available", "Equip"]
+[QA 113773ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 113773ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 113773ms] ABILITY_CLICK equip step=0 disabled=false equipped=["grab", "dash"]
+[QA 113993ms] ABILITY_CLICK equip step=1 disabled=false equipped=["grab", "dash", "ground_hit"]
+[QA 114302ms] ABILITY_CLICK equip step=2 disabled=true equipped=["grab", "dash", "ground_hit", "fly"]
+[QA 114302ms] ABILITY_EQUIP_BLOCKED_FULL equipped=["grab", "dash", "ground_hit", "fly"]
+[QA 114838ms] CAPTURE en_800_03_abilities_equipped 800x600 err=0
+[QA 114841ms] AUDIT en_800_abilities_equipped controls=273 buttons=17 issues=0
+[QA 114841ms] ABILITIES_EQUIPPED equipped=["grab", "dash", "ground_hit", "fly"] slots={ "grab": "grab", "dash": "dash", "ground_hit": "jump", "fly": "punch" }
+[QA 114842ms] ABILITY_CARDS equipped count=9
+[QA 114842ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [jump]", "Unequip"]
+[QA 114842ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [punch]", "Unequip"]
+[QA 114842ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 114842ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 114842ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 114842ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
+[QA 114842ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
+[QA 114842ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 114842ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 114842ms] ABILITY_CLICK unequip_final text=Unequip
+[QA 115234ms] CAPTURE en_800_03_abilities_unequipped_one 800x600 err=0
+[QA 115234ms] ABILITIES_AFTER_ONE_UNEQUIP equipped=["grab", "dash", "fly"]
+[QA 115234ms] ABILITY_CLICK re_equip
+[QA 115624ms] CAPTURE en_800_03_abilities_final 800x600 err=0
+[QA 115624ms] ABILITIES_FINAL equipped=["grab", "dash", "fly", "ground_hit"] slots={ "grab": "grab", "dash": "dash", "fly": "jump", "ground_hit": "punch" }
+[QA 115625ms] ABILITY_CARDS final count=9
+[QA 115625ms]   CARD 0 action='Unequip' disabled=false labels=["Ground Hit", "Owned [punch]", "Unequip"]
+[QA 115625ms]   CARD 1 action='Unequip' disabled=false labels=["Fly", "Owned [jump]", "Unequip"]
+[QA 115625ms]   CARD 2 action='Equip' disabled=true labels=["Barrier", "Owned", "Equip"]
+[QA 115625ms]   CARD 3 action='Equip' disabled=true labels=["Vortex", "Owned", "Equip"]
+[QA 115625ms]   CARD 4 action='Equip' disabled=true labels=["Surge", "Owned", "Equip"]
+[QA 115625ms]   CARD 5 action='Equip' disabled=true labels=["JUMP", "Always available", "Equip"]
+[QA 115625ms]   CARD 6 action='Equip' disabled=true labels=["PUNCH", "Always available", "Equip"]
+[QA 115625ms]   CARD 7 action='Unequip' disabled=false labels=["GRAB", "Owned [grab]", "Unequip"]
+[QA 115625ms]   CARD 8 action='Unequip' disabled=false labels=["DASH", "Owned [dash]", "Unequip"]
+[QA 115974ms] CAPTURE en_800_03_abilities_scrolled 800x600 err=0
+[QA 115978ms] AUDIT en_800_abilities_scrolled controls=273 buttons=17 issues=0
+[QA 115978ms] CUSTOMIZATION_DONE en_800
