@@ -1010,6 +1010,8 @@ static func _install_centered_content(b: Button, icon_name: String, icon_trailin
 	pad.add_theme_constant_override("margin_right", pad_x)
 	pad.add_theme_constant_override("margin_top", pad_y)
 	pad.add_theme_constant_override("margin_bottom", pad_y)
+	b.set_meta("cc_pad_x", pad_x)
+	b.set_meta("cc_pad_y", pad_y)
 	b.add_child(pad)
 
 	var row := HBoxContainer.new()
@@ -1089,6 +1091,19 @@ static func _sync_centered_content(b: Button) -> void:
 	if label.text != b.text:
 		label.text = b.text
 	label.visible = not b.text.is_empty()
+	# Icon-only buttons have no label, so the painted style's side padding only
+	# steals room from the icon and pushes it off-centre on small square pills.
+	# Collapse the pad while the label is hidden and restore it for text buttons.
+	var pad := label.get_parent().get_parent() as MarginContainer
+	if pad != null and pad.name == "CenteredPad":
+		var pad_x := 0 if b.text.is_empty() else int(b.get_meta("cc_pad_x", 0))
+		var pad_y := 0 if b.text.is_empty() else int(b.get_meta("cc_pad_y", 0))
+		for side in ["margin_left", "margin_right"]:
+			if pad.get_theme_constant(side) != pad_x:
+				pad.add_theme_constant_override(side, pad_x)
+		for side in ["margin_top", "margin_bottom"]:
+			if pad.get_theme_constant(side) != pad_y:
+				pad.add_theme_constant_override(side, pad_y)
 	label.layout_direction = b.layout_direction
 	label.text_direction = (
 		Control.TEXT_DIRECTION_RTL if bool(b.get_meta("cc_rtl", false)) else Control.TEXT_DIRECTION_LTR
