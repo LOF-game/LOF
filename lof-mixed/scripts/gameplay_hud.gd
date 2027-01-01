@@ -54,6 +54,9 @@ var _target_color_label: Label
 var _target_card_language := ""
 var _game_audio_muted := false
 var _pause_button: TextureButton  # Animated texture button for pause
+var _fps_label: Label
+var _fps_refresh_t := 0.0
+const FPS_REFRESH_INTERVAL := 0.25
 var _blind: ColorRect
 var _hs_label: Label
 var _hs_panel: PanelContainer
@@ -285,6 +288,23 @@ func _build() -> void:
 	root.add_child(_blind)
 	root.move_child(_blind, 0)
 
+	# Simple FPS readout at bottom-centre, clear of the top bar and touch pads.
+	_fps_label = Cartoon.label("FPS: 0", 14, Color(1, 1, 1, 0.85))
+	_fps_label.name = "FpsLabel"
+	_fps_label.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	_fps_label.text_direction = Control.TEXT_DIRECTION_LTR
+	_fps_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	_fps_label.add_theme_constant_override("outline_size", 4)
+	_fps_label.anchor_left = 0.5
+	_fps_label.anchor_right = 0.5
+	_fps_label.anchor_top = 1.0
+	_fps_label.anchor_bottom = 1.0
+	_fps_label.offset_left = -64.0
+	_fps_label.offset_right = 64.0
+	_fps_label.offset_top = -38.0
+	_fps_label.offset_bottom = -12.0
+	root.add_child(_fps_label)
+
 	# --- Pause menu
 	_pause_menu = Control.new()
 	_pause_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -460,6 +480,12 @@ func _update_voice_buttons() -> void:
 
 
 func _process(delta: float) -> void:
+	_fps_refresh_t += delta
+	if _fps_refresh_t >= FPS_REFRESH_INTERVAL:
+		_fps_refresh_t = 0.0
+		if _fps_label != null:
+			_fps_label.text = "FPS: %d" % int(Engine.get_frames_per_second())
+
 	if round_manager == null:
 		return
 
