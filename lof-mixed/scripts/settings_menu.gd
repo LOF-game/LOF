@@ -92,7 +92,7 @@ func _build() -> void:
 	add_child(page_frame)
 	var page_layer := MarginContainer.new()
 	page_layer.name = "SettingsPageLayer"
-	var page_margin := Tokens.PAGE_MARGIN_COMPACT if compact else Tokens.PAGE_MARGIN_WIDE
+	var page_margin := 20 if compact else Tokens.PAGE_MARGIN_WIDE
 	page_layer.add_theme_constant_override("margin_left", page_margin)
 	page_layer.add_theme_constant_override("margin_right", page_margin)
 	page_layer.add_theme_constant_override("margin_top", page_margin)
@@ -311,8 +311,8 @@ func _build_graphics_page(page: VBoxContainer, view_width: float) -> void:
 	preset_row.add_theme_constant_override("separation", 8)
 	preset_row.vertical = compact_settings
 	preset_row.add_child(Cartoon.label(GameManager.t("preset"), 20, Cartoon.WHITE, HORIZONTAL_ALIGNMENT_LEFT))
-	var names := [GameManager.t("low"), GameManager.t("medium"), GameManager.t("high"), GameManager.t("potato")]
-	var preset_ids := [SettingsManager.PRESET_LOW, SettingsManager.PRESET_MEDIUM, SettingsManager.PRESET_HIGH, SettingsManager.PRESET_POTATO]
+	var names := [GameManager.t("potato"), GameManager.t("low"), GameManager.t("med"), GameManager.t("high")]
+	var preset_ids := [SettingsManager.PRESET_POTATO, SettingsManager.PRESET_LOW, SettingsManager.PRESET_MEDIUM, SettingsManager.PRESET_HIGH]
 	for i in names.size():
 		var b := Cartoon.button(names[i], _on_preset.bind(preset_ids[i]), Cartoon.STYLE_NORMAL, Vector2(0 if compact_settings else 150, 52), PRESET_ICONS[i])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL

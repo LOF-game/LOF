@@ -6,7 +6,30 @@ extends RefCounted
 
 # Shared 512 px PBR surface textures for maps and quality tiers. The albedo and
 # normal maps give each surface natural material response without extra geometry.
+# Only these in-game map textures have three resolution/quality variants.
+
+
+## Selects the map texture tier for the active graphics preset. MED uses its
+## own half-resolution/quality version; everything else matches HIGH.
+static func map_texture_root() -> String:
+	if SettingsManager == null:
+		return REALISTIC_TEXTURE_ROOT
+	match int(SettingsManager.get_setting("graphics_preset")):
+		SettingsManager.PRESET_POTATO, SettingsManager.PRESET_LOW:
+			return REALISTIC_LOW_ROOT
+		SettingsManager.PRESET_MEDIUM:
+			return REALISTIC_MEDIUM_ROOT
+		_:
+			return REALISTIC_TEXTURE_ROOT
+
+
+static func map_texture_path(file_name: String) -> String:
+	return map_texture_root() + file_name
 const REALISTIC_TEXTURE_ROOT := "res://assets/textures/realistic/"
+# Three map-texture versions: low = quarter resolution/quality (POTATO+LOW),
+# medium = half resolution/quality (MED), root = originals (HIGH).
+const REALISTIC_LOW_ROOT := REALISTIC_TEXTURE_ROOT + "low/"
+const REALISTIC_MEDIUM_ROOT := REALISTIC_TEXTURE_ROOT + "medium/"
 const REALISTIC_SURFACES := {
 	"concrete": ["concrete_albedo.png", "concrete_normal.png", 0.88, 0.62],
 	"stone": ["stone_albedo.png", "stone_normal.png", 0.84, 0.82],
@@ -130,10 +153,9 @@ static func mat(color: Color, roughness := 0.75, unshaded := false, alpha := 1.0
 	return m
 
 
-## Shared PBR material. A single 512 px albedo/normal pair is reused
-## across every instance; UV repetition supplies detail without extra geometry.
-## All quality tiers use the same surface, while the existing render-scale,
-## shadow and post-process presets continue to protect weak devices.
+## Shared PBR material. One albedo/normal pair is reused across every
+## instance; UV repetition supplies detail without extra geometry. The active
+## quality tier chooses which of the three map-texture versions to sample.
 static func surface_mat(surface: String, color := Color.WHITE, roughness := -1.0,
 		uv_scale := 1.0, normal_strength := -1.0) -> StandardMaterial3D:
 	if not REALISTIC_SURFACES.has(surface):
@@ -141,7 +163,7 @@ static func surface_mat(surface: String, color := Color.WHITE, roughness := -1.0
 	var data: Array = REALISTIC_SURFACES[surface]
 	var resolved_roughness: float = float(data[2]) if roughness < 0.0 else roughness
 	var resolved_normal: float = float(data[3]) if normal_strength < 0.0 else normal_strength
-	var key := "surface|%s|%s|%s|%s|%s" % [surface, _color_key(color), _f3(resolved_roughness), _f3(uv_scale), _f3(resolved_normal)]
+	var key := "surface|%s|%s|%s|%s|%s|%s" % [map_texture_root(), surface, _color_key(color), _f3(resolved_roughness), _f3(uv_scale), _f3(resolved_normal)]
 	var cached: StandardMaterial3D = _mat_cache.get(key) as StandardMaterial3D
 	if cached != null:
 		_res_stats["mat_hits"] = int(_res_stats["mat_hits"]) + 1
@@ -167,9 +189,9 @@ static func surface_mat(surface: String, color := Color.WHITE, roughness := -1.0
 		tint = tint.lightened(0.05).lerp(Color("#f5f3ef"), 0.04)
 	tint.a = color.a
 	m.albedo_color = tint
-	m.albedo_texture = load(REALISTIC_TEXTURE_ROOT + str(data[0])) as Texture2D
+	m.albedo_texture = load(map_texture_path(str(data[0]))) as Texture2D
 	m.normal_enabled = true
-	m.normal_texture = load(REALISTIC_TEXTURE_ROOT + str(data[1])) as Texture2D
+	m.normal_texture = load(map_texture_path(str(data[1]))) as Texture2D
 	m.normal_scale = resolved_normal
 	m.roughness = resolved_roughness
 	match surface:
@@ -240,18 +262,16 @@ static func _potato() -> bool:
 
 
 static func _detail_factor() -> float:
-	# Four distinct geometry tiers: Potato .35x, Low .5x, Medium .75x, High 1x.
+	# MED matches HIGH geometry; only LOW and POTATO reduce detail.
 	if SettingsManager == null:
-		return 0.75
+		return 1.0
 	match int(SettingsManager.get_setting("graphics_preset")):
 		SettingsManager.PRESET_LOW:
 			return 0.5
-		SettingsManager.PRESET_HIGH:
-			return 1.0
 		SettingsManager.PRESET_POTATO:
 			return 0.35
 		_:
-			return 0.75
+			return 1.0
 
 
 ## Scale primitive mesh detail for weak devices without changing gameplay/collision shapes.
@@ -364,11 +384,11 @@ static func build_environment(parent: Node, shadows: bool, graphics_preset: int)
 	world_env.name = "WorldEnvironment"
 	var env := Environment.new()
 	configure_environment(env, graphics_preset)
-	env.fog_enabled = graphics_preset == SettingsManager.PRESET_HIGH
+	env.fog_enabled = SettingsManager.is_high_tier(graphics_preset)
 	env.fog_light_color = Tokens.DAY_AMBIENT
 	env.fog_density = 0.0025
 	env.fog_sky_affect = 0.0
-	env.glow_enabled = graphics_preset == SettingsManager.PRESET_HIGH
+	env.glow_enabled = SettingsManager.is_high_tier(graphics_preset)
 	if env.glow_enabled:
 		env.glow_intensity = HIGH_GLOW_INTENSITY
 		env.glow_bloom = HIGH_GLOW_BLOOM
@@ -391,7 +411,7 @@ static func build_environment(parent: Node, shadows: bool, graphics_preset: int)
 
 
 static func key_light_energy(graphics_preset: int) -> float:
-	return HIGH_SUN_ENERGY if graphics_preset == SettingsManager.PRESET_HIGH else (MEDIUM_SUN_ENERGY if graphics_preset == SettingsManager.PRESET_MEDIUM else LOW_SUN_ENERGY)
+	return HIGH_SUN_ENERGY if SettingsManager.is_high_tier(graphics_preset) else LOW_SUN_ENERGY
 
 
 static func configure_key_light(light: DirectionalLight3D, graphics_preset: int, shadows: bool) -> void:
@@ -445,7 +465,7 @@ static func build_sky_material() -> ShaderMaterial:
 static func configure_environment(env: Environment, graphics_preset: int) -> void:
 	var sky := Sky.new()
 	sky.sky_material = build_sky_material()
-	sky.radiance_size = Sky.RADIANCE_SIZE_64 if graphics_preset != SettingsManager.PRESET_HIGH else Sky.RADIANCE_SIZE_128
+	sky.radiance_size = Sky.RADIANCE_SIZE_128 if SettingsManager.is_high_tier(graphics_preset) else Sky.RADIANCE_SIZE_64
 	sky.process_mode = Sky.PROCESS_MODE_QUALITY   # radiance is rendered once; the animated clouds are drawn only in the visible pass
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
@@ -453,7 +473,7 @@ static func configure_environment(env: Environment, graphics_preset: int) -> voi
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.ambient_light_color = Tokens.DAY_AMBIENT
-	env.ambient_light_energy = DAY_AMBIENT_HIGH if graphics_preset == SettingsManager.PRESET_HIGH else (DAY_AMBIENT_MEDIUM if graphics_preset != SettingsManager.PRESET_POTATO else DAY_AMBIENT_LOW)
+	env.ambient_light_energy = DAY_AMBIENT_HIGH if SettingsManager.is_high_tier(graphics_preset) else (DAY_AMBIENT_LOW if graphics_preset == SettingsManager.PRESET_POTATO else DAY_AMBIENT_MEDIUM)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = COMFORT_EXPOSURE
 	env.adjustment_enabled = graphics_preset != SettingsManager.PRESET_POTATO
@@ -466,7 +486,7 @@ static func configure_environment(env: Environment, graphics_preset: int) -> voi
 ## the kill height, so whoever falls dies the moment they touch it. Picture
 ## textures + a flowing, bubbling shader + rising bubbles + pale ice spires.
 static func water_surface_material(wave_amp := 0.26, alpha := 0.96) -> ShaderMaterial:
-	var base := "res://assets/textures/realistic/water_"
+	var base := map_texture_root() + "water_"
 	if not ResourceLoader.exists(base + "albedo.png"):
 		return null
 	var mat := ShaderMaterial.new()
@@ -562,11 +582,9 @@ static func sprite_particle_mat(path: String, additive: bool) -> StandardMateria
 static func _water_particles(root: Node3D, y: float) -> void:
 	var preset := int(SettingsManager.get_setting("graphics_preset"))
 	var divider := 1
-	if preset == SettingsManager.PRESET_LOW:
+	if preset == SettingsManager.PRESET_LOW or preset == SettingsManager.PRESET_POTATO:
 		divider = 4
-	elif preset == SettingsManager.PRESET_MEDIUM:
-		divider = 2
-	var tex_root := "res://assets/textures/realistic/"
+	var tex_root := map_texture_root()
 	var fade := Gradient.new()
 	fade.set_color(0, Color(1, 1, 1, 1))
 	fade.set_color(1, Color(1, 1, 1, 0))

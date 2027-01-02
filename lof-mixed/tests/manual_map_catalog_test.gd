@@ -11,7 +11,7 @@ func run() -> void:
 	var menu := preload("res://scenes/main_menu.tscn").instantiate()
 	add_child(menu)
 	await get_tree().process_frame
-	menu._open_mode_select()
+	menu._open_map_selector()
 	var union := {}
 	for mode in Rules.MANUAL_MODES:
 		await get_tree().process_frame

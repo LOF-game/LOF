@@ -108,7 +108,7 @@ func _exit_tree() -> void:
 
 func _build() -> void:
 	UIKit.dim_background(self)
-	var margin := UIKit.safe_margin_container(get_viewport(), 14)
+	var margin := UIKit.safe_margin_container(get_viewport(), 22)
 	add_child(margin)
 	var column := UIKit.vbox(8)
 	margin.add_child(column)

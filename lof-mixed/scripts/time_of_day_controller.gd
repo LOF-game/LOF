@@ -75,7 +75,7 @@ func _apply_visual_state(weight: float) -> void:
 	var previous_is_day := is_day
 	is_day = _night_weight < 0.5
 	var day_sun_energy := Scenery.key_light_energy(_graphics_preset)
-	var day_ambient_energy := Scenery.DAY_AMBIENT_HIGH if _graphics_preset == SettingsManager.PRESET_HIGH else (Scenery.DAY_AMBIENT_MEDIUM if _graphics_preset != SettingsManager.PRESET_POTATO else Scenery.DAY_AMBIENT_LOW)
+	var day_ambient_energy := Scenery.DAY_AMBIENT_HIGH if SettingsManager.is_high_tier(_graphics_preset) else (Scenery.DAY_AMBIENT_LOW if _graphics_preset == SettingsManager.PRESET_POTATO else Scenery.DAY_AMBIENT_MEDIUM)
 	sun.rotation_degrees = Vector3(-52.0, 38.0, 0.0).lerp(Vector3(12.0, -142.0, 0.0), _night_weight)
 	sun.light_energy = lerpf(day_sun_energy, 0.30, _night_weight)
 	sun.light_color = Tokens.KEY_LIGHT.lerp(Tokens.MOON_LIGHT, _night_weight)

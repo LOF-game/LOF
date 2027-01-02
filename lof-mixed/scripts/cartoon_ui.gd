@@ -39,7 +39,10 @@ const BOARD_BG_TEX := preload("res://assets/ui/menu/buttons_bg.png")
 const BOARD_BG_REGION := Rect2(33, 0, 846, 1143)
 # Widgets (settings/shop/results/lobby/pause) use the new purple pin-board.
 const WIDGET_BG_TEX := preload("res://assets/ui/menu/rectangleBG.png")
-const WIDGET_BG_REGION := Rect2(39, 32, 1276, 710)
+# Full painted board including its black outline and drop shadow (alpha bbox
+# 38,23 -> 1331,747). The previous tighter crop cut off the top outline and
+# right shadow, so the board looked clipped.
+const WIDGET_BG_REGION := Rect2(36, 20, 1298, 730)
 # New labelled buttons for every non-main-menu button.
 # Teaching / credits sheet: a light lavender pin-board with a ribbon banner
 # across the top. Used as a flat (non 9-patch) background behind the two long

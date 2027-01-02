@@ -426,7 +426,7 @@ static func _apply_centered_layout(container: CenterContainer, child: Control, v
 ## The safe area and panel constraints are recalculated whenever the viewport changes.
 ## Wraps a panel so it fills the whole screen (with a small margin).
 ## Use for full-screen menus instead of a floating centered card.
-static func fullscreen_panel(child: Control, margin := 10) -> MarginContainer:
+static func fullscreen_panel(child: Control, margin := 22) -> MarginContainer:
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -491,6 +491,51 @@ static func centered(child: Control, max_size := Vector2(900, 620)) -> CenterCon
 	return c
 
 
+## Centre a menu that sizes itself to its content instead of filling the screen.
+## Width is capped for large displays; height always comes from the content and
+## is limited only by the safe viewport. Use this for short choice/setup menus,
+## and fullscreen_panel() for dense menus with many controls.
+static func fit_content(child: Control, max_width := 0.0) -> CenterContainer:
+	var c := CenterContainer.new()
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	child.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	child.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.add_child(child)
+	var state := {}
+	c.tree_entered.connect(func() -> void:
+		var viewport := c.get_viewport()
+		if viewport == null:
+			return
+		var update := func() -> void:
+			if not is_instance_valid(child):
+				return
+			var view_size := viewport.get_visible_rect().size
+			var safe := safe_insets(viewport)
+			child.custom_minimum_size = Vector2(
+				minf(max_width, maxf(0.0, view_size.x - safe.x - safe.z - 28.0)),
+				0.0
+			)
+			c.offset_left = safe.x
+			c.offset_top = safe.y
+			c.offset_right = -safe.z
+			c.offset_bottom = -safe.w
+		update.call()
+		state["update"] = update
+		state["viewport"] = viewport
+		if not viewport.size_changed.is_connected(update):
+			viewport.size_changed.connect(update)
+	)
+	c.tree_exiting.connect(func() -> void:
+		var viewport: Viewport = state.get("viewport")
+		var update: Callable = state.get("update", Callable())
+		if is_instance_valid(viewport) and update.is_valid() and viewport.size_changed.is_connected(update):
+			viewport.size_changed.disconnect(update)
+		state.clear()
+	)
+	return c
+
+
 ## Shared breakpoint for compact/mobile layouts. Uses the actual canvas size, not device DPI.
 static func is_compact(viewport: Viewport, min_width := 900.0) -> bool:
 	if viewport == null:
@@ -518,40 +563,71 @@ static func _ensure_pivot(control: Control) -> void:
 				control.pivot_offset = control.size * 0.5)
 	control.pivot_offset = control.size * 0.5
 
-## One shared popup transition: quick fade plus a short scale pop, both centred
-## on the control. Every menu reuses these three helpers (add_fade_in /
-## dismiss_overlay / show_animated) so opening and closing always feel the same.
-## Reduced motion skips the movement and keeps the plain instant visibility.
-## Vertical travel (px) for popup entrances/exits: panels rise into place
-## instead of only fading, so menus and pop-ups visibly *move in*.
-const SLIDE_IN_OFFSET := 22.0
-const SLIDE_OUT_OFFSET := 14.0
+## Shared 0.5 s menu transition.
+##  - In: slides from one full screen-width to the left (-1) to 10% past the
+##    right (1.1) and settles at 1.0, while the scale pops to 1.1 and back to
+##    1.0 (bouncy).
+##  - Out: bouncy scale from 1.0 to 1.1, then shrinks to 0, in 0.5 s.
+## Reduced motion skips movement and keeps plain instant visibility.
+const MENU_TRANSITION_DURATION := 0.5
+const MENU_OVERSHOOT_SCALE := 1.1
 
 
-static func _animate_popup(control: Control, alpha: float, scale: float, duration: float, pop: bool, slide := Vector2.ZERO) -> Tween:
-	var tw := control.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	control.set_meta(FADE_META, tw)
+## Containers overwrite a child's position on every layout pass. Animate the
+## full-screen wrapper around a menu panel whenever one is available so the
+## horizontal slide survives layout.
+static func _menu_anim_target(control: Control) -> Control:
+	var parent := control.get_parent() as Container
+	if parent != null and not (parent.get_parent() is Container):
+		if is_equal_approx(parent.anchor_right, 1.0) and is_equal_approx(parent.anchor_bottom, 1.0):
+			return parent
+	return control
+
+
+static func _animate_menu_in(control: Control, duration := MENU_TRANSITION_DURATION) -> void:
+	var target := _menu_anim_target(control)
+	_cancel_fade(target)
+	_ensure_pivot(target)
+	if MobileUX.should_reduce_motion():
+		target.modulate.a = 1.0
+		target.scale = Vector2.ONE
+		return
+	var container_managed := target.get_parent() is Container
+	target.modulate.a = 0.0
+	target.scale = Vector2.ONE
+	var final_pos := target.position
+	var tw := target.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	target.set_meta(FADE_META, tw)
 	tw.set_parallel(true)
-	tw.tween_property(control, "modulate:a", alpha, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var scale_step := tw.tween_property(control, "scale", Vector2.ONE * scale, duration)
-	if pop and scale > control.scale.x:
-		scale_step.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	else:
-		scale_step.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	# Optional slide: only when the control already has a real layout position
-	# (size > 0). Controls animated before their first layout keep the plain
-	# fade/pop, because a container would fight a position tween from (0,0).
-	var container_managed := control.get_parent() is Container
-	if slide != Vector2.ZERO and control.size.x > 0.0 and control.size.y > 0.0 and not container_managed:
-		var final_pos := control.position
-		control.position = final_pos + slide
-		tw.tween_property(control, "position", final_pos, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	# Return to sequential mode so the next step waits for the parallel batch.
+	tw.tween_property(target, "modulate:a", 1.0, duration * 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# Bouncy default scale: 1.0 -> 1.1 -> 1.0.
+	tw.tween_property(target, "scale", Vector2.ONE * MENU_OVERSHOOT_SCALE, duration * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(target, "scale", Vector2.ONE, duration * 0.55).set_delay(duration * 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# Slide -1 (off-screen left) -> 1.1 (10% past right) -> 1.0 (final position).
+	if not container_managed:
+		var travel := maxf(target.size.x, 720.0)
+		target.position = final_pos - Vector2(travel, 0.0)
+		tw.tween_property(target, "position", final_pos + Vector2(travel * 0.1, 0.0), duration * 0.72).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(target, "position", final_pos, duration * 0.28).set_delay(duration * 0.72).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.set_parallel(false)
+
+
+static func _animate_menu_out(control: Control, duration := MENU_TRANSITION_DURATION) -> Tween:
+	var target := _menu_anim_target(control)
+	_cancel_fade(target)
+	_ensure_pivot(target)
+	var tw := target.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	target.set_meta(FADE_META, tw)
+	tw.set_parallel(true)
+	# Bouncy scale pulse 1.0 -> 1.1, then shrink to 0 in the same 0.5 s.
+	tw.tween_property(target, "scale", Vector2.ONE * MENU_OVERSHOOT_SCALE, duration * 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(target, "scale", Vector2.ZERO, duration * 0.72).set_delay(duration * 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(target, "modulate:a", 0.0, duration * 0.82).set_delay(duration * 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.set_parallel(false)
 	return tw
 
 
-static func add_fade_in(control: Control, duration := 0.16) -> void:
+static func add_fade_in(control: Control, duration := MENU_TRANSITION_DURATION) -> void:
 	if control.size.x <= 0.0 or control.size.y <= 0.0:
 		# Hide before waiting for layout so a just-added popup never flashes at
 		# the origin for one frame (the reported top-corner jump).
@@ -560,15 +636,7 @@ static func add_fade_in(control: Control, duration := 0.16) -> void:
 			await control.get_tree().process_frame
 		if not is_instance_valid(control):
 			return
-	_cancel_fade(control)
-	_ensure_pivot(control)
-	if MobileUX.should_reduce_motion():
-		control.modulate.a = 1.0
-		control.scale = Vector2.ONE
-		return
-	control.modulate.a = 0.0
-	control.scale = Vector2.ONE * POP_SCALE
-	_animate_popup(control, 1.0, 1.0, duration, true, Vector2(0, SLIDE_IN_OFFSET))
+	_animate_menu_in(control, duration)
 
 
 ## Cascading entrance for the direct children of a container (menu action
@@ -605,42 +673,53 @@ static func dismiss_overlay(control: Control) -> void:
 	if control.is_queued_for_deletion() or control.has_meta(&"ui_dismissing"):
 		return
 	control.set_meta(&"ui_dismissing", true)
-	_cancel_fade(control)
-	_ensure_pivot(control)
+	var target := _menu_anim_target(control)
+	target.set_meta(&"ui_dismissing", true)
+	_cancel_fade(target)
+	_ensure_pivot(target)
 	control.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	control.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	control.set_process_unhandled_input(false)
 	if MobileUX.should_reduce_motion() or not control.is_visible_in_tree():
-		control.queue_free()
+		# Free the animation target as well: when it is a wrapper it owns the
+		# control, and leaving it behind would show an empty full-screen layer.
+		target.queue_free()
 		return
-	var tw := _animate_popup(control, 0.0, POP_SCALE, 0.12, false, Vector2(0, SLIDE_OUT_OFFSET))
-	tw.tween_callback(control.queue_free)
+	var tw := _animate_menu_out(control)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(target):
+			target.queue_free()
+	)
+
 
 static func show_animated(control: Control, visible_now: bool) -> void:
+	var target := _menu_anim_target(control)
 	if visible_now and (control.size.x <= 0.0 or control.size.y <= 0.0):
 		control.show()
 		control.modulate.a = 0.0
-		control.scale = Vector2.ONE * POP_SCALE
+		target.scale = Vector2.ONE
 		if is_instance_valid(control) and control.is_inside_tree():
 			await control.get_tree().process_frame
 		if not is_instance_valid(control):
 			return
-	_cancel_fade(control)
-	_ensure_pivot(control)
-	var needs_entry := not control.visible
+		target = _menu_anim_target(control)
+	_cancel_fade(target)
+	_ensure_pivot(target)
 	control.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED if visible_now else Control.MOUSE_BEHAVIOR_DISABLED
 	control.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED if visible_now else Control.FOCUS_BEHAVIOR_DISABLED
 	if MobileUX.should_reduce_motion():
 		control.visible = visible_now
 		control.modulate.a = 1.0
-		control.scale = Vector2.ONE
+		target.scale = Vector2.ONE
 		return
 	if visible_now:
 		control.show()
-		if needs_entry:
-			control.modulate.a = 0.0
-			control.scale = Vector2.ONE * POP_SCALE
-		_animate_popup(control, 1.0, 1.0, 0.16, true, Vector2(0, SLIDE_IN_OFFSET))
+		_animate_menu_in(control)
 	elif control.visible:
-		var tw := _animate_popup(control, 0.0, POP_SCALE, 0.12, false, Vector2(0, SLIDE_OUT_OFFSET))
-		tw.tween_callback(control.hide)
+		var tw := _animate_menu_out(control)
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(target):
+				target.hide()
+			target.scale = Vector2.ONE
+			target.modulate.a = 1.0
+		)

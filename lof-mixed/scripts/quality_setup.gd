@@ -17,7 +17,7 @@ const OPTION_IDS: Array[int] = [
 	1, # SettingsManager.PRESET_MEDIUM
 	2, # SettingsManager.PRESET_HIGH
 ]
-const OPTION_NAME_KEYS: Array[String] = ["potato", "low", "medium", "high"]
+const OPTION_NAME_KEYS: Array[String] = ["potato", "low", "med", "high"]
 
 var _card: PanelContainer
 var _title: Label

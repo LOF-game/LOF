@@ -317,12 +317,14 @@ func _build() -> void:
 	var pbox := UIKit.vbox(14)
 	pbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	pbox.add_child(Cartoon.title(GameManager.t("paused"), 42))
-	pbox.add_child(Cartoon.button(GameManager.t("resume"), func() -> void: _toggle_pause(false), Cartoon.STYLE_PRIMARY, Vector2(280, 62), "play"))
-	pbox.add_child(Cartoon.button(GameManager.t("settings"), _open_settings, Cartoon.STYLE_NORMAL, Vector2(280, 62), "settings"))
-	pbox.add_child(Cartoon.button(GameManager.t("leave_match"), _leave_match, Cartoon.STYLE_DANGER, Vector2(280, 62), "exit"))
+	# The primary resume / play-again action is slightly larger than the
+	# secondary settings and leave actions so the pause hierarchy is clear.
+	pbox.add_child(Cartoon.button(GameManager.t("resume"), func() -> void: _toggle_pause(false), Cartoon.STYLE_PRIMARY, Vector2(306, 74), "play"))
+	pbox.add_child(Cartoon.button(GameManager.t("settings"), _open_settings, Cartoon.STYLE_NORMAL, Vector2(250, 54), "settings"))
+	pbox.add_child(Cartoon.button(GameManager.t("leave_match"), _leave_match, Cartoon.STYLE_DANGER, Vector2(250, 54), "exit"))
 	panel.add_child(pbox)
-	panel.custom_minimum_size = Vector2(360, 300)
-	_pause_menu.add_child(UIKit.centered(panel, Vector2(400, 360)))
+	panel.custom_minimum_size = Vector2(372, 316)
+	_pause_menu.add_child(UIKit.fit_content(panel, 400))
 
 	# Keep the match HUD uncluttered: voice channel, friend voice and game audio
 	# live in one compact quick panel, while the microphone remains one-tap reachable.

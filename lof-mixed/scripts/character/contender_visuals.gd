@@ -466,7 +466,7 @@ func _quality_from_settings() -> int:
 			return 0
 		SettingsManager.PRESET_POTATO:
 			return 0    # identical character teardown to LOW; extra cuts live in the LOD policy
-		SettingsManager.PRESET_HIGH:
+		SettingsManager.PRESET_HIGH, SettingsManager.PRESET_MEDIUM:
 			return 2
 		_:
 			return 1

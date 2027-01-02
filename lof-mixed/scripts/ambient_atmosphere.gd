@@ -77,7 +77,7 @@ func _build_visuals() -> void:
 	_motes.scale_amount_max = 0.48
 	var mote_quad := QuadMesh.new()
 	mote_quad.size = Vector2(0.5, 0.5)
-	var tex := "res://assets/textures/realistic/water_bubble.png"
+	var tex := Scenery.map_texture_path("water_bubble.png")
 	var mote_mat := Scenery.sprite_particle_mat(tex, false)
 	mote_mat.albedo_color = Color(0.75, 0.93, 1.0, 0.42)
 	mote_quad.material = mote_mat
@@ -93,12 +93,9 @@ func apply_quality() -> void:
 	var potato := preset == SettingsManager.PRESET_POTATO
 	_wind.emitting = effects and _outdoor and not potato
 	_motes.emitting = effects and not potato
-	if preset == SettingsManager.PRESET_HIGH:
+	if SettingsManager.is_high_tier(preset):
 		_wind.amount = 18
 		_motes.amount = 20 if _outdoor else 8
-	elif preset == SettingsManager.PRESET_MEDIUM:
-		_wind.amount = 12
-		_motes.amount = 13 if _outdoor else 6
 	else:
 		_wind.amount = 6
 		_motes.amount = 7 if _outdoor else 4

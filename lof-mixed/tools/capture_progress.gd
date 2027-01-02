@@ -58,7 +58,7 @@ func run() -> void:
 		var catalog := preload("res://scenes/main_menu.tscn").instantiate()
 		add_child(catalog)
 		await get_tree().process_frame
-		catalog._open_mode_select()
+		catalog._open_map_selector()
 		await capture("choose-map-and-parkour", 0.8)
 		for mode in Rules.MANUAL_MODES:
 			if mode in [Rules.MODE_HIDE, Rules.MODE_TRAMPOLINE, Rules.MODE_RACE]:

@@ -25,7 +25,7 @@ func run_test() -> void:
 	# allows it) the recorded gameplay loop that replaces the artwork texture.
 	check(menu._bg != null and (menu._bg.texture != null or menu._menu_video != null or menu._live_arena != null),
 		"menu uses the artwork or gameplay video background")
-	var expected_actions := ["play", "story_mode", "multiplayer", "tutorial_title", "customize", "settings", "how_to_play", "rewards", "credits", "quit"]
+	var expected_actions := ["play", "multiplayer", "tutorial_title", "customize", "settings", "how_to_play", "rewards", "credits", "quit"]
 	var actual_actions: Array[String] = []
 	for button in menu._menu_buttons:
 		actual_actions.append(str(button.get_meta("i18n_key", "")))

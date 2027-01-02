@@ -1,8 +1,8 @@
 extends Node
 ## Story Mode UI test.
-## Drives the REAL main-menu scene and the REAL autoloads. It verifies that the
-## Story entry is a permanent main-menu option that opens the level-select
-## board directly (the Play overlay no longer nests a second entry), that the
+## Drives the REAL main-menu scene and the REAL autoloads. It verifies that
+## Story Mode is reached through Play > Single Player > Story Mode (the main
+## menu no longer has a direct Story button), that the
 ## redesigned board shows all five chapter groups and all fifteen circular
 ## stage badges together, that every stage is selectable immediately with no
 ## lock icon or "locked" state, that stars appear ONLY for real completions,
@@ -124,8 +124,22 @@ func _open_play() -> void:
 	await get_tree().process_frame
 
 
+## Navigate Play > Single Player > Story Mode using the icon choice menus.
+func _navigate_to_story() -> void:
+	await _open_play()
+	check(_find("ChoiceCard_single_player") != null, "Play shows the mode chooser")
+	await _press("ChoiceCard_single_player")
+	await _press("ChoiceGoButton")
+	check(_find("ChoiceCard_story") != null, "Single Player shows the Story / Map chooser")
+	await _press("ChoiceCard_story")
+	await _press("ChoiceGoButton")
+
+
 func _press(node_name: String) -> bool:
-	var node := _find(node_name)
+	var ov = menu.get("_overlay") if menu != null else null
+	var node := ov.find_child(node_name, true, false) if ov != null else null
+	if node == null:
+		node = _find(node_name)
 	if node == null or not (node is Button):
 		return false
 	(node as Button).pressed.emit()
@@ -191,28 +205,24 @@ func run_test() -> void:
 	_reset_story_state()
 	menu = await _new_menu()
 
-	# ---- Story is a permanent main-menu option ----
+	# ---- Story lives under Play > Single Player, not on the main menu ----
 	var baseline_buttons: int = (menu.get("_menu_buttons") as Array).size()
 	check(baseline_buttons > 0, "the main menu has its existing action buttons")
-	var story_btn := _find("StoryModeButton") as Button
-	check(story_btn != null, "the main menu has a Story Mode button")
-	check(story_btn != null and (menu.get("_menu_buttons") as Array).has(story_btn),
-		"Story Mode is one of the permanent main-menu buttons")
-	check(story_btn != null and story_btn.text == Locale.t("story_mode", "en"),
-		"the Story button uses the EN story_mode string")
-	check(story_btn != null and story_btn.is_visible_in_tree(), "the Story button is visible")
+	check(_find("StoryModeButton") == null, "the main menu no longer has a direct Story button")
+	check((_find("PlayButton") as Button) != null, "the main menu keeps its Play button")
 
-	# ---- Play keeps its own functionality and no longer duplicates Story ----
+	# ---- Play opens the mode chooser ----
 	await _open_play()
-	check(menu.get("_overlay") != null, "Play opens the existing overlay")
+	check(menu.get("_overlay") != null, "Play opens the mode chooser overlay")
 	check((menu.get("_menu_buttons") as Array).size() == baseline_buttons,
 		"opening Play keeps the main-menu button count")
-	check(_find("StoryEntry") == null, "the Play overlay no longer nests a Story entry")
+	check(_find("ChoiceGoButton") != null and (_find("ChoiceGoButton") as Button).disabled,
+		"Go stays disabled until a mode icon is chosen")
 	menu._close_overlay()
 	await get_tree().process_frame
 
-	# ---- Level-select board opens directly with a title banner ----
-	await _press("StoryModeButton")
+	# ---- Level-select board opens through the choice flow ----
+	await _navigate_to_story()
 	check(_find("StoryPanel") != null, "Story opens its own panel directly from the main menu")
 	check(_find("StoryBoard") != null, "the level-select has a large central board")
 	check(_text("StoryBannerTitle") == Locale.t("story_select_title", "en"),
@@ -547,12 +557,12 @@ func run_test() -> void:
 	await _press_overlay_back()
 	# The overlay dismisses with the shared ~0.12 s fade-out before it is
 	# freed; wait for it instead of racing the tween.
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.6).timeout
 	check(_find("StoryPanel") == null and menu.get("_overlay") == null
-		and (_find("StoryModeButton") as Button) != null,
+		and (_find("PlayButton") as Button) != null,
 		"Back from the board returns to the main menu")
 	check(bool(menu.get("_background_root").visible), "the main-menu backdrop comes back after Back")
-	await _press("StoryModeButton")
+	await _navigate_to_story()
 	check(_find("StoryBoard") != null, "Story Mode re-opens on the level-select board")
 	menu._open_story_stage_details(0, 0)
 	await get_tree().process_frame
@@ -574,7 +584,7 @@ func run_test() -> void:
 	check(bool(solo.get("story", false)) and int(solo.get("story_stage", -1)) == 0,
 		"the existing start_solo configuration carries the story stage")
 	check(menu.get("_overlay") == null, "starting a stage closes the menu overlay")
-	await get_tree().create_timer(0.3).timeout # let the dismissed overlay finish its fade
+	await get_tree().create_timer(0.6).timeout # let the dismissed overlay finish its fade
 	gm.set("story_play", {})
 	gm.set("is_switching", false)
 	sm.set("story_started", false)
@@ -582,7 +592,7 @@ func run_test() -> void:
 
 	# ---- Completion status and outro ----
 	_complete(["ch1_1", "ch1_2", "ch1_3"])
-	await _press("StoryModeButton")
+	await _navigate_to_story()
 	check(_text("StoryChapterProgress_0") == "3/3", "a finished chapter shows full progress")
 	check(_find("StoryChapterDone_0") != null and _text("StoryChapterDone_0") == Locale.t("story_chapter_done", "en"),
 		"a finished chapter is marked complete")
@@ -647,9 +657,8 @@ func run_test() -> void:
 	_complete(["ch1_1", "ch1_2"])
 	SettingsManager.settings["language"] = "ar"
 	menu = await _new_menu()
-	check((_find("StoryModeButton") as Button) != null and _text("StoryModeButton") == Locale.t("story_mode", "ar"),
-		"the Story button is localised in Arabic")
-	await _press("StoryModeButton")
+	check(Locale.t("story_mode", "ar") != "", "the Story mode label is localised in Arabic")
+	await _navigate_to_story()
 	check((menu.get("_overlay") as Control).layout_direction == Control.LAYOUT_DIRECTION_RTL,
 		"the Story overlay uses RTL in Arabic")
 	check(_text("StoryBannerTitle") == Locale.t("story_select_title", "ar"),
@@ -735,18 +744,17 @@ func run_test() -> void:
 	await _free_menu()
 	SettingsManager.settings["language"] = "en"
 	menu = await _new_menu()
-	check(_text("StoryModeButton") != "", "the Story button survives the language switch")
+	check(_find("PlayButton") != null, "the Play button survives the language switch")
 	await _open_play()
-	check(_find("StoryEntry") == null, "Play still carries no nested Story entry")
-	var solo_before: int = int((menu.get("_solo") as Dictionary).get("mode", -1))
-	menu._solo_cycle_mode()
-	await get_tree().process_frame
-	check(int((menu.get("_solo") as Dictionary).get("mode", -1)) != solo_before,
-		"Quick Play mode cycling still works next to Story")
-	check((_find("StoryModeButton") as Button) != null, "the Story button survives a Quick Play setup change")
+	await _press("ChoiceCard_single_player")
+	await _press("ChoiceGoButton")
+	await _press("ChoiceCard_map_selector")
+	await _press("ChoiceGoButton")
+	check(_find("StartMatchButton") != null, "Map Selector opens the START button")
+	check(_find("SmartQuickPlayButton") != null, "Smart Quick Play sits under START without a description")
 	menu._close_overlay()
 	await get_tree().process_frame
-	check(menu.get("_overlay") == null, "closing Play still returns to the main menu")
+	check(menu.get("_overlay") == null, "closing Map Selector still returns to the main menu")
 
 	await _free_menu()
 	SettingsManager.settings["language"] = "en"
