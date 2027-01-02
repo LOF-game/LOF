@@ -182,7 +182,7 @@ func _collect_paths() -> Array[String]:
 	var active_map_tex_dir := Scenery.map_texture_root().trim_suffix("/")
 	for root in ASSET_ROOTS:
 		for path in _scan(root, ".png"):
-			var inactive_tier := root == "res://assets/textures/realistic" and (path.contains("/low/") or path.contains("/medium/"))
+			var inactive_tier: bool = root == "res://assets/textures/realistic" and (path.contains("/low/") or path.contains("/medium/"))
 			if inactive_tier and not path.begins_with(active_map_tex_dir + "/"):
 				continue
 			paths.append(path)

@@ -525,12 +525,13 @@ func _update_menu_camera(delta: float) -> void:
 	_menu_cam_time += delta
 	var t := _menu_cam_time
 	# Start at the front (+Z) high above the map, then roll around it slowly.
-	var theta := t * 0.20
+	# Slower orbit (0.12 instead of 0.20) for a more relaxed feel.
+	var theta := t * 0.12
 	var radius := _menu_cam_radius
 	var target := _overview_target + Vector3(0.0, 1.0, 0.0)
 	overview_camera.global_position = target + Vector3(
 		sin(theta) * radius,
-		_menu_cam_base_height + sin(t * 0.55) * 1.4,
+		_menu_cam_base_height + sin(t * 0.35) * 1.0,  # gentler vertical bob
 		cos(theta) * radius
 	)
 	overview_camera.look_at(target, Vector3.UP)
@@ -538,15 +539,16 @@ func _update_menu_camera(delta: float) -> void:
 	if not shake_enabled:
 		overview_camera.h_offset = 0.0
 		overview_camera.v_offset = 0.0
-		overview_camera.rotation.z = sin(t * 0.35) * 0.035  # gentle rolling bank
+		overview_camera.rotation.z = sin(t * 0.25) * 0.02  # gentler rolling bank
 		return
 	var n := _menu_cam_noise
-	var h := n.get_noise_2d(t * 6.0, 0.0)
-	var v := n.get_noise_2d(0.0, t * 6.0)
-	var roll := n.get_noise_2d(t * 4.5, 71.0)
-	overview_camera.h_offset = h * 0.28
-	overview_camera.v_offset = v * 0.22
-	overview_camera.rotation.z = sin(t * 0.35) * 0.035 + deg_to_rad(roll * 1.2)
+	var h := n.get_noise_2d(t * 4.0, 0.0)      # slower noise frequency
+	var v := n.get_noise_2d(0.0, t * 4.0)
+	var roll := n.get_noise_2d(t * 3.0, 71.0)
+	# Reduced shake intensity: h_offset 0.28->0.12, v_offset 0.22->0.08, roll 1.2->0.5
+	overview_camera.h_offset = h * 0.12
+	overview_camera.v_offset = v * 0.08
+	overview_camera.rotation.z = sin(t * 0.25) * 0.02 + deg_to_rad(roll * 0.5)
 
 
 # ---------------------------------------------------------------------------

@@ -1508,31 +1508,37 @@ func _open_choice_screen(title_text: String, choices: Array, go_action: Callable
 	cards_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(cards_row)
 
-	var selected_index := -1
-	var go_btn: Button = null
-	var card_buttons: Array[Button] = []
-	var emoji_labels: Array[Label] = []
-	var name_labels: Array[Label] = []
+	# Use a shared Dictionary for mutable state so closures and the refresh
+	# logic all see the same data (Dictionary is passed by reference).
+	var state := {
+		"selected_index": -1,
+		"go_btn": null,
+		"card_buttons": [],
+		"emoji_labels": [],
+		"name_labels": [],
+	}
 
-	var refresh := func() -> void:
-		for i in card_buttons.size():
-			var picked := i == selected_index
-			Cartoon.apply_flat_style(card_buttons[i], Cartoon.ROLE_PRIMARY if picked else Cartoon.ROLE_CARD, true)
-			# Black silhouette until picked, then the emoji's full colour.
-			emoji_labels[i].modulate = Color.WHITE if picked else Color(0.05, 0.04, 0.08, 1.0)
-			name_labels[i].add_theme_color_override("font_color", Tokens.INK if picked else Tokens.INK_ON_CREAM_MUTED)
+	# Refresh logic inlined as a local Callable to avoid nested function issues.
+	# Uses the shared `state` Dictionary which is passed by reference.
+	var do_refresh := func() -> void:
+		var idx: int = state.selected_index
+		for i in state.card_buttons.size():
+			var picked: bool = i == idx
+			Cartoon.apply_flat_style(state.card_buttons[i], Cartoon.ROLE_PRIMARY if picked else Cartoon.ROLE_CARD, true)
+			state.emoji_labels[i].modulate = Color.WHITE if picked else Color(0.05, 0.04, 0.08, 1.0)
+			state.name_labels[i].add_theme_color_override("font_color", Tokens.INK if picked else Tokens.INK_ON_CREAM_MUTED)
+		var go_btn: Button = state.go_btn
 		if go_btn != null and is_instance_valid(go_btn):
-			go_btn.disabled = selected_index < 0
+			go_btn.disabled = idx < 0
 
 	var card_w := 210.0 if not compact else clampf((view.x - 96.0) * 0.5, 100.0, 132.0)
 	var card_h := 250.0 if not compact else 175.0
 	for i in choices.size():
 		var choice: Dictionary = choices[i]
-		var index := i
-		var on_pick := func() -> void:
-			selected_index = index
+		var on_pick := func(idx := i) -> void:
+			state.selected_index = idx
 			AudioManager.click()
-			refresh.call()
+			do_refresh.call()
 		var card := Cartoon.flat_button("", on_pick, Cartoon.ROLE_CARD, Vector2(card_w, card_h), "", true, true)
 		var cid := str(choice["id"])
 		card.name = "ChoiceCard_" + cid
@@ -1544,7 +1550,15 @@ func _open_choice_screen(title_text: String, choices: Array, go_action: Callable
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		content.alignment = BoxContainer.ALIGNMENT_CENTER
-		var emoji := Cartoon.label(str(choice["emoji"]), 108 if not compact else 70, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		# Emojis need a font that supports them (Noto Color Emoji). The game font
+		# doesn't have emoji glyphs, so we use a dynamic font fallback.
+		var emoji_font_path := "/nix/store/8m9r3c9q6lx9rj9vffs5d53h0w0cs4a9-noto-fonts-2026.05.01/share/fonts/noto/NotoColorEmoji.ttf"
+		var emoji_text := str(choice["emoji"])
+		var emoji := Cartoon.label(emoji_text, 108 if not compact else 70, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		if ResourceLoader.exists(emoji_font_path):
+			var emoji_font: FontFile = ResourceLoader.load(emoji_font_path)
+			if emoji_font != null:
+				emoji.add_theme_font_override("font", emoji_font)
 		emoji.name = "ChoiceEmoji_" + cid
 		emoji.modulate = Color(0.05, 0.04, 0.08, 1.0)  # black until selected
 		content.add_child(emoji)
@@ -1554,14 +1568,14 @@ func _open_choice_screen(title_text: String, choices: Array, go_action: Callable
 		content.add_child(name_label)
 		card.add_child(content)
 		cards_row.add_child(card)
-		card_buttons.append(card)
-		emoji_labels.append(emoji)
-		name_labels.append(name_label)
+		state.card_buttons.append(card)
+		state.emoji_labels.append(emoji)
+		state.name_labels.append(name_label)
 
 	var on_go := func() -> void:
-		if selected_index >= 0 and selected_index < choices.size():
-			go_action.call(choices[selected_index])
-	go_btn = Cartoon.flat_button(
+		if state.selected_index >= 0 and state.selected_index < choices.size():
+			go_action.call(choices[state.selected_index])
+	state.go_btn = Cartoon.flat_button(
 		GameManager.t("go"),
 		on_go,
 		Cartoon.ROLE_PRIMARY,
@@ -1570,11 +1584,11 @@ func _open_choice_screen(title_text: String, choices: Array, go_action: Callable
 		true,
 		true
 	)
-	go_btn.name = "ChoiceGoButton"
-	go_btn.disabled = true
-	go_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_child(go_btn)
-	refresh.call()
+	state.go_btn.name = "ChoiceGoButton"
+	state.go_btn.disabled = true
+	state.go_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(state.go_btn)
+	do_refresh.call()
 	UIKit.add_fade_in(_overlay)
 
 

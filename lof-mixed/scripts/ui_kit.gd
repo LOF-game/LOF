@@ -643,7 +643,7 @@ static func add_fade_in(control: Control, duration := MENU_TRANSITION_DURATION) 
 ## rows, settings rows...): each child fades, pops and rises in with a small
 ## per-item delay. Children are expected to already have a layout position;
 ## callers that animate straight out of _ready should defer one frame.
-static func stagger_in(parent: Control, step := 0.045, duration := 0.30) -> void:
+static func stagger_in(parent: Control, step := 0.03, duration := 0.20) -> void:
 	if parent == null or not is_instance_valid(parent):
 		return
 	if MobileUX.should_reduce_motion():

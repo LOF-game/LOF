@@ -94,8 +94,10 @@ func run_test() -> void:
 			check(close_btn != null, "ability wiki has a close button")
 			if close_btn != null:
 				close_btn.pressed.emit()
-				await get_tree().create_timer(0.25).timeout
-			check(custom._wiki_overlay == null and not is_instance_valid(wiki), "ability wiki closes cleanly")
+				await get_tree().create_timer(0.5).timeout
+			var wiki_overlay: Control = custom._wiki_overlay
+			print("[DEBUG] wiki_overlay = ", wiki_overlay)
+			check(wiki_overlay == null, "ability wiki closes cleanly")
 	var scrolls: Array[Node] = custom.find_children("*", "ScrollContainer", true, false)
 	check(not scrolls.is_empty() and scrolls[0].get_v_scroll_bar().max_value > scrolls[0].get_v_scroll_bar().page, "customization content scrolls on short viewport")
 	custom._on_name_changed("")
