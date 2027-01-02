@@ -1,63 +1,9 @@
 Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
 
-SCRIPT ERROR: Parse Error: Could not preload resource script "res://scripts/locale.gd".
-          at: GDScript::reload (res://scripts/network_manager.gd:15)
-SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/locale.gd".
-          at: GDScript::reload (res://scripts/network_manager.gd:15)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "Locale" constant because the value doesn't have a set type.
-          at: GDScript::reload (res://scripts/network_manager.gd:15)
-SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/locale.gd".
-          at: GDScript::reload (res://scripts/game_manager.gd:6)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "Locale" constant because the value doesn't have a set type.
-          at: GDScript::reload (res://scripts/game_manager.gd:6)
-SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
-          at: GDScript::reload (res://scripts/voice_chat.gd:0)
-SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
-          at: GDScript::reload (res://scripts/audio_manager.gd:0)
-ERROR: Failed to load script "res://scripts/audio_manager.gd" with error "Compilation failed".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
-ERROR: Failed to instantiate an autoload, script 'res://scripts/network_manager.gd' does not inherit from 'Node'.
-   at: start (main/main.cpp:4535)
-ERROR: Failed to instantiate an autoload, script 'res://scripts/game_manager.gd' does not inherit from 'Node'.
-   at: start (main/main.cpp:4535)
-SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/locale.gd".
-          at: GDScript::reload (res://scripts/main_menu.gd:21)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "Locale" constant because the value doesn't have a set type.
-          at: GDScript::reload (res://scripts/main_menu.gd:21)
-ERROR: Failed to load script "res://scripts/main_menu.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "inactive_tier" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://scripts/loading_screen.gd:185)
-ERROR: Failed to load script "res://scripts/loading_screen.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
-SCRIPT ERROR: Invalid access to property or key 'player_left' on a base object of type 'Nil'.
-          at: _ready (res://scripts/voice_chat.gd:59)
-          GDScript backtrace (most recent call first):
-              [0] _ready (res://scripts/voice_chat.gd:59)
 [MCPRuntimeServer] port: scanning 6570-6585 (default)
 [MCPRuntimeServer] listening on 127.0.0.1:6570
 [MCPRegistry] runtime port 6570 registered for /home/runner/work/LOF/LOF/lof-mixed
 [QA] harness start out=/home/runner/work/LOF/LOF/qa_output/smoke skip=[]
-SCRIPT ERROR: Invalid access to property or key 'online' on a base object of type 'Nil'.
-          at: _process (res://scripts/voice_chat.gd:165)
-          GDScript backtrace (most recent call first):
-              [0] _process (res://scripts/voice_chat.gd:165)
-SCRIPT ERROR: Invalid access to property or key 'online' on a base object of type 'Nil'.
-          at: _process (res://scripts/voice_chat.gd:165)
-          GDScript backtrace (most recent call first):
-              [0] _process (res://scripts/voice_chat.gd:165)
-SCRIPT ERROR: Invalid access to property or key 'online' on a base object of type 'Nil'.
-          at: _process (res://scripts/voice_chat.gd:165)
-          GDScript backtrace (most recent call first):
-              [0] _process (res://scripts/voice_chat.gd:165)
-SCRIPT ERROR: Invalid access to property or key 'online' on a base object of type 'Nil'.
-          at: _process (res://scripts/voice_chat.gd:165)
-          GDScript backtrace (most recent call first):
-              [0] _process (res://scripts/voice_chat.gd:165)
-SCRIPT ERROR: Invalid access to property or key 'online' on a base object of type 'Nil'.
-          at: _process (res://scripts/voice_chat.gd:165)
-          GDScript backtrace (most recent call first):
-              [0] _process (res://scripts/voice_chat.gd:165)
 WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2535)
 SMOKE_EXIT=0
