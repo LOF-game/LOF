@@ -30,7 +30,7 @@ const SETTINGS_VERSION := 6      # Stored user-setting schema version.
 
 var defaults := {
 	"graphics_preset": PRESET_MEDIUM,
-	"render_scale": 0.85,          # Medium balances clarity and performance; High uses native resolution.
+	"render_scale": 1.0,           # MED and HIGH both run native resolution; only map texture detail differs.
 	"shadows": true,
 	"effects": true,
 	"msaa": true,
@@ -94,7 +94,7 @@ const KEEP_ON_RESET := ["language", "quality_chosen", "boot_complete"]
 
 var settings: Dictionary = {}
 var _applying_preset := false
-var _runtime_render_scale := 0.85
+var _runtime_render_scale := 1.0
 var _adaptive_elapsed := 0.0
 var _adaptive_low_windows := 0
 var _adaptive_high_windows := 0
@@ -204,7 +204,8 @@ func apply_preset(preset: int) -> void:
 			set_setting("effects", true, false)
 			set_setting("msaa", true, false)
 		PRESET_MEDIUM:
-			set_setting("render_scale", 0.85, false)
+			# MED matches HIGH in every way except map texture resolution (Scenery).
+			set_setting("render_scale", 1.0, false)
 			set_setting("shadows", true, false)
 			set_setting("effects", true, false)
 			set_setting("msaa", true, false)
@@ -279,6 +280,12 @@ func is_mobile() -> bool:
 	return OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
 
 
+## MED and HIGH share every visual / performance setting. The only difference
+## between them is the map texture version selected by Scenery.map_texture_root().
+func is_high_tier(preset: int) -> bool:
+	return preset == PRESET_MEDIUM or preset == PRESET_HIGH
+
+
 # ---------------------------------------------------------------------------
 # Applying
 
@@ -294,7 +301,7 @@ func _apply(key: String, value: Variant) -> void:
 				_restore_runtime_render_scale()
 		"msaa", "graphics_preset":
 			var on := bool(settings.get("msaa", true))
-			var high := int(settings.get("graphics_preset", PRESET_MEDIUM)) == PRESET_HIGH
+			var high := is_high_tier(int(settings.get("graphics_preset", PRESET_MEDIUM)))
 			root.msaa_3d = (Viewport.MSAA_4X if high else Viewport.MSAA_2X) if on else Viewport.MSAA_DISABLED
 			root.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 		"master_volume", "music_volume", "sfx_volume", "environment_volume", "character_volume", "ui_volume", "audio_ducking", "audio_comfort", "game_audio_muted", "muted", "voice_volume":

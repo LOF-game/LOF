@@ -11,6 +11,7 @@ const AmbientAtmosphere := preload("res://scripts/ambient_atmosphere.gd")
 const HUDScene := preload("res://scenes/ui/gameplay_hud.tscn")
 const CinematicDirector := preload("res://scripts/cinematic_camera_director.gd")
 const ArenaEffects := preload("res://scripts/arena_effects.gd")
+const MobileUX := preload("res://scripts/mobile_ux.gd")
 
 @onready var round_manager: Node = $RoundManager
 @onready var players_root: Node3D = $Players
@@ -30,6 +31,12 @@ var _splash: CPUParticles3D = null
 var _confetti: CPUParticles3D = null
 var _spectating := false
 var _cine: Node = null
+## Main-menu background camera: a rolling top-front orbit with gentle shake,
+## replacing the cinematic follow director while the menu is showing.
+var _menu_cam_time := 0.0
+var _menu_cam_noise: FastNoiseLite = null
+var _menu_cam_base_height := 15.0
+var _menu_cam_radius := 24.0
 var _overview_target := Vector3.ZERO
 var _planned_spawns: Array[Vector3] = []
 ## Pooled splash effects (see player_controller burst pools): created once,
@@ -85,15 +92,22 @@ func _ready() -> void:
 	_overview_target = map_info.get("cam_target", Vector3.ZERO) as Vector3
 	overview_camera.global_position = _overview_target + Vector3(0, float(map_info.get("cam_height", 15.0)), float(map_info.get("cam_radius", 24.0)))
 	overview_camera.look_at(_overview_target, Vector3.UP)
-	# Cinematic follow director drives the spectator/menu camera (player
-	# tracking shots instead of a plain rolling orbit around the centre).
-	_cine = CinematicDirector.new()
-	_cine.name = "CinematicCameraDirector"
-	add_child(_cine)
-	_cine.call("attach_camera", overview_camera)
+	_menu_cam_base_height = float(map_info.get("cam_height", 15.0)) * 1.35
+	_menu_cam_radius = float(map_info.get("cam_radius", 24.0))
 	if bool(cfg.get("menu_background", false)):
+		# The main menu uses a rolling top-front orbit with camera shake, not
+		# the cinematic player-follow director.
 		_spectating = true
 		overview_camera.current = true
+		_menu_cam_noise = FastNoiseLite.new()
+		_menu_cam_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		_menu_cam_noise.frequency = 1.0
+		_menu_cam_time = 0.0
+	else:
+		_cine = CinematicDirector.new()
+		_cine.name = "CinematicCameraDirector"
+		add_child(_cine)
+		_cine.call("attach_camera", overview_camera)
 	SettingsManager.settings_changed.connect(_on_setting_changed)
 	_apply_quality()
 
@@ -103,7 +117,9 @@ func _process(delta: float) -> void:
 		time_of_day.update_match_progress(float(round_manager.elapsed), float(round_manager.round_duration))
 		if int(map_info.get("kind", -1)) == 1:
 			_apply_indoor_lighting(float(time_of_day.get("_night_weight")))
-	if _spectating and _cine != null and is_instance_valid(_cine):
+	if _menu_cam_noise != null:
+		_update_menu_camera(delta)
+	elif _spectating and _cine != null and is_instance_valid(_cine):
 		var roster: Array = []
 		if round_manager != null and round_manager.has_method("get"):
 			var table: Dictionary = round_manager.get("players")
@@ -416,7 +432,7 @@ func _spawn_hazard_sprites(at: Vector3) -> void:
 	if p == null:
 		var quad := QuadMesh.new()
 		quad.size = Vector2(1.0, 1.0)
-		var tex_root := "res://assets/textures/realistic/"
+		var tex_root := Scenery.map_texture_root()
 		quad.material = Scenery.sprite_particle_mat(tex_root + "water_splash.png", false)
 		var fade := Gradient.new()
 		fade.set_color(0, Color(1, 1, 1, 1))
@@ -498,6 +514,42 @@ func celebrate_at(pos: Vector3) -> void:
 
 
 # ---------------------------------------------------------------------------
+# Main-menu rolling background camera
+
+## Slowly rolls around the map from a top-front vantage with subtle noise-based
+## camera shake. Used only for the live match behind the main menu; spectator
+## mode in real matches still uses the cinematic follow director.
+func _update_menu_camera(delta: float) -> void:
+	if overview_camera == null or not is_instance_valid(overview_camera):
+		return
+	_menu_cam_time += delta
+	var t := _menu_cam_time
+	# Start at the front (+Z) high above the map, then roll around it slowly.
+	var theta := t * 0.20
+	var radius := _menu_cam_radius
+	var target := _overview_target + Vector3(0.0, 1.0, 0.0)
+	overview_camera.global_position = target + Vector3(
+		sin(theta) * radius,
+		_menu_cam_base_height + sin(t * 0.55) * 1.4,
+		cos(theta) * radius
+	)
+	overview_camera.look_at(target, Vector3.UP)
+	var shake_enabled := bool(SettingsManager.get_setting("screen_shake")) and not MobileUX.should_reduce_motion()
+	if not shake_enabled:
+		overview_camera.h_offset = 0.0
+		overview_camera.v_offset = 0.0
+		overview_camera.rotation.z = sin(t * 0.35) * 0.035  # gentle rolling bank
+		return
+	var n := _menu_cam_noise
+	var h := n.get_noise_2d(t * 6.0, 0.0)
+	var v := n.get_noise_2d(0.0, t * 6.0)
+	var roll := n.get_noise_2d(t * 4.5, 71.0)
+	overview_camera.h_offset = h * 0.28
+	overview_camera.v_offset = v * 0.22
+	overview_camera.rotation.z = sin(t * 0.35) * 0.035 + deg_to_rad(roll * 1.2)
+
+
+# ---------------------------------------------------------------------------
 # Spectator + quality
 
 func _on_local_eliminated() -> void:
@@ -506,6 +558,8 @@ func _on_local_eliminated() -> void:
 	if _cine != null and is_instance_valid(_cine):
 		# Blend from the player's own camera into the first tracking shot.
 		_cine.call("reset", true)
+	if _menu_cam_noise != null:
+		_menu_cam_time = 0.0
 
 
 func _on_setting_changed(key: String, _value: Variant) -> void:
@@ -525,8 +579,8 @@ func _apply_quality() -> void:
 	if env != null:
 		var effects := bool(SettingsManager.get_setting("effects"))
 		env.adjustment_enabled = preset != SettingsManager.PRESET_POTATO
-		env.fog_enabled = effects and preset == SettingsManager.PRESET_HIGH and int(map_info.get("kind", -1)) != 1
-		env.glow_enabled = effects and preset == SettingsManager.PRESET_HIGH and int(map_info.get("kind", -1)) != 1
+		env.fog_enabled = effects and SettingsManager.is_high_tier(preset) and int(map_info.get("kind", -1)) != 1
+		env.glow_enabled = effects and SettingsManager.is_high_tier(preset) and int(map_info.get("kind", -1)) != 1
 		if env.glow_enabled:
 			env.glow_intensity = Scenery.HIGH_GLOW_INTENSITY
 			env.glow_bloom = Scenery.HIGH_GLOW_BLOOM

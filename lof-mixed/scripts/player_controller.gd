@@ -717,7 +717,7 @@ func _visual_quality() -> int:
 			quality = 0
 		SettingsManager.PRESET_POTATO:
 			quality = 0    # same character detail teardown as LOW
-		SettingsManager.PRESET_HIGH:
+		SettingsManager.PRESET_HIGH, SettingsManager.PRESET_MEDIUM:
 			quality = 2
 		_:
 			quality = 1
@@ -1611,7 +1611,7 @@ func _ensure_ability_visual_nodes() -> void:
 		_fly_particles.name = "FlyJetParticles"
 		_fly_particles.emitting = false
 		var preset := int(SettingsManager.get_setting("graphics_preset"))
-		_fly_particles.amount = 6 if preset == SettingsManager.PRESET_POTATO else (12 if preset == SettingsManager.PRESET_LOW else (18 if preset == SettingsManager.PRESET_MEDIUM else 24))
+		_fly_particles.amount = 6 if preset == SettingsManager.PRESET_POTATO else (12 if preset == SettingsManager.PRESET_LOW else 24)
 		_fly_particles.lifetime = 0.38
 		_fly_particles.explosiveness = 0.75
 		_fly_particles.local_coords = false
@@ -2422,8 +2422,6 @@ func _bot_ai_step_interval() -> float:
 			return 1.0 / 20.0
 		SettingsManager.PRESET_LOW:
 			return 1.0 / 30.0
-		SettingsManager.PRESET_MEDIUM:
-			return 1.0 / 30.0 if count >= 12 else 0.0
 		_:
 			return 0.0
 
@@ -2456,7 +2454,7 @@ func _bot_visual_budget() -> bool:
 		return false
 	if int(round_manager.bot_count) < 12:
 		return false
-	return int(SettingsManager.get_setting("graphics_preset")) != SettingsManager.PRESET_HIGH
+	return int(SettingsManager.get_setting("graphics_preset")) in [SettingsManager.PRESET_LOW, SettingsManager.PRESET_POTATO]
 
 
 func _tick_nameplate_cull(delta: float) -> void:
@@ -2475,8 +2473,6 @@ func _tick_nameplate_cull(delta: float) -> void:
 				limit = 18.0
 			SettingsManager.PRESET_LOW:
 				limit = 22.0
-			SettingsManager.PRESET_MEDIUM:
-				limit = 30.0
 			_:
 				limit = 40.0
 		culled = global_position.distance_squared_to(cam.global_position) > limit * limit
@@ -3083,7 +3079,7 @@ func _setup_particles() -> void:
 	# Dash trail: world-space sparks left behind while dashing (quality-scaled).
 	dash_trail = CPUParticles3D.new()
 	dash_trail.emitting = false
-	dash_trail.amount = 2 if preset == SettingsManager.PRESET_POTATO else (8 if preset == SettingsManager.PRESET_LOW else (16 if preset == SettingsManager.PRESET_MEDIUM else 24))
+	dash_trail.amount = 2 if preset == SettingsManager.PRESET_POTATO else (8 if preset == SettingsManager.PRESET_LOW else 24)
 	dash_trail.lifetime = 0.38
 	dash_trail.explosiveness = 0.35
 	dash_trail.local_coords = false
@@ -3237,10 +3233,8 @@ func apply_powerup(type: int, duration: float) -> void:
 		else:
 			_pu_cyl.material_override = _magnet_material(col) if preset != SettingsManager.PRESET_LOW else Scenery.mat(col, 0.14, true, 0.3)
 		var sparks := 0
-		if preset == SettingsManager.PRESET_HIGH:
+		if SettingsManager.is_high_tier(preset):
 			sparks = 24
-		elif preset == SettingsManager.PRESET_MEDIUM:
-			sparks = 14
 		elif preset == SettingsManager.PRESET_LOW:
 			sparks = 6
 		if sparks > 0:

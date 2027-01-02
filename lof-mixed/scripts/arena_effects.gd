@@ -287,10 +287,8 @@ func spawn_ability_cylinder(pos: Vector3, color: Color, radius := 1.8, height :=
 	# quality (none on POTATO, few on LOW, full burst on MEDIUM/HIGH).
 	var preset := int(SettingsManager.get_setting("graphics_preset")) if SettingsManager != null else SettingsManager.PRESET_HIGH
 	var p_amount := 0
-	if preset == SettingsManager.PRESET_HIGH:
+	if SettingsManager.is_high_tier(preset):
 		p_amount = 22
-	elif preset == SettingsManager.PRESET_MEDIUM:
-		p_amount = 14
 	elif preset == SettingsManager.PRESET_LOW:
 		p_amount = 6
 	if p_amount > 0:

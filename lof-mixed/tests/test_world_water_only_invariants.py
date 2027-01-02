@@ -68,7 +68,7 @@ def test_water_floor_is_the_only_death_floor():
     assert "_water_particles" in scenery
     assert "_ice_pillars" in scenery
     assert "HAZARD_SHADER" in scenery
-    assert 'var base := "res://assets/textures/realistic/water_"' in scenery
+    assert 'var base := map_texture_root() + "water_"' in scenery
     builder = read("scripts/map_builder.gd")
     assert "build_water_floor" in builder
     assert "HAZARD_BY_MAP" not in builder

@@ -8,6 +8,7 @@ const UIKit := preload("res://scripts/ui_kit.gd")
 const Cartoon := preload("res://scripts/cartoon_ui.gd")
 const Tokens := preload("res://scripts/ui_tokens.gd")
 const GameConstants := preload("res://scripts/game_constants.gd")
+const Scenery := preload("res://scripts/scenery.gd")
 
 const MENU_SCENE := "res://scenes/main_menu.tscn"
 const MIN_SECONDS := 1.05
@@ -177,8 +178,13 @@ func _collect_paths() -> Array[String]:
 	var paths: Array[String] = []
 	for path in _scan(SCENE_ROOT, ".tscn"):
 		paths.append(path)
+	# Only preload the active map-texture tier, not all three versions.
+	var active_map_tex_dir := Scenery.map_texture_root().trim_suffix("/")
 	for root in ASSET_ROOTS:
 		for path in _scan(root, ".png"):
+			var inactive_tier := root == "res://assets/textures/realistic" and (path.contains("/low/") or path.contains("/medium/"))
+			if inactive_tier and not path.begins_with(active_map_tex_dir + "/"):
+				continue
 			paths.append(path)
 		for path in _scan(root, ".svg"):
 			paths.append(path)

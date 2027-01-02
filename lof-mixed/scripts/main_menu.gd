@@ -108,7 +108,6 @@ var _menu_density_set := false
 var _menu_quick_row: BoxContainer = null
 var _menu_footer_row: HBoxContainer = null
 var _secondary_row: HBoxContainer = null
-var _story_wrap: Control = null
 # True while the Story level-select is open: the main-menu backdrop and the
 # live arena render are hidden and restored when the overlay closes.
 var _story_backdrop_hidden := false
@@ -405,10 +404,10 @@ func _sync_live_player() -> void:
 		_live_local.name_plate.position = Vector3(0.0, 2.35 + AccessoriesLib.plate_lift(hat), 0.0)
 
 
-## The live background uses the arena's cinematic follow director: it tracks
-## the bots through a sequence of shots instead of the old rolling orbit. The
-## menu only guarantees the right camera stays current - with a local avatar
-## that is its own (player-driven) camera, otherwise the director's.
+## The live background uses the arena's rolling top-front menu camera (with
+## gentle shake). The menu only guarantees that camera stays current; with a
+## local avatar that is its own (player-driven) camera, otherwise the arena's
+## rolling overview camera.
 func _sync_live_camera() -> void:
 	if _live_local != null and is_instance_valid(_live_local):
 		if _live_cam == null or not is_instance_valid(_live_cam):
@@ -620,14 +619,6 @@ func _build_menu_panel() -> void:
 			"action": _open_mode_select
 		},
 		{
-			"key": "story_mode",
-			"role": Cartoon.ROLE_LILAC,
-			"icon": "book",
-			"icon_trailing": true,
-			"height": 56,
-			"action": _open_story_from_menu
-		},
-		{
 			"key": "multiplayer",
 			"role": Cartoon.ROLE_GHOST,
 			"icon": "group",
@@ -716,18 +707,6 @@ func _build_menu_panel() -> void:
 	_play_wrap = play_wrap
 	stack.add_child(play_wrap)
 
-	# 1b) Story Mode: its own independent entry directly under Play.
-	var story_wrap := Control.new()
-	story_wrap.name = "StoryWrap"
-	story_wrap.custom_minimum_size = Vector2(0, 56)
-	story_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	story_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var story_btn: Button = _menu_buttons_by_key["story_mode"]
-	story_btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	story_wrap.add_child(story_btn)
-	_story_wrap = story_wrap
-	stack.add_child(story_wrap)
-
 	# 2) The everyday pair: Customize and Settings.
 	var secondary_row := UIKit.hbox(Tokens.SPACE_S)
 	secondary_row.name = "SecondaryRow"
@@ -778,7 +757,7 @@ func _build_menu_panel() -> void:
 
 	# Keyboard/gamepad order follows the visual order, not the legacy array.
 	var visual_order: Array[String] = [
-		"play", "story_mode", "customize", "settings", "multiplayer",
+		"play", "customize", "settings", "multiplayer",
 		"tutorial_title", "quit", "how_to_play", "rewards", "credits"
 	]
 	for i in visual_order.size():
@@ -960,8 +939,6 @@ func _on_viewport_resized() -> void:
 	var cramped := compact and view.y < 560.0
 	if _play_wrap != null:
 		_play_wrap.custom_minimum_size.y = 64.0 if cramped else (88.0 if compact else 104.0)
-	if _story_wrap != null:
-		_story_wrap.custom_minimum_size.y = 44.0 if cramped else (50.0 if compact else 56.0)
 	if _play_ribbon != null:
 		_play_ribbon.offset_top = 8 if compact else 10
 		_play_ribbon.offset_bottom = -8 if compact else -10
@@ -982,8 +959,6 @@ func _on_viewport_resized() -> void:
 
 	_layout_chrome(view, compact)
 	_fit_menu_actions_height.call_deferred()
-	if _play_panel != null and is_instance_valid(_play_panel):
-		_layout_play_panel(view)
 
 
 ## The rows of action buttons that sit inside the painted board are 20%
@@ -1001,7 +976,7 @@ func _apply_action_button_width(card_inner_w: float) -> void:
 	# unreadable 15 px to keep it inside. That row is allowed to run wider so
 	# both labels stay at a comfortable size.
 	var pair_target := maxf(target, content_w * 0.94)
-	for row in [_play_wrap, _story_wrap, _secondary_row, _menu_quick_row]:
+	for row in [_play_wrap, _secondary_row, _menu_quick_row]:
 		if row == null or not is_instance_valid(row):
 			continue
 		row.custom_minimum_size.x = pair_target if row == _secondary_row else target
@@ -1451,462 +1426,241 @@ func _set_live_hud_layers_visible(root: Node, visible_now: bool) -> void:
 		_set_live_hud_layers_visible(child, visible_now)
 
 
+## Play entry: a content-fit chooser with two huge mode cards. The emoji icon
+## is black until chosen and turns colourful when selected; GO sits below.
 func _open_mode_select() -> void:
-	if _overlay != null:
-		return
+	var on_go := func(choice: Dictionary) -> void:
+		if str(choice["id"]) == "multiplayer":
+			GameManager.go_to_lobby()
+		else:
+			_open_single_player_choice()
+	_open_choice_screen(
+		GameManager.t("choose_mode"),
+		[
+			{"id": "multiplayer", "label_key": "multiplayer", "emoji": "👥"},
+			{"id": "single_player", "label_key": "single_player", "emoji": "🧍"},
+		],
+		on_go
+	)
+
+
+func _open_single_player_choice() -> void:
+	var on_go := func(choice: Dictionary) -> void:
+		if str(choice["id"]) == "story":
+			_open_story_from_menu()
+		else:
+			_open_map_selector()
+	_open_choice_screen(
+		GameManager.t("single_player"),
+		[
+			{"id": "story", "label_key": "story_mode", "emoji": "📖"},
+			{"id": "map_selector", "label_key": "map_selector", "emoji": "🗺️"},
+		],
+		on_go
+	)
+
+
+## Starts a fresh overlay screen, dismissing any previous one with the shared
+## bouncy slide-out so every navigation step animates consistently.
+func _begin_overlay() -> Control:
+	if _overlay != null and is_instance_valid(_overlay):
+		var previous := _overlay
+		_overlay = null
+		UIKit.dismiss_overlay(previous)
 	_set_story_backdrop_hidden(false)
 	_solo = GameManager.default_cfg()
 	_solo["bots"] = 3
-	# The setup sheet is translucent at the edges, so keep the sky, clouds and
-	# mascot as its backdrop instead of the bright menu buttons competing with
-	# the Classic hierarchy.
+	_solo["mode"] = GameConstants.MODE_FFA
 	if _menu_panel_wrap != null and is_instance_valid(_menu_panel_wrap):
 		_menu_panel_wrap.visible = false
 	_overlay = Control.new()
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_overlay)
-	_build_play_screen()
+	return _overlay
 
 
-## Builds (or rebuilds) the Play overlay content.
-func _build_play_screen() -> void:
+## Shared content-fit chooser used by the mode and single-player menus. Each
+## huge emoji starts black and becomes colourful when selected; GO stays
+## disabled until a choice is made.
+func _open_choice_screen(title_text: String, choices: Array, go_action: Callable) -> void:
+	_begin_overlay()
+	_overlay.layout_direction = Control.LAYOUT_DIRECTION_RTL if GameManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
+	UIKit.dim_background(_overlay, Tokens.OVERLAY_DIM)
+	var view := get_viewport().get_visible_rect().size
+	var compact := view.x < 640.0 or view.y < 520.0
+	var panel := Cartoon.panel()
+	panel.name = "ChoicePanel"
+	Cartoon.set_panel_margins(panel, 52 if not compact else 40, Tokens.SPACE_M if compact else Tokens.SPACE_L, 52 if not compact else 40, Tokens.SPACE_M if compact else Tokens.SPACE_L)
+	_overlay.add_child(UIKit.fit_content(panel))
+
+	var box := UIKit.vbox(Tokens.SPACE_L if not compact else Tokens.SPACE_M)
+	box.name = "ChoiceBox"
+	panel.add_child(box)
+
+	var header := UIKit.hbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S)
+	header.name = "ChoiceHeader"
+	header.add_child(Cartoon.back_button(_close_overlay))
+	header.add_child(Cartoon.title(title_text, 34 if not compact else 26))
+	box.add_child(header)
+
+	var cards_row := UIKit.hbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S)
+	cards_row.name = "ChoiceCards"
+	cards_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_child(cards_row)
+
+	var selected_index := -1
+	var go_btn: Button = null
+	var card_buttons: Array[Button] = []
+	var emoji_labels: Array[Label] = []
+	var name_labels: Array[Label] = []
+
+	var refresh := func() -> void:
+		for i in card_buttons.size():
+			var picked := i == selected_index
+			Cartoon.apply_flat_style(card_buttons[i], Cartoon.ROLE_PRIMARY if picked else Cartoon.ROLE_CARD, true)
+			# Black silhouette until picked, then the emoji's full colour.
+			emoji_labels[i].modulate = Color.WHITE if picked else Color(0.05, 0.04, 0.08, 1.0)
+			name_labels[i].add_theme_color_override("font_color", Tokens.INK if picked else Tokens.INK_ON_CREAM_MUTED)
+		if go_btn != null and is_instance_valid(go_btn):
+			go_btn.disabled = selected_index < 0
+
+	var card_w := 210.0 if not compact else clampf((view.x - 96.0) * 0.5, 100.0, 132.0)
+	var card_h := 250.0 if not compact else 175.0
+	for i in choices.size():
+		var choice: Dictionary = choices[i]
+		var index := i
+		var on_pick := func() -> void:
+			selected_index = index
+			AudioManager.click()
+			refresh.call()
+		var card := Cartoon.flat_button("", on_pick, Cartoon.ROLE_CARD, Vector2(card_w, card_h), "", true, true)
+		var cid := str(choice["id"])
+		card.name = "ChoiceCard_" + cid
+		card.tooltip_text = GameManager.t(str(choice["label_key"]))
+		card.accessibility_name = card.tooltip_text
+
+		var content := UIKit.vbox(Tokens.SPACE_S)
+		content.name = "ChoiceContent"
+		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		content.alignment = BoxContainer.ALIGNMENT_CENTER
+		var emoji := Cartoon.label(str(choice["emoji"]), 108 if not compact else 70, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		emoji.name = "ChoiceEmoji_" + cid
+		emoji.modulate = Color(0.05, 0.04, 0.08, 1.0)  # black until selected
+		content.add_child(emoji)
+		var name_label := Cartoon.label(card.tooltip_text.to_upper(), 22 if not compact else 15, Tokens.INK_ON_CREAM_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+		name_label.name = "ChoiceLabel_" + cid
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(name_label)
+		card.add_child(content)
+		cards_row.add_child(card)
+		card_buttons.append(card)
+		emoji_labels.append(emoji)
+		name_labels.append(name_label)
+
+	var on_go := func() -> void:
+		if selected_index >= 0 and selected_index < choices.size():
+			go_action.call(choices[selected_index])
+	go_btn = Cartoon.flat_button(
+		GameManager.t("go"),
+		on_go,
+		Cartoon.ROLE_PRIMARY,
+		Vector2(0, 62 if not compact else 54),
+		"play",
+		true,
+		true
+	)
+	go_btn.name = "ChoiceGoButton"
+	go_btn.disabled = true
+	go_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(go_btn)
+	refresh.call()
+	UIKit.add_fade_in(_overlay)
+
+
+func _open_map_selector() -> void:
+	_begin_overlay()
+	_build_map_selector_screen()
+
+
+## Simple, content-fit map selector: map, number of bots and difficulty, then
+## START with a small Smart Quick Play button (same style, no description) under it.
+func _build_map_selector_screen() -> void:
 	if _overlay == null:
 		return
 	_clear_overlay_content()
 	_overlay.layout_direction = Control.LAYOUT_DIRECTION_RTL if GameManager.is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	var view := get_viewport().get_visible_rect().size
-	# Below this width the title, rank pill and two-column setup try to share
-	# the same row and start fighting for space; switch to the stacked header
-	# before that happens.
-	var compact := view.x < 960.0 or view.y < 660.0
-	var short_view := view.y < 560.0
+	var compact := view.x < 640.0 or view.y < 560.0
 	_play_compact = compact
 	_play_entrance_nodes.clear()
-	# Light dim only: the sky and clouds must stay visible behind the sheet.
 	UIKit.dim_background(_overlay, Tokens.OVERLAY_DIM)
 
-	# Same painted pin-board as every other widget: the old dark rounded sheet
-	# was the last flat, "old" surface in the menu.
 	var panel := Cartoon.panel()
 	panel.name = "ClassicPanel"
-	# Painted corner pins: keep the header and the pinned Start row clear.
-	Cartoon.set_panel_margins(panel, 76, 32, 68, 32)
+	Cartoon.set_panel_margins(panel, 60 if not compact else 44, Tokens.SPACE_L, 60 if not compact else 44, Tokens.SPACE_L)
 	_play_panel = panel
+	_overlay.add_child(UIKit.fit_content(panel))
+	var box := UIKit.vbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S)
+	box.name = "MapSelectorBox"
+	panel.add_child(box)
 
-	# Centre the sheet and cap its width so desktop does not stretch selectors
-	# into letterbox strips. HBox gives the page the full available height.
-	var frame := HBoxContainer.new()
-	frame.name = "ClassicFrame"
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	frame.alignment = BoxContainer.ALIGNMENT_CENTER
-	frame.mouse_filter = Control.MOUSE_FILTER_PASS
-	_overlay.add_child(frame)
-
-	var page := MarginContainer.new()
-	page.name = "ClassicPage"
-	var page_margin := Tokens.PAGE_MARGIN_COMPACT if compact else Tokens.PAGE_MARGIN_WIDE
-	page.add_theme_constant_override("margin_left", page_margin)
-	page.add_theme_constant_override("margin_right", page_margin)
-	page.add_theme_constant_override("margin_top", page_margin)
-	page.add_theme_constant_override("margin_bottom", page_margin)
-	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	frame.add_child(page)
-	page.add_child(panel)
-	_layout_play_panel(view)
-
-	var root := UIKit.vbox(0)
-	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel.add_child(root)
-
-	# ------------------------------------------------------------------
-	# Header: mirrored back arrow, screen title, localised rank summary.
-	var header := UIKit.vbox(Tokens.SPACE_S)
+	var header := UIKit.hbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S)
 	header.name = "PlayHeader"
-	_play_header = header
-	var header_margin := MarginContainer.new()
-	header_margin.add_theme_constant_override("margin_left", Tokens.SPACE_L if not compact else Tokens.SPACE_M)
-	header_margin.add_theme_constant_override("margin_right", Tokens.SPACE_L if not compact else Tokens.SPACE_M)
-	header_margin.add_theme_constant_override("margin_top", Tokens.SPACE_L if not compact and not short_view else Tokens.SPACE_S)
-	header_margin.add_theme_constant_override("margin_bottom", Tokens.SPACE_S)
-	header_margin.add_child(header)
-	root.add_child(header_margin)
+	header.add_child(Cartoon.back_button(_open_single_player_choice))
+	header.add_child(Cartoon.title(GameManager.t("map_selector"), 32 if not compact else 24))
+	box.add_child(header)
 
-	var title_row := UIKit.hbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S)
-	title_row.name = "PlayTitleRow"
-	var back_button := Cartoon.back_button(_close_overlay)
-	back_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	title_row.add_child(back_button)
-
-	var title_col := UIKit.vbox(2)
-	title_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var title_label := Cartoon.label(
-		GameManager.t("classic_ranked"),
-		Tokens.FS_SCREEN_TITLE if not compact else Tokens.FS_TITLE_COMPACT,
-		Tokens.YELLOW,
-		HORIZONTAL_ALIGNMENT_LEFT
-	)
-	title_label.name = "PlayTitle"
-	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_col.add_child(title_label)
-	if not short_view:
-		var subtitle := Cartoon.label(
-			GameManager.t("classic_ranked_desc"),
-			Tokens.FS_BODY if not compact else Tokens.FS_CAPTION,
-			Tokens.TEXT_MUTED_ON_PURPLE,
-			HORIZONTAL_ALIGNMENT_LEFT
-		)
-		subtitle.name = "PlaySubtitle"
-		subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		subtitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		title_col.add_child(subtitle)
-	title_row.add_child(title_col)
-
-	header.add_child(title_row)
-	# Split-screen phone heights cannot spare two header rows for the rank
-	# summary; it stays one tap away in the rewards hub instead of squeezing
-	# the options body down to a sliver.
-	if not short_view:
-		var rank_pill := _make_rank_pill(compact)
-		if not compact:
-			rank_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			title_row.add_child(rank_pill)
-		if compact:
-			var rank_row := UIKit.hbox(0)
-			rank_row.add_child(rank_pill)
-			rank_row.add_child(UIKit.spacer())
-			header.add_child(rank_row)
-
-	# ------------------------------------------------------------------
-	# Scrollable body: quick play, match setup, and secondary entries.
-	var scroll_wrap := Control.new()
-	scroll_wrap.name = "PlayScrollWrap"
-	scroll_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(scroll_wrap)
-
-	_play_scroll = preload("res://scripts/touch_scroll_container.gd").new()
-	_play_scroll.name = "PlayScroll"
-	_play_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_play_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	_play_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_play_scroll.scroll_deadzone = 10
-	scroll_wrap.add_child(_play_scroll)
-
-	var body_margin := MarginContainer.new()
-	body_margin.name = "PlayBodyMargin"
-	body_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body_margin.add_theme_constant_override("margin_left", Tokens.SPACE_L if not compact else Tokens.SPACE_M)
-	body_margin.add_theme_constant_override("margin_right", Tokens.SPACE_L if not compact else Tokens.SPACE_M)
-	body_margin.add_theme_constant_override("margin_top", Tokens.SPACE_S)
-	body_margin.add_theme_constant_override("margin_bottom", Tokens.SPACE_M if short_view else Tokens.SPACE_L)
-	_play_scroll.add_child(body_margin)
-
-	var body := UIKit.vbox(Tokens.SPACE_M if not compact else (Tokens.SPACE_S if short_view else Tokens.SPACE_S + 4))
-	body.name = "PlayBody"
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body_margin.add_child(body)
-
-	var quick_card := _play_quick_card(compact, short_view)
-	body.add_child(quick_card)
-
-	var section_head := _make_section_head(compact, short_view)
-	body.add_child(section_head)
-	_play_section_head = section_head
-
-	var setup_grid := GridContainer.new()
-	setup_grid.name = "SetupGrid"
-	setup_grid.columns = 1 if view.x < 640.0 else 2
-	setup_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	setup_grid.add_theme_constant_override("h_separation", Tokens.SPACE_M)
-	setup_grid.add_theme_constant_override("v_separation", Tokens.SPACE_S if short_view else Tokens.SPACE_M)
-	_play_setup_grid = setup_grid
-	_solo_mode_btn = _selector_card(GameManager.t("mode"), GameManager.t("mode_ffa"), "mode", _solo_cycle_mode, compact, short_view)
-	_solo_map_btn = _selector_card(GameManager.t("map"), "", "pin", _solo_cycle_map, compact, short_view)
-	_solo_difficulty_btn = _selector_card(GameManager.t("bot_difficulty"), "", "target", _solo_cycle_difficulty, compact, short_view)
-	_solo_time_btn = _selector_card(GameManager.t("match_time"), "", "clock", _solo_cycle_time, compact, short_view)
-	_solo_team_btn = _selector_card(GameManager.t("your_team"), "", "flag", _solo_cycle_team, compact, short_view)
+	var options := UIKit.vbox(Tokens.SPACE_S)
+	options.name = "SetupGrid"
+	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_solo_map_btn = _selector_card(GameManager.t("map"), "", "pin", _solo_cycle_map, compact, false)
+	_solo_difficulty_btn = _selector_card(GameManager.t("bot_difficulty"), "", "target", _solo_cycle_difficulty, compact, false)
 	var bots_card := _bots_card(compact)
-	for setup_card in [_solo_mode_btn, _solo_map_btn, _solo_difficulty_btn, _solo_time_btn, _solo_team_btn, bots_card]:
-		setup_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		setup_grid.add_child(setup_card)
-	body.add_child(setup_grid)
+	for card in [_solo_map_btn, bots_card, _solo_difficulty_btn]:
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		options.add_child(card)
+	box.add_child(options)
 
-	# Secondary ways to play stay available without competing with Start.
-	var extra_grid := GridContainer.new()
-	extra_grid.name = "ExtraWays"
-	extra_grid.columns = 1 if view.x < 640.0 else 3
-	extra_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	extra_grid.add_theme_constant_override("h_separation", Tokens.SPACE_M)
-	extra_grid.add_theme_constant_override("v_separation", Tokens.SPACE_S)
-	var practice_button := Cartoon.flat_button(
-		GameManager.t("practice"),
-		_solo_start_practice,
-		Cartoon.ROLE_GHOST,
-		Vector2(0, 48),
-		"target",
-		true,
-		true
-	)
-	practice_button.name = "PracticeButton"
-	var multi_button := Cartoon.flat_button(
-		GameManager.t("multiplayer"),
-		func() -> void: GameManager.go_to_lobby(),
-		Cartoon.ROLE_GHOST,
-		Vector2(0, 48),
-		"group",
-		true,
-		true
-	)
-	multi_button.name = "PlayMultiplayerButton"
-	var parkour_button := Cartoon.flat_button(
-		GameManager.t("open_solo_parkour"),
-		func() -> void: GameManager.start_tutorial(true),
-		Cartoon.ROLE_GHOST,
-		Vector2(0, 48),
-		"tutorial",
-		true,
-		true
-	)
-	parkour_button.name = "ParkourButton"
-	for extra_button in [practice_button, multi_button, parkour_button]:
-		extra_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		extra_grid.add_child(extra_button)
-	body.add_child(extra_grid)
-
-	# Soft gradient above the body edge: a clear "there is more below" cue in
-	# addition to the styled scrollbar, and it disappears at the end.
-	var fade := TextureRect.new()
-	fade.name = "PlayScrollFade"
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color(Tokens.SHEET_FADE_END.r, Tokens.SHEET_FADE_END.g, Tokens.SHEET_FADE_END.b, 0.0))
-	gradient.set_color(1, Tokens.SHEET_FADE_END)
-	var fade_texture := GradientTexture2D.new()
-	fade_texture.gradient = gradient
-	fade_texture.fill_from = Vector2(0, 0)
-	fade_texture.fill_to = Vector2(0, 1)
-	fade_texture.width = 4
-	fade_texture.height = 48
-	fade.texture = fade_texture
-	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fade.stretch_mode = TextureRect.STRETCH_SCALE
-	fade.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	fade.offset_top = -48
-	fade.offset_bottom = 0
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fade.visible = false
-	scroll_wrap.add_child(fade)
-	_play_scroll_fade = fade
-
-	var update_scroll_cue := func() -> void:
-		if not is_instance_valid(_play_scroll) or not is_instance_valid(_play_scroll_fade):
-			return
-		var bar := _play_scroll.get_v_scroll_bar()
-		var overflow: bool = bar.max_value > bar.page + 1.0
-		var at_end: bool = _play_scroll.scroll_vertical >= int(bar.max_value - bar.page) - 2
-		_play_scroll_fade.visible = overflow and not at_end
-		var wanted := ScrollContainer.SCROLL_MODE_SHOW_ALWAYS if overflow else ScrollContainer.SCROLL_MODE_AUTO
-		if _play_scroll.vertical_scroll_mode != wanted:
-			_play_scroll.vertical_scroll_mode = wanted
-	_play_scroll.get_v_scroll_bar().changed.connect(update_scroll_cue)
-	_play_scroll.get_v_scroll_bar().value_changed.connect(func(_value: float) -> void: update_scroll_cue.call())
-	_play_scroll.resized.connect(update_scroll_cue)
-	update_scroll_cue.call_deferred()
-
-	# ------------------------------------------------------------------
-	# Sticky footer: Start is always reachable, even while the options scroll.
-	var footer := UIKit.vbox(0)
+	var footer := UIKit.vbox(Tokens.SPACE_S)
 	footer.name = "PlayFooter"
-	_play_footer = footer
-	var divider := ColorRect.new()
-	divider.color = Tokens.DIVIDER_ON_PURPLE
-	divider.custom_minimum_size = Vector2(0, Tokens.BORDER_THIN)
-	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	footer.add_child(divider)
-	var footer_margin := MarginContainer.new()
-	footer_margin.add_theme_constant_override("margin_left", Tokens.SPACE_L if not compact else Tokens.SPACE_M)
-	footer_margin.add_theme_constant_override("margin_right", Tokens.SPACE_L if not compact else Tokens.SPACE_M)
-	footer_margin.add_theme_constant_override("margin_top", Tokens.SPACE_S if short_view else Tokens.SPACE_M)
-	footer_margin.add_theme_constant_override("margin_bottom", Tokens.SPACE_S if short_view else (Tokens.SPACE_L if not compact else Tokens.SPACE_M))
 	_play_start_btn = Cartoon.flat_button(
 		GameManager.t("start"),
 		_solo_start,
 		Cartoon.ROLE_PRIMARY,
-		Vector2(0, 60 if short_view else (88 if not compact else 72)),
+		Vector2(0, 72 if not compact else 60),
 		"play",
 		true,
 		true
 	)
 	_play_start_btn.name = "StartMatchButton"
-	_play_start_btn.add_theme_font_size_override(
-		"font_size",
-		Tokens.FS_PRIMARY if not compact else Tokens.FS_PRIMARY_COMPACT
-	)
-	_play_start_btn.add_theme_constant_override("icon_max_width", 28 if short_view else (42 if not compact else 34))
-	_play_start_btn.add_theme_constant_override("icon_max_height", 28 if short_view else (42 if not compact else 34))
+	_play_start_btn.add_theme_font_size_override("font_size", Tokens.FS_PRIMARY if not compact else Tokens.FS_PRIMARY_COMPACT)
 	_play_start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	footer_margin.add_child(_play_start_btn)
-	footer.add_child(footer_margin)
-	root.add_child(footer)
+	footer.add_child(_play_start_btn)
 
-	# Staggered entrances (fade + tiny scale) are deferred until the containers
-	# have laid out, so each pivot is the real control centre.
-	_play_entrance_nodes = [header, quick_card, section_head, setup_grid, extra_grid, footer]
+	# Small button, same style as START, no description.
+	var quick_btn := Cartoon.flat_button(
+		GameManager.t("smart_quick_play"),
+		func() -> void: GameManager.start_smart_quick_play(),
+		Cartoon.ROLE_PRIMARY,
+		Vector2(0, 44),
+		"zap",
+		true,
+		true
+	)
+	quick_btn.name = "SmartQuickPlayButton"
+	quick_btn.add_theme_font_size_override("font_size", Tokens.FS_BODY_LARGE)
+	quick_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(quick_btn)
+	box.add_child(footer)
+
+	_play_entrance_nodes = [header, options, footer]
 	_play_entrance.call_deferred()
 	UIKit.add_fade_in(_overlay)
 	_solo_refresh()
 
 
-## Width cap for the Classic sheet; called again when the window resizes.
-func _layout_play_panel(view: Vector2) -> void:
-	if _play_panel == null or not is_instance_valid(_play_panel):
-		return
-	var outer := float(Tokens.PAGE_MARGIN_COMPACT if _play_compact else Tokens.PAGE_MARGIN_WIDE)
-	_play_panel.custom_minimum_size.x = clampf(
-		view.x - outer * 2.0,
-		300.0,
-		Tokens.PLAY_PANEL_MAX_WIDTH
-	)
 
-
-func _make_rank_pill(compact: bool) -> Control:
-	var card := Cartoon.hex_panel(Tokens.CREAM, Tokens.PURPLE_DARK, 14)
-	card.name = "RankPill"
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", Tokens.SPACE_M)
-	margin.add_theme_constant_override("margin_right", Tokens.SPACE_M)
-	margin.add_theme_constant_override("margin_top", 6)
-	margin.add_theme_constant_override("margin_bottom", 6)
-	var row := UIKit.hbox(Tokens.SPACE_S)
-	var rank := GameManager.RankManager
-	var tier := rank.tier_name(SaveManager.rank_points)
-	row.add_child(rank.icon_rect(rank.tier_index(SaveManager.rank_points), 30.0 if not compact else 26.0))
-	var col := UIKit.vbox(0)
-	var tier_label := Cartoon.label(tier, Tokens.FS_BODY, Tokens.INK, HORIZONTAL_ALIGNMENT_LEFT)
-	col.add_child(tier_label)
-	var detail := "%s  ·  %s" % [
-		rank.points_text(SaveManager.rank_points),
-		rank.next_rank_text(SaveManager.rank_points)
-	]
-	var detail_label := Cartoon.label(detail, Tokens.FS_CAPTION, Tokens.INK_ON_CREAM_MUTED, HORIZONTAL_ALIGNMENT_LEFT)
-	col.add_child(detail_label)
-	row.add_child(col)
-	margin.add_child(row)
-	card.add_child(margin)
-	return card
-
-
-## Purple secondary card with dark background and high-contrast yellow/cream
-## copy. It is clearly below Start in the hierarchy but still a large target.
-func _play_quick_card(compact: bool, short_view := false) -> Button:
-	var height := 84.0 if short_view else (96.0 if compact else 84.0)
-	var b := Cartoon.flat_button(
-		"",
-		func() -> void: GameManager.start_smart_quick_play(),
-		Cartoon.ROLE_QUICK,
-		Vector2(0, height),
-		"",
-		true,
-		true
-	)
-	b.name = "SmartQuickPlayButton"
-	var title_text := GameManager.t("smart_quick_play")
-	var description_text := GameManager.t("smart_quick_play_desc")
-	b.tooltip_text = title_text + " — " + description_text
-	b.accessibility_name = title_text
-	b.accessibility_description = description_text
-
-	var content := MarginContainer.new()
-	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	content.add_theme_constant_override("margin_left", Tokens.SPACE_M)
-	content.add_theme_constant_override("margin_right", Tokens.SPACE_M)
-	content.add_theme_constant_override("margin_top", Tokens.SPACE_S)
-	content.add_theme_constant_override("margin_bottom", Tokens.SPACE_S)
-	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var row := UIKit.hbox(Tokens.SPACE_M if not compact else Tokens.SPACE_S)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var badge := CenterContainer.new()
-	badge.custom_minimum_size = Vector2(Tokens.SPACE_XL + Tokens.SPACE_M if not compact else Tokens.SPACE_XL + Tokens.SPACE_S, 0)
-	badge.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.add_child(Cartoon.icon_rect("zap", 30 if not compact else 26, Tokens.YELLOW))
-	row.add_child(badge)
-	var col := UIKit.vbox(2)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_label := Cartoon.label(title_text, Tokens.FS_CARD_VALUE, Tokens.YELLOW, HORIZONTAL_ALIGNMENT_LEFT)
-	title_label.name = "QuickTitle"
-	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_child(title_label)
-	var description := Cartoon.label(
-		description_text,
-		Tokens.FS_BODY if not compact else Tokens.FS_CAPTION,
-		Tokens.TEXT_ON_PURPLE,
-		HORIZONTAL_ALIGNMENT_LEFT
-	)
-	description.name = "QuickDescription"
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_child(description)
-	row.add_child(col)
-	row.add_child(Cartoon.chevron_rect(20, Tokens.YELLOW, _is_rtl()))
-	content.add_child(row)
-	b.add_child(content)
-	return b
-
-
-func _make_section_head(compact: bool, short_view := false) -> Control:
-	var row := UIKit.hbox(Tokens.SPACE_M)
-	row.name = "SetupSectionHead"
-	var col := UIKit.vbox(2)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_child(Cartoon.label(
-		GameManager.t("wow_title"),
-		Tokens.FS_SECTION if not compact else Tokens.FS_CARD_VALUE,
-		Tokens.YELLOW,
-		HORIZONTAL_ALIGNMENT_LEFT
-	))
-	if not short_view:
-		col.add_child(Cartoon.label(
-			GameManager.t("match_setup_hint"),
-			Tokens.FS_BODY if not compact else Tokens.FS_CAPTION,
-			Tokens.TEXT_MUTED_ON_PURPLE,
-			HORIZONTAL_ALIGNMENT_LEFT
-		))
-	row.add_child(col)
-	if short_view:
-		return row
-	var ranked := Cartoon.flat_button(
-		GameManager.t("ranked_short"),
-		func() -> void: GameManager.start_classic(),
-		Cartoon.ROLE_QUICK,
-		Vector2(0, 46),
-		"trophy",
-		true,
-		true
-	)
-	ranked.name = "RankedTournamentButton"
-	ranked.tooltip_text = GameManager.t("classic_ranked")
-	ranked.accessibility_name = GameManager.t("classic_ranked")
-	# The section title expands; give the ranked chip enough room for its own
-	# icon and translation instead of collapsing it to an icon-sized square.
-	ranked.custom_minimum_size.x = 160.0
-	ranked.clip_text = true
-	ranked.add_theme_font_size_override("font_size", Tokens.FS_BODY)
-	ranked.add_theme_constant_override("icon_max_width", 20)
-	ranked.add_theme_constant_override("icon_max_height", 20)
-	ranked.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	Cartoon._sync_centered_content(ranked)
-	row.add_child(ranked)
-	return row
-
-
-## Small staggered fade+settle for the Classic screen. Runs after a frame so
-## pivots use the laid-out sizes; reduced-motion users get the final pose.
 func _play_entrance() -> void:
 	if _play_entrance_nodes.is_empty():
 		return
@@ -1952,18 +1706,7 @@ func _clear_overlay_content() -> void:
 ## Main-menu entry: opens the existing overlay and goes straight to the
 ## chapter selection, bypassing the Play screen.
 func _open_story_from_menu() -> void:
-	if _overlay != null:
-		return
-	# Set up overlay minimally for story chapter selection without the Play
-	# mode/setup screen. This keeps the Play overlay free for Classic/Smart
-	# Quick Play while making Story Mode a direct main-menu option.
-	_solo = GameManager.default_cfg()
-	_solo["bots"] = 3
-	if _menu_panel_wrap != null and is_instance_valid(_menu_panel_wrap):
-		_menu_panel_wrap.visible = false
-	_overlay = Control.new()
-	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(_overlay)
+	_begin_overlay()
 	_open_story_chapters()
 
 ## All fifteen Story stages are open from the start. Selectability is kept
@@ -3010,11 +2753,12 @@ func _bots_card(compact := false) -> Control:
 
 func _solo_refresh() -> void:
 	var mode := int(_solo["mode"])
-	var mode_keys := GameConstants.MODE_LABEL_KEYS
-	var mode_value := _solo_mode_btn.get_meta("value_label") as Label
-	if mode_value != null:
-		mode_value.text = GameManager.t(mode_keys[mode])
-		_fit_selector_value(mode_value, int(_solo_mode_btn.get_meta("value_size", 24)))
+	if _solo_mode_btn != null and is_instance_valid(_solo_mode_btn):
+		var mode_keys := GameConstants.MODE_LABEL_KEYS
+		var mode_value := _solo_mode_btn.get_meta("value_label") as Label
+		if mode_value != null:
+			mode_value.text = GameManager.t(mode_keys[mode])
+			_fit_selector_value(mode_value, int(_solo_mode_btn.get_meta("value_size", 24)))
 	var map_title := _solo_map_btn.get_meta("title_label") as Label
 	if map_title != null:
 		map_title.text = "%s (%d)" % [GameManager.t("browse_maps"), GameConstants.maps_for_mode(mode).size()]
@@ -3028,22 +2772,24 @@ func _solo_refresh() -> void:
 	if difficulty_value != null:
 		difficulty_value.text = GameManager.t(GameManager.bot_difficulty_key(int(_solo.get("bot_difficulty", GameManager.BOT_DIFFICULTY_MEDIUM))))
 		_fit_selector_value(difficulty_value, int(_solo_difficulty_btn.get_meta("value_size", 24)))
-	var time_value := _solo_time_btn.get_meta("value_label") as Label
-	if time_value != null:
-		time_value.text = _format_match_time(float(_solo.get("round_time", GameConstants.default_round_time(mode))))
-		_fit_selector_value(time_value, int(_solo_time_btn.get_meta("value_size", 24)))
+	if _solo_time_btn != null and is_instance_valid(_solo_time_btn):
+		var time_value := _solo_time_btn.get_meta("value_label") as Label
+		if time_value != null:
+			time_value.text = _format_match_time(float(_solo.get("round_time", GameConstants.default_round_time(mode))))
+			_fit_selector_value(time_value, int(_solo_time_btn.get_meta("value_size", 24)))
 	var lo := 1 # every competitive solo match needs at least one opponent
 	var hi := GameConstants.MAX_TOTAL - 1
 	if _solo_minus != null:
 		_solo_minus.disabled = int(_solo["bots"]) <= lo
 	if _solo_plus != null:
 		_solo_plus.disabled = int(_solo["bots"]) >= hi
-	_solo_team_btn.visible = GameConstants.uses_teams(mode)
+	if _solo_team_btn != null and is_instance_valid(_solo_team_btn):
+		_solo_team_btn.visible = GameConstants.uses_teams(mode)
 	if _solo_practice_btn != null:
 		_solo_practice_btn.visible = mode == GameConstants.MODE_FFA
-	var team_title := _solo_team_btn.get_meta("title_label") as Label
-	var team_value := _solo_team_btn.get_meta("value_label") as Label
-	if _solo_team_btn.visible and team_title != null and team_value != null:
+	var team_title: Label = (_solo_team_btn.get_meta("title_label") as Label) if _solo_team_btn != null else null
+	var team_value: Label = (_solo_team_btn.get_meta("value_label") as Label) if _solo_team_btn != null else null
+	if _solo_team_btn != null and _solo_team_btn.visible and team_title != null and team_value != null:
 		if mode == GameConstants.MODE_HIDE:
 			team_title.text = GameManager.t("your_role").to_upper()
 			team_value.text = GameManager.t("hs_hider") if int(_solo["solo_team"]) == 0 else GameManager.t("hs_seeker")

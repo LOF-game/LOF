@@ -70,7 +70,7 @@ func _run(mode: String) -> void:
 			var picker_menu := MAIN_MENU.instantiate()
 			_mount(picker_menu)
 			await _wait(1.6)
-			picker_menu._open_mode_select()
+			picker_menu._open_map_selector()
 			await _wait(0.8)
 			picker_menu._solo_cycle_map()
 			await _wait(1.0)
@@ -82,7 +82,7 @@ func _run(mode: String) -> void:
 		"solo":
 			var menu := _mount(MAIN_MENU.instantiate())
 			await _wait(1.4)
-			menu.call("_open_mode_select")
+			menu.call("_open_map_selector")
 			await _wait(0.3)
 		"settings", "settings_sky", "settings_mid", "settings_bottom", "settings_accessibility", "settings_arabic":
 			var s := _mount(SETTINGS.instantiate())

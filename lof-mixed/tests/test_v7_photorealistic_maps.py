@@ -44,9 +44,9 @@ def test_shared_world_surfaces_use_standard_pbr_textures():
     scenery = read("scripts/scenery.gd")
     surface_body = scenery.split("static func surface_mat(", 1)[1].split("\nstatic func ", 1)[0]
     assert "REALISTIC_SURFACES" in scenery
-    assert "m.albedo_texture = load(REALISTIC_TEXTURE_ROOT + str(data[0]))" in surface_body
+    assert "m.albedo_texture = load(map_texture_path(str(data[0])))" in surface_body
     assert "m.normal_enabled = true" in surface_body
-    assert "m.normal_texture = load(REALISTIC_TEXTURE_ROOT + str(data[1]))" in surface_body
+    assert "m.normal_texture = load(map_texture_path(str(data[1])))" in surface_body
     assert "BaseMaterial3D.DIFFUSE_TOON" not in surface_body
     assert "BaseMaterial3D.SPECULAR_TOON" not in surface_body
     assert "static func floor_mat(" in scenery and 'surface_mat("arena_plate"' in scenery

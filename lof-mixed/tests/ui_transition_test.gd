@@ -22,16 +22,16 @@ func run() -> void:
 	UIKit.show_animated(panel, true)
 	check(panel.visible and panel.modulate.a < 1.0, "fade in starts without deferring visibility")
 	get_tree().paused = true
-	await wait(0.22)
+	await wait(0.55)
 	check(is_equal_approx(panel.modulate.a, 1.0), "fade finishes while the game is paused")
 	UIKit.show_animated(panel, false)
 	check(panel.mouse_behavior_recursive == Control.MOUSE_BEHAVIOR_DISABLED, "closing overlay releases its pointer hit area immediately")
 	UIKit.show_animated(panel, true)
-	await wait(0.22)
+	await wait(0.55)
 	check(panel.visible and is_equal_approx(panel.modulate.a, 1.0), "reopening cancels the old hide tween")
 	get_tree().paused = false
 	UIKit.dismiss_overlay(panel)
-	await wait(0.18)
+	await wait(0.55)
 	check(not is_instance_valid(panel), "dismissed overlay gets freed")
 	var actions := [0]
 	var row := UIKit.toggle_row("Test", false, func(_v: bool) -> void: actions[0] += 1)

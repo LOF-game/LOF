@@ -130,7 +130,7 @@ CHECKS = {
         and "RIM_TINT = " not in shader_code,
     "world surfaces use standard albedo and normal maps":
         "const REALISTIC_SURFACES :=" in scenery
-        and "m.albedo_texture = load(REALISTIC_TEXTURE_ROOT + str(data[0]))" in scenery
+        and "m.albedo_texture = load(map_texture_path(str(data[0])))" in scenery
         and "m.normal_enabled = true" in scenery
         and "DIFFUSE_TOON" not in scenery
         and "SPECULAR_TOON" not in scenery
